@@ -12,6 +12,11 @@ const isrUnion0 = topo.merge(world, geoms.filter(g => ['Israel', 'Palestine'].in
 const isrUnion = d3.geoArea(isrUnion0) > 6 ? {type:"Polygon",coordinates:isrUnion0.coordinates.map(r=>r.slice().reverse())} : isrUnion0;
 const pal = countries.find(c => c.properties.name === 'Palestine');
 
+const water = require('./water.json');
+const litaniF = require('./litani.json');
+const jordanF = { type: 'FeatureCollection', features: water.rivers.filter(f => f.properties.name === 'Jordan' && f.properties.cla === 'River') };
+const suezF = { type: 'FeatureCollection', features: water.rivers.filter(f => f.properties.name === 'Suez Canal') };
+const lakesF = { type: 'FeatureCollection', features: [...water.lakes, require('./qaraoun.json')] };
 const W = 1780, H = 1660;
 const C = { sea: '#C9DDE4', land: '#EFEFEB', isr: '#FFFFFF', line: '#FFFFFF', ink: '#1C1E19', grey: '#9A9D94',
   water: '#5E7F8A', river: '#7FA8B6', dot: '#9C9C96' };
@@ -64,14 +69,14 @@ let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="
 ${countries.filter(c => d3.geoArea(c) < 6).map(c => `<path d="${path(c)}" fill="${C.land}"/>`).join("")}
 <path d="${path(borders)}" fill="none" stroke="${C.line}" stroke-width="2.4"/>
 <path d="${path(isrUnion)}" fill="${C.isr}"/>
-<path d="${smooth(suez)}" fill="none" stroke="${C.sea}" stroke-width="5" stroke-linecap="round"/>
-<path d="${smooth(litani)}" fill="none" stroke="${C.river}" stroke-width="2.6" stroke-linecap="round"/>
-<path d="${smooth(upperJordan)}" fill="none" stroke="${C.river}" stroke-width="2.6" stroke-linecap="round"/>
-<path d="${smooth(jordanR)}" fill="none" stroke="${C.river}" stroke-width="2.6" stroke-linecap="round"/>
+<path d="${path(suezF)}" fill="none" stroke="${C.sea}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="${path(litaniF)}" fill="none" stroke="${C.river}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+<path d="${path(jordanF)}" fill="none" stroke="${C.river}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="${path(pal)}" fill="none" stroke="${C.dot}" stroke-width="2.2" stroke-dasharray="0.1 5" stroke-linecap="round"/>
 <path d="${line(golanLine)}" fill="none" stroke="${C.dot}" stroke-width="2.2" stroke-dasharray="0.1 5" stroke-linecap="round"/>
 <path d="${path(isrUnion)}" fill="none" stroke="${C.ink}" stroke-width="2.6" stroke-linejoin="round"/>
-${[galilee, deadN, deadS].map(p => `<path d="${poly(p)}" fill="${C.sea}" stroke="#A9C3CC" stroke-width="1"/>`).join('\n')}
+<path d="${path(lakesF)}" fill="${C.sea}" stroke="#A9C3CC" stroke-width="1"/>
 </g>
 `;
 // sea and water labels
