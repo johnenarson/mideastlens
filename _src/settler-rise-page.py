@@ -5,7 +5,8 @@ s = open(SRC).read()
 INK, OLIVE, DARK, RULE, MUTED, J = '#1C1E19', '#8A9A1F', '#2F3A1E', '#D9D9D3', '#6E6E6A', '#77776F'
 
 IDF = [(2019, 339), (2020, 353), (2021, 446), (2022, 947), (2023, 1045), (2024, 682), (2025, 867)]
-ARAB = [(2019, 4644), (2020, 4753), (2021, 8633), (2022, 3779), (2023, 3256), (2024, 1230), (2025, 1015)]
+# rock & firebomb attacks + shootings, stabbings, rammings and bombs carried out
+ARAB = [(2019, 4644 + 34), (2020, 4753 + 40), (2021, 8633 + 91), (2022, 3779 + 342), (2023, 3256 + 847), (2024, 1230 + 254), (2025, 1015 + 57)]
 
 def chart():
     W, H, L, R, T, B = 520, 400, 40, 20, 14, 26
@@ -40,8 +41,8 @@ page = f'''
   <div class="context"><span class="lab">CONTEXT:</span>Headlines usually quote the UN’s fabricated numbers, which include traffic accidents, tourist visits, road construction and more (see page 10). The real numbers show that in 2023–24, when a surge of headlines in Israel and worldwide proclaimed a dramatic rise in settler incidents, the numbers were actually dropping.<sup>15</sup> Keep in mind that Arab terrorism is generally premeditated, intended to cause serious or lethal harm, while settler incidents are mostly minor vandalism and rarely ever premeditated attempts to kill. During the October 7th War, the IDF increased its security over Non-Israeli Arab population centers, and Arab terror attacks fell.<sup>16</sup></div>
   <h3 class="sv">Jewish nationalist crime against the scale of Non-Israeli Arab attacks, 2019–2025</h3>
   <div class="rchart">{chart()}</div>
-  <p class="svnote">Both series are Israel’s own figures. The grey area counts only rock and firebomb attacks — not shootings, stabbings, rammings or bombs (847 carried out in 2023, 254 in 2024).<sup>16</sup></p>
-  <div class="fns"><p><sup>15</sup>IDF &amp; Shin Bet data, <i>Times of Israel</i> and <i>Jerusalem Post</i>, Dec 2024–Nov 2026 (2022 also given as 922 or ~1,050). <sup>16</sup>2021–25: IDF Central Command, <i>Jerusalem Post</i>, Jan 2026; 2019–20: IDF figures as reported in Dec 2022 (rocks + firebombs), the series behind Amit Segal’s 25,257 attacks in 2019–22 — the two series count differently; terror attacks: IDF via <i>Times of Israel</i>, Dec 2024.</p></div>
+  <p class="svnote">Both series are Israel’s own figures. The grey area adds rock and firebomb attacks to the shootings, stabbings, rammings and bombings carried out each year (for example 3,256 + 847 in 2023). Foiled attacks are not counted.<sup>16</sup></p>
+  <div class="fns"><p><sup>15</sup>IDF &amp; Shin Bet data, <i>Times of Israel</i> and <i>Jerusalem Post</i>, Dec 2024–Nov 2026 (2022 also given as 922 or ~1,050). <sup>16</sup>2021–25: IDF Central Command, <i>Jerusalem Post</i>, Jan 2026; 2019–20: IDF figures as reported in Dec 2022 (rocks + firebombs), the series behind Amit Segal’s 25,257 attacks in 2019–22 — the two series count differently; shootings, stabbings, rammings and bombs: IDF, <i>Times of Israel</i> and <i>Jerusalem Post</i>, Dec 2024 and Jan 2026; 2019–20: Shin Bet figures via ITIC.</p></div>
   <div class="foot"><span class="pg">PAGE 12</span><span>Context on Israel &amp; the Middle East from a Jerusalem Perspective</span><span class="url">MIDEAST<span>LENS</span>.ORG</span></div>
 </section>
 '''
