@@ -3,16 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mideast Lens</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
+<title>Mideast Lens — Israel &amp; the Middle East, with sources from a Jerusalem perspective</title>
+<meta name="description" content="Facts, maps and sources on Israel and the Middle East, from a Jerusalem perspective.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wdth,wght@75..100,400..900&family=Open+Sans:wght@400;600;700&family=Lora:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
 <style>
-html,body{height:100%;margin:0}
-body{display:flex;align-items:center;justify-content:center;background:#f6f4ef;color:#141414;font-family:Georgia,'Times New Roman',serif;text-align:center}
-h1{font-size:clamp(2.5rem,8vw,5rem);margin:0;letter-spacing:-.02em}
-p{font-family:system-ui,sans-serif;color:#6e6e6a;letter-spacing:.15em;text-transform:uppercase;font-size:.8rem;margin-top:1rem}
+:root{--olive:#8A9A1F;--olive-d:#6C7A12;--olive-t:#F2F4E3;--olive-l:#DCE2B4;--ink:#1C1E19;--muted:#74776C;--rule:#DADBD3;--paper:#FFFFFF;--bg:#F7F7F3;--dark:#2F3A1E}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Open Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.cond{font-family:Roboto,sans-serif;font-stretch:75%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Roboto,sans-serif;font-stretch:75%;font-weight:800;font-size:22px;letter-spacing:.02em;text-decoration:none;position:relative;padding:3px 10px}
+.logo:before,.logo:after{content:"";position:absolute;top:0;bottom:0;width:6px;border:2px solid var(--olive)}
+.logo:before{left:0;border-right:none}.logo:after{right:0;border-left:none}
+.logo span{color:var(--olive)}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{font-family:Roboto,sans-serif;font-stretch:75%;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:Roboto,sans-serif;font-stretch:75%;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border:2px solid var(--ink);transition:.15s}
+.btn.primary{background:var(--olive);border-color:var(--olive);color:#fff}
+.btn.primary:hover{background:var(--olive-d);border-color:var(--olive-d)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.sm{padding:8px 14px;font-size:13px}
+/* hero */
+.hero{padding:88px 0 72px;border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.kicker{font-family:Roboto,sans-serif;font-stretch:75%;font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+h1{font-family:Roboto,sans-serif;font-stretch:75%;font-weight:800;font-size:clamp(48px,7.2vw,92px);line-height:.92;letter-spacing:-.01em;margin:18px 0 26px}
+h1 em{font-style:normal;color:var(--olive)}
+.lede{font-family:Lora,serif;font-size:20px;line-height:1.55;max-width:540px;color:#33352F}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-map{position:relative}
+.hero-map img{width:100%;display:block;border:1px solid var(--rule)}
+.hero-map figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+/* numbers */
+.numbers{background:var(--bg);border-bottom:1px solid var(--rule)}
+.nums{display:grid;grid-template-columns:repeat(5,1fr)}
+.num{padding:38px 22px 36px 0;border-right:1px solid var(--rule);margin-right:22px}
+.num:last-child{border-right:none;margin-right:0}
+.num .v{font-family:Roboto,sans-serif;font-stretch:75%;font-weight:800;font-size:48px;line-height:1}
+.num .v small{font-size:24px;color:var(--olive);margin-left:2px}
+.num p{font-size:14px;color:var(--muted);line-height:1.45;margin-top:10px}
+/* sections */
+section.block{padding:84px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+h2{font-family:Roboto,sans-serif;font-stretch:75%;font-weight:800;font-size:clamp(32px,4vw,46px);line-height:1}
+.head p{color:var(--muted);max-width:420px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.card{display:block;text-decoration:none;padding:26px 26px 28px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transition:.15s;min-height:168px}
+.card:hover{background:var(--olive-t)}
+.card .n{font-family:Roboto,sans-serif;font-stretch:75%;font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--olive)}
+.card h3{font-family:Roboto,sans-serif;font-stretch:75%;font-weight:800;font-size:25px;line-height:1.1;margin:8px 0 8px}
+.card p{font-size:14.5px;color:var(--muted);line-height:1.5}
+.card .go{font-family:Roboto,sans-serif;font-stretch:75%;font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--ink);margin-top:12px;display:inline-block}
+/* maps */
+.maps{background:var(--bg);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.gallery figure{background:#fff;border:1px solid var(--rule);display:flex;flex-direction:column}
+.gallery a{display:block;flex:1;overflow:hidden}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gallery a:hover img{transform:scale(1.03)}
+.gallery figcaption{padding:12px 16px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--rule)}
+.gallery figcaption b{display:block;color:var(--ink);font-family:Roboto,sans-serif;font-stretch:75%;font-size:18px;font-weight:800}
+.g1{grid-column:span 5}.g2{grid-column:span 7}.g3{grid-column:span 7}.g4{grid-column:span 5}.g5{grid-column:span 4}.g6{grid-column:span 4}.g7{grid-column:span 4}
+.g1 a,.g4 a{aspect-ratio:1/1.05}.g2 a,.g3 a{aspect-ratio:1.38/1}.g5 a,.g6 a,.g7 a{aspect-ratio:1/1}
+/* context quote */
+.context{border-left:4px solid var(--olive);background:var(--olive-t);padding:30px 34px;font-family:Lora,serif;font-size:21px;line-height:1.55;max-width:900px}
+.context b{font-family:Roboto,sans-serif;font-stretch:75%;font-weight:800;color:var(--olive);letter-spacing:.06em;font-size:16px;margin-right:6px}
+.context small{display:block;font-family:"Open Sans",sans-serif;font-size:13px;color:var(--muted);margin-top:14px}
+/* download */
+.dl{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:center}
+.dl img{width:100%;box-shadow:0 18px 40px rgba(28,30,25,.18);border:1px solid var(--rule)}
+.dl ul{list-style:none;margin:18px 0 28px;columns:2;column-gap:28px}
+.dl li{font-size:15px;padding:6px 0 6px 18px;position:relative;break-inside:avoid}
+.dl li:before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;background:var(--olive)}
+/* footer */
+footer{background:var(--ink);color:#C9CBC3;padding:44px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .logo{color:#fff}
+.preview{font-family:Roboto,sans-serif;font-stretch:75%;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--olive-l)}
+@media (max-width:900px){
+  .nav ul{display:none}
+  .hero{padding:56px 0 48px}.hero-grid{grid-template-columns:1fr;gap:36px}
+  .nums{grid-template-columns:repeat(2,1fr)}.num{margin-right:0;padding:26px 16px;border-right:none;border-bottom:1px solid var(--rule)}
+  .cards{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}.gallery figure{grid-column:auto!important}
+  .head{flex-direction:column;align-items:start}
+  .dl{grid-template-columns:1fr;gap:32px}.dl img{max-width:240px}.dl ul{columns:1}
+  section.block{padding:56px 0}
+}
 </style>
 </head>
 <body>
-<main><h1>Mideast Lens</h1><p>Coming soon</p></main>
+<header><div class="wrap nav">
+  <a class="logo" href="./">MIDEAST<span>LENS</span></a>
+  <ul><li><a href="#sections">Fact Sheet</a></li><li><a href="#maps">Maps</a></li><li><a href="fact-sheet.html#resources">Resources</a></li><li><a href="fact-sheet.html#definitions">Definitions</a></li></ul>
+  <a class="btn sm primary" href="Israel-Fact-Sheet-Mideast-Lens.pdf" download>Download PDF</a>
+</div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="kicker">Israel &amp; the Middle East</div>
+    <h1>Get the <em>context</em> the headlines leave out.</h1>
+    <p class="lede">Facts, maps and figures on Israel and the Middle East, with sources from a Jerusalem perspective.</p>
+    <div class="cta">
+      <a class="btn primary" href="fact-sheet.html">Read the Fact Sheet →</a>
+      <a class="btn ghost" href="Israel-Fact-Sheet-Mideast-Lens.pdf" download>Download PDF</a>
+    </div>
+  </div>
+  <figure class="hero-map"><img src="img/map-israel.jpg" alt="Map of Israel and its neighbours, from Beirut to the Gulf of Aqaba"><figcaption>A narrow land: Israel at its waist is about 15 km wide.</figcaption></figure>
+</div></section>
+
+<section class="numbers"><div class="wrap nums">
+  <div class="num"><div class="v cond">10.9<small>M</small></div><p>people live in Israel, 69% of them Jews</p></div>
+  <div class="num"><div class="v cond">46<small>%</small></div><p>of all Jews worldwide live in Israel</p></div>
+  <div class="num"><div class="v cond">~15<small>km</small></div><p>Israel’s narrowest width, between the sea and Samaria</p></div>
+  <div class="num"><div class="v cond">1 <small>vs</small> 57</div><p>one Jewish state; 57 members of the Organisation of Islamic Cooperation</p></div>
+  <div class="num"><div class="v cond">~5<small>×</small></div><p>as many people killed by Non-Israeli Arab terror in Judea &amp; Samaria, 2024–25</p></div>
+</div></section>
+
+<section class="block" id="sections"><div class="wrap">
+  <div class="head"><h2 class="cond">The Israel Fact Sheet</h2><p>Fifteen pages of numbers, history, maps and sources — read it online or download the A4 PDF.</p></div>
+  <div class="cards">
+    <a class="card" href="fact-sheet.html#population"><div class="n">01</div><h3 class="cond">Who Lives in Israel</h3><p>Population, faith identities, and the people of Judea, Samaria and Gaza.</p><span class="go">READ →</span></a>
+    <a class="card" href="fact-sheet.html#geography"><div class="n">02</div><h3 class="cond">A Small Land in a Large Region</h3><p>Israel beside the 21 Arab states and the 57-member Islamic world.</p><span class="go">READ →</span></a>
+    <a class="card" href="fact-sheet.html#government"><div class="n">03</div><h3 class="cond">Government &amp; the Knesset</h3><p>A parliamentary democracy: the 26th Knesset, the coalition and the opposition.</p><span class="go">READ →</span></a>
+    <a class="card" href="fact-sheet.html#timeline"><div class="n">04</div><h3 class="cond">From the Ottomans to Today</h3><p>The key dates, wars and turning points, through to the October 7th War.</p><span class="go">READ →</span></a>
+    <a class="card" href="fact-sheet.html#security"><div class="n">05</div><h3 class="cond">Security Buffer Zones</h3><p>Where the IDF holds ground in Lebanon, Syria and Gaza — mapped.</p><span class="go">READ →</span></a>
+    <a class="card" href="fact-sheet.html#judea-samaria"><div class="n">06</div><h3 class="cond">“Settler Violence”: The Numbers</h3><p>What the UN counts, what Israel’s security services record, and who is killing whom.</p><span class="go">READ →</span></a>
+    <a class="card" href="fact-sheet.html#resources"><div class="n">07</div><h3 class="cond">Beginning Resources</h3><p>The films, books and short videos to start with.</p><span class="go">READ →</span></a>
+    <a class="card" href="fact-sheet.html#digging-deeper"><div class="n">08</div><h3 class="cond">Digging Deeper</h3><p>History, media bias, the NGO war, and the Church and Israel.</p><span class="go">READ →</span></a>
+    <a class="card" href="fact-sheet.html#definitions"><div class="n">09</div><h3 class="cond">Definitions</h3><p>Jews, Judaism, Israel, Zionism and Jew-hatred — for accuracy and clarity.</p><span class="go">READ →</span></a>
+  </div>
+</div></section>
+
+<section class="block maps" id="maps"><div class="wrap">
+  <div class="head"><h2 class="cond">Maps</h2><p>Drawn from Natural Earth and official sources. Jerusalem is always marked as the capital.</p></div>
+  <div class="gallery">
+    <figure class="g1"><a href="img/map-israel.jpg"><img src="img/map-israel.jpg" alt="Israel and its neighbours" loading="lazy"></a><figcaption><b>A Narrow Land</b>Israel from the Golan to Eilat.</figcaption></figure>
+    <figure class="g2"><a href="img/map-zoom.jpg"><img src="img/map-zoom.jpg" alt="Israel and the Arab world" loading="lazy"></a><figcaption><b>Israel and the Arab World</b>One Jewish state among 21 Arab states.</figcaption></figure>
+    <figure class="g3"><a href="img/map-region.jpg"><img src="img/map-region.jpg" alt="Israel and the Islamic world" loading="lazy"></a><figcaption><b>The Islamic World</b>The 57 member states of the OIC.</figcaption></figure>
+    <figure class="g4"><a href="img/map-buffer-overview.jpg"><img src="img/map-buffer-overview.jpg" alt="Israel's security buffer zones" loading="lazy" style="object-position:top"></a><figcaption><b>Security Buffer Zones</b>Lebanon, Syria and Gaza, 2026.</figcaption></figure>
+    <figure class="g5"><a href="img/map-buffer-north.jpg"><img src="img/map-buffer-north.jpg" alt="Northern buffer zones" loading="lazy"></a><figcaption><b>Lebanon &amp; Syria</b>From the coast to Mount Hermon.</figcaption></figure>
+    <figure class="g6"><a href="img/map-buffer-gaza.jpg"><img src="img/map-buffer-gaza.jpg" alt="Gaza and the Yellow Line" loading="lazy"></a><figcaption><b>Gaza</b>The Yellow Line, October 2025.</figcaption></figure>
+    <figure class="g7"><a href="img/map-world.jpg"><img src="img/map-world.jpg" alt="OIC members worldwide" loading="lazy" style="object-fit:contain;background:#C9DDE4"></a><figcaption><b>Beyond the Region</b>1.5 billion Muslims, from Indonesia to Guyana.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="context"><b>CONTEXT:</b>Accurate demographic statistics are essential and have become part of the conflict. Every figure in the Fact Sheet is footnoted to its source, so you can check it yourself.<small>From the Mideast Lens Israel Fact Sheet, December 2026.</small></div>
+</div></section>
+
+<section class="block" style="padding-top:0"><div class="wrap dl">
+  <img src="img/cover-01.png" alt="Cover page of the Israel Fact Sheet">
+  <div>
+    <div class="kicker">Free download · A4 PDF · 15 pages</div>
+    <h2 class="cond" style="margin:12px 0 4px">Take the Fact Sheet with you</h2>
+    <ul>
+      <li>Population &amp; faith</li><li>Maps of Israel &amp; the region</li><li>Government &amp; the Knesset</li><li>Timeline to 2026</li><li>Security buffer zones</li><li>“Settler violence” in numbers</li><li>Books, films &amp; videos</li><li>Definitions</li>
+    </ul>
+    <a class="btn primary" href="Israel-Fact-Sheet-Mideast-Lens.pdf" download>Download the PDF</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="logo" href="./">MIDEAST<span>LENS</span></a>
+  <span>Israel &amp; the Middle East, with sources from a Jerusalem perspective.</span>
+  <span class="preview">Preview · not yet public</span>
+</div></footer>
 </body>
 </html>
