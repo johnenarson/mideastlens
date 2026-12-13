@@ -1143,6 +1143,16 @@ table.sv td.m{color:var(--muted);font-weight:400}
 .exc.no .exl{color:var(--ink)}
 .exq{font-family:Lora;font-style:italic;font-size:9pt;line-height:1.45;color:var(--ink)}
 .exw{font-size:7.8pt;line-height:1.45;color:var(--body);margin-top:2mm;padding-top:1.6mm;border-top:.6pt solid #D9D9D3}
+
+.big .sub{display:block;font-size:13pt;color:var(--muted);margin:1.2mm 0 0;font-weight:700}
+.big .sub sup{font-size:7pt;color:var(--olive-d);vertical-align:.5em}
+.xian{display:grid;grid-template-columns:repeat(3,1fr);gap:0 5mm;margin-top:4mm;border-top:1.2pt solid var(--ink);padding-top:2.2mm}
+.xian .xh{grid-column:1/-1;font-family:Roboto;font-stretch:75%;font-weight:700;font-size:7.6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--olive-d);margin-bottom:1.2mm}
+.xian .xh sup{font-size:5.6pt;letter-spacing:0}
+.xian .n{font-family:Roboto;font-stretch:75%;font-weight:800;font-size:19pt;line-height:1;color:var(--ink)}
+.xian .l{font-size:7.6pt;line-height:1.35;margin-top:1mm;color:#3A3A37}
+.xian .l b{color:var(--ink)}
+#faith .nmap img{height:146mm!important;object-fit:contain!important;object-position:center!important}
 </style>
 </head>
 <body>
@@ -1186,12 +1196,18 @@ table.sv td.m{color:var(--muted);font-weight:400}
 <section class="page" id="faith">
   <div class="runhead"><div class="logo sm"><span class="g">MIDEAST</span><span class="c">LENS</span></div><div class="t">Israel <b>Fact Sheet</b></div></div>
   <div class="kicker">02 · Faith</div>
-  <h2 class="big">Faith identities</h2>
+  <h2 class="big">Faith identities<small class="sub">of Israeli citizens &amp; residents<sup>2</sup></small></h2>
   <div class="fbar"><div style="flex:73.5;background:#8A9A1F"></div><div style="flex:18.1;background:#2F3A1E"></div><div style="flex:1.9;background:#C9D08A"></div><div style="flex:1.6;background:#7C7F74"></div><div style="flex:4.9;background:#E3E4DC"></div></div>
-  <div class="flegend fl2"><span><i style="background:#8A9A1F"></i>Jewish <b>73.5%</b></span><span><i style="background:#2F3A1E"></i>Muslim <b>18.1%</b></span><span><i style="background:#C9D08A"></i>Christian <b>1.9%</b></span><span><i style="background:#7C7F74"></i>Druze <b>1.6%</b></span><span><i style="background:#E3E4DC"></i>Other <b>4.9%</b><sup>3</sup></span></div>
-  <p class="fnote"><b>Israel is home to nearly half of all Jews worldwide</b> — about 46%, some 7.2 million of 15.8 million.<sup>2</sup></p>
+  <div class="flegend fl2"><span><i style="background:#8A9A1F"></i>Jewish <b>73.5%</b></span><span><i style="background:#2F3A1E"></i>Muslim <b>18.1%</b></span><span><i style="background:#C9D08A"></i>Christian <b>1.9%</b></span><span><i style="background:#7C7F74"></i>Druze <b>1.6%</b></span><span><i style="background:#E3E4DC"></i>Other <b>4.9%</b></span></div>
+  <p class="fnote"><b>Israel is home to nearly half of all Jews worldwide</b> — about 46%, some 7.2 million of 15.8 million.<sup>3</sup></p>
+  <div class="xian">
+    <div class="xh">Christians in the land<sup>4</sup></div>
+    <div class="xc"><div class="n">184,200</div><div class="l"><b>Christians in Israel</b> · 1.9% of the population; about 4 in 5 are Arab Christians</div></div>
+    <div class="xc"><div class="n">≈46,000</div><div class="l"><b>Non-Israeli Christians</b> in Judea &amp; Samaria, under PA rule</div></div>
+    <div class="xc"><div class="n">≈600</div><div class="l"><b>Non-Israeli Christians</b> in Gaza, under Hamas rule · about 1,000 before the war</div></div>
+  </div>
   <div class="nmap"><img src="map-israel.png" alt="Map of Israel and its neighbours"></div>
-  <div class="fns"><p><sup>2</sup>Sergio DellaPergola, “World Jewish Population” (2026), and Jewish Agency figures.</p><p><sup>3</sup>CIA World Factbook, 2022 estimate, which calculates the population slightly differently.</p></div>
+  <div class="fns"><p><sup>2</sup>CIA World Factbook, 2022 estimate. It counts Israel’s citizens and permanent residents, including eastern Jerusalem and the Golan Heights. Non-Israeli Arabs in Judea, Samaria and Gaza are not included; the Factbook lists them separately.</p><p><sup>3</sup>Sergio DellaPergola, “World Jewish Population” (2026), and Jewish Agency figures.</p><p><sup>4</sup>Israel: Central Bureau of Statistics, Christmas 2025 release (24 Dec 2025, preliminary; people on Israel’s Population Register, so foreign workers and clergy are excluded; Arab share as of end 2024). Judea &amp; Samaria: PCBS 2017 census, the latest count by religion (about 47,000 Christians, some 98% of them in Judea &amp; Samaria; eastern Jerusalem excluded, as its Christians are in Israel’s figure). Gaza: Holy Family parish and Latin Patriarchate estimates, December 2025.</p></div>
   <div class="foot"><span class="pg">PAGE 2</span><span>Context on Israel &amp; the Middle East from a Jerusalem Perspective</span><span class="url">MIDEAST<span>LENS</span>.ORG</span></div>
 </section>
 
@@ -1359,21 +1375,21 @@ table.sv td.m{color:var(--muted);font-weight:400}
     <div class="ev key"><div class="y">2019–22</div><div class="x"><b class="h">Five National Elections in Four Years</b> — a Western democratic record. The final, clear victor is Netanyahu, with the most conservative government in Israel’s history. The Left (Ehud Barak, Yair Lapid and left-wing NGOs) vows to make it impossible for the Right to govern, and to topple the government through protest — violent if need be. But what to protest about?</div></div>
     <div class="ev key"><div class="y">2023</div><div class="x"><b class="h">Judicial Reform.</b> The conservative government moves to fulfil its electoral promise to reform the judiciary — restoring a basic democratic balance of power common in Western democracies. The Left, which lost the election but is overrepresented in the judiciary, media and business, rallies the public and parts of the IDF — with international support, including from President Biden — to civil disobedience, claiming the Right is seizing dictatorial powers. Israel is rocked by months of deep division.</div></div>
     <div class="ev"><div class="y">2023 · Jan–Oct</div><div class="x"><b>Rising Terrorism.</b> An unprecedented tide of lone-wolf attacks in Judea and Samaria, ambushing and murdering Jews. The PLO’s “pay-to-slay” program keeps rewarding killings with international aid money, which Biden reinstated after Trump.</div></div>
-    <div class="ev key"><div class="y">7 Oct 2023</div><div class="x"><b class="h">Hamas Terrorist Invasion.</b> 1,200 Israelis massacred, 250+ kidnapped, 5,600+ wounded; 9,000+ Hamas rockets fired (as of November 2023).<sup>4</sup></div></div>
+    <div class="ev key"><div class="y">7 Oct 2023</div><div class="x"><b class="h">Hamas Terrorist Invasion.</b> 1,200 Israelis massacred, 250+ kidnapped, 5,600+ wounded; 9,000+ Hamas rockets fired (as of November 2023).<sup>5</sup></div></div>
     <div class="ev key"><div class="y">2026</div><div class="x"><b class="h">Elections for the 26th Knesset</b> (27 Oct). No bloc wins a majority. On 10 Dec, Gadi Eisenkot is sworn in as Israel’s 15th prime minister, heading a minority coalition; Netanyahu becomes leader of the opposition.</div></div>
     <div class="ops" style="margin-top:6mm;margin-left:0">
       <div class="hd"><h3>Five Gaza “wars” with Hamas</h3><span>Five rounds of “operations” — but never a “war”</span></div>
       <table>
         <tr><td class="yy">2008–09</td><td class="nm">Operation Cast Lead</td><td>To stop Hamas rockets on Sderot and beyond. Limited ground incursion; 22 days of bitter fighting, heavy losses, no clear victory.</td><td class="rk"></td></tr>
-        <tr><td class="yy">2012</td><td class="nm">Operation Pillar of Defense</td><td></td><td class="rk">1,506 rockets</td></tr>
-        <tr><td class="yy">2014</td><td class="nm">Operation Protective Edge</td><td>32 terror tunnels, 5 infiltrations.</td><td class="rk">4,500+ rockets</td></tr>
+        <tr><td class="yy">2012</td><td class="nm">Operation Pillar of Defense</td><td>1,506 rocket attacks on Israel.</td><td class="rk">1,506 rockets</td></tr>
+        <tr><td class="yy">2014</td><td class="nm">Operation Protective Edge</td><td>32 Hamas terror tunnels, 5 infiltrations.</td><td class="rk">4,500+ rockets</td></tr>
         <tr><td class="yy">2021</td><td class="nm">Operation Guardian of the Walls</td><td>About 15% of Hamas rockets fell on Gaza’s own population.</td><td class="rk">4,400 rockets</td></tr>
         <tr><td class="yy">2021</td><td class="nm">“Gaza Barrier” completed</td><td>High-tech, 64 km, $1.11 billion — built to stop terror tunnels and infiltration. “The iron wall of our policy on defense.”</td><td class="rk"></td></tr>
         <tr><td class="yy">2023</td><td class="nm">Operation Shield and Arrow</td><td></td><td class="rk">1,469 rockets</td></tr>
       </table>
     </div>
   </div>
-  <div class="fns"><p><sup>4</sup>Death toll: “Israel revises death toll from Oct. 7 Hamas assault, dropping it from 1,400 to 1,200,” <i>Times of Israel</i>, 11 Nov 2023. Wounded and rockets: International Institute for Counter-Terrorism, ict.org.il, 13 Nov 2023.</p></div>
+  <div class="fns"><p><sup>5</sup>Death toll: “Israel revises death toll from Oct. 7 Hamas assault, dropping it from 1,400 to 1,200,” <i>Times of Israel</i>, 11 Nov 2023. Wounded and rockets: International Institute for Counter-Terrorism, ict.org.il, 13 Nov 2023.</p></div>
   <div class="foot"><span class="pg">PAGE 8</span><span>Context on Israel &amp; the Middle East from a Jerusalem Perspective</span><span class="url">MIDEAST<span>LENS</span>.ORG</span></div>
 </section>
 
@@ -1382,7 +1398,7 @@ table.sv td.m{color:var(--muted);font-weight:400}
   <div class="runhead"><div class="logo sm"><span class="g">MIDEAST</span><span class="c">LENS</span></div><div class="t">Israel <b>Fact Sheet</b></div></div>
   <div class="kicker">08 · Security</div>
   <h2 class="big">Security Buffer Zones</h2>
-  <div class="context"><span class="lab">CONTEXT:</span>During the October 7th War (2023–2026), in order to stop the Iranian regime’s “ring of fire” proxy attacks from Hamas, Hezbollah, and militant instability in Syria, Israel has seized the following strategic buffer zones for border security with Lebanon, Syria and Gaza — without making any territorial claims.<sup>5</sup></div>
+  <div class="context"><span class="lab">CONTEXT:</span>During the October 7th War (2023–2026), in order to stop the Iranian regime’s “ring of fire” proxy attacks from Hamas, Hezbollah, and militant instability in Syria, Israel has seized the following strategic buffer zones for border security with Lebanon, Syria and Gaza — without making any territorial claims.<sup>6</sup></div>
   <div class="bzgrid">
     <div class="bzl">
       <img class="bzmap" src="map-buffer-overview.png" alt="Overview map of Israel's buffer zones in Lebanon, Syria and Gaza">
@@ -1398,7 +1414,7 @@ table.sv td.m{color:var(--muted);font-weight:400}
       <figure><img class="bzmap" src="map-buffer-gaza.png" alt="Map of the Gaza Strip and the Yellow Line"><figcaption><b>Gaza.</b> The Yellow Line as drawn at the October 2025 ceasefire.</figcaption></figure>
     </div>
   </div>
-  <div class="fns"><p><sup>5</sup>Zones traced from IDF maps (Lebanon, June 2026), AFP (Gaza, Oct 2025) and the UN Golan buffer zone; approximate. Gaza control figures: <i>Times of Israel</i>, Dec 2026.</p></div>
+  <div class="fns"><p><sup>6</sup>Zones traced from IDF maps (Lebanon, June 2026), AFP (Gaza, Oct 2025) and the UN Golan buffer zone; approximate. Gaza control figures: <i>Times of Israel</i>, Dec 2026.</p></div>
   <div class="foot"><span class="pg">PAGE 9</span><span>Context on Israel &amp; the Middle East from a Jerusalem Perspective</span><span class="url">MIDEAST<span>LENS</span>.ORG</span></div>
 </section>
 
@@ -1407,17 +1423,17 @@ table.sv td.m{color:var(--muted);font-weight:400}
   <div class="runhead"><div class="logo sm"><span class="g">MIDEAST</span><span class="c">LENS</span></div><div class="t">Israel <b>Fact Sheet</b></div></div>
   <div class="kicker">09 · Judea &amp; Samaria</div>
   <h2 class="big">“Settler Violence”: The Numbers Behind the Label</h2>
-  <div class="context"><span class="lab">CONTEXT:</span>Violence by Jewish extremists in Judea and Samaria is real, and Israel’s security services prosecute it as terrorism. But the figures quoted abroad come mostly from a UN database that counts Temple Mount visits, school hikes and Non-Israeli Arabs shot while attacking Israelis as “settler violence.” The real offenders are a few hundred people — not half a million residents.<sup>6</sup></div>
+  <div class="context"><span class="lab">CONTEXT:</span>Violence by Jewish extremists in Judea and Samaria is real, and Israel’s security services prosecute it as terrorism. But the figures quoted abroad come mostly from a UN database that counts Temple Mount visits, school hikes and Non-Israeli Arabs shot while attacking Israelis as “settler violence.” The real offenders are a few hundred people — not half a million residents.<sup>7</sup></div>
   <div class="svstats">
-    <div><div class="v">~0.1<em>%</em></div><p>of Jewish residents of Judea &amp; Samaria were involved in nationalist violence in 2026: <b>about 600 people out of 541,000</b>, per the Shin Bet.<sup>7</sup></p></div>
-    <div><div class="v">1–10<em>%</em></div><p><b>max</b> of the UN’s “settler violence” entries, 2016–2023: at most <b>833 of 8,332</b> allege injury, and half of those are mutual clashes or security-force cases.<sup>6</sup></p></div>
-    <div><div class="v">61</div><p><b>indictments in 2025</b>, from 967 police cases, while the UN counted more than <b>1,800</b> “settler attacks” that year.<sup>8</sup></p></div>
+    <div><div class="v">~0.1<em>%</em></div><p>of Jewish residents of Judea &amp; Samaria were involved in nationalist violence in 2026: <b>about 600 people out of 541,000</b>, per the Shin Bet.<sup>8</sup></p></div>
+    <div><div class="v">1–10<em>%</em></div><p><b>max</b> of the UN’s “settler violence” entries, 2016–2023: at most <b>833 of 8,332</b> allege injury, and half of those are mutual clashes or security-force cases.<sup>7</sup></p></div>
+    <div><div class="v">61</div><p><b>indictments in 2025</b>, from 967 police cases, while the UN counted more than <b>1,800</b> “settler attacks” that year.<sup>9</sup></p></div>
   </div>
   <div class="svgrid">
     <div>
       <h3 class="sv">What the UN counted</h3>
       <svg viewBox="0 0 400 232" width="100%" xmlns="http://www.w3.org/2000/svg"><text x="0" y="14" font-family="Open Sans" font-size="14" font-weight="600" fill="#1C1E19">All UN “settler violence” entries, 2016–Apr 2023</text><rect x="0" y="21" width="334.0" height="20" rx="2" fill="#7C7F74"/><text x="340.0" y="38" font-family="Roboto" font-stretch="75%" font-weight="800" font-size="20" fill="#1C1E19">8,332</text><text x="0" y="72" font-family="Open Sans" font-size="14" font-weight="600" fill="#1C1E19">Eastern Jerusalem (1,361 Temple Mount visits)</text><rect x="0" y="79" width="68.3" height="20" rx="2" fill="#C9D08A"/><text x="74.3" y="96" font-family="Roboto" font-stretch="75%" font-weight="800" font-size="20" fill="#1C1E19">1,704</text><text x="0" y="130" font-family="Open Sans" font-size="14" font-weight="600" fill="#1C1E19">Hiking and touring</text><rect x="0" y="137" width="64.7" height="20" rx="2" fill="#C9D08A"/><text x="70.7" y="154" font-family="Roboto" font-stretch="75%" font-weight="800" font-size="20" fill="#1C1E19">1,613</text><text x="0" y="188" font-family="Open Sans" font-size="14" font-weight="600" fill="#1C1E19">Left after review: unverified allegations of injury</text><rect x="0" y="195" width="33.4" height="20" rx="2" fill="#2F3A1E"/><text x="39.4" y="212" font-family="Roboto" font-stretch="75%" font-weight="800" font-size="20" fill="#1C1E19">833</text></svg>
-      <p class="svnote">Regavim’s review also removed clashes with security forces, attackers shot mid-attack, accidents and duplicates. 98–99% of all entries involve Israeli security forces, not civilians.<sup>6</sup></p>
+      <p class="svnote">Regavim’s review also removed clashes with security forces, attackers shot mid-attack, accidents and duplicates. 98–99% of all entries involve Israeli security forces, not civilians.<sup>7</sup></p>
     </div>
     <div>
       <h3 class="sv">Also logged as “settler violence”</h3>
@@ -1428,10 +1444,10 @@ table.sv td.m{color:var(--muted);font-weight:400}
         <li><b>Legal infrastructure work</b> by the Israeli government</li>
         <li><b>Clashes with the IDF</b> — not with civilians at all</li>
       </ul>
-      <div class="example"><span class="lab">EXAMPLE</span>On 20 June 2023 a Hamas gunman murdered four Israelis at a restaurant near Eli before an armed civilian shot him. According to the Kohelet Policy Forum, the UN counted the terrorist as an Arab killed by a settler.<sup>9</sup></div>
+      <div class="example"><span class="lab">EXAMPLE</span>On 20 June 2023 a Hamas gunman murdered four Israelis at a restaurant near Eli before an armed civilian shot him. According to the Kohelet Policy Forum, the UN counted the terrorist as an Arab killed by a settler.<sup>10</sup></div>
     </div>
   </div>
-  <div class="fns"><p><sup>6</sup>Regavim, <i>False Flags and Real Agendas: “Settler Violence” – A Modern Blood Libel</i> (2025), pp. 9–15, 43–44: of 833 entries, 404 note mutual clashes and 272+ name security forces; Kohelet Policy Forum, <i>Settler Violence FAQ</i> (June 2026). <sup>7</sup>Shin Bet figures, <i>Jerusalem Post</i>, Dec 2026; population: WestBankJewishPopulationStats, 1 Jan 2026. <sup>8</sup>Siboni &amp; Winner, JISS (Apr 2026); OCHA Humanitarian Update #352 (Jan 2026). <sup>9</sup>Kohelet, <i>Settler Violence FAQ</i>.</p></div>
+  <div class="fns"><p><sup>7</sup>Regavim, <i>False Flags and Real Agendas: “Settler Violence” – A Modern Blood Libel</i> (2025), pp. 9–15, 43–44: of 833 entries, 404 note mutual clashes and 272+ name security forces; Kohelet Policy Forum, <i>Settler Violence FAQ</i> (June 2026). <sup>8</sup>Shin Bet figures, <i>Jerusalem Post</i>, Dec 2026; population: WestBankJewishPopulationStats, 1 Jan 2026. <sup>9</sup>Siboni &amp; Winner, JISS (Apr 2026); OCHA Humanitarian Update #352 (Jan 2026). <sup>10</sup>Kohelet, <i>Settler Violence FAQ</i>.</p></div>
   <div class="foot"><span class="pg">PAGE 10</span><span>Context on Israel &amp; the Middle East from a Jerusalem Perspective</span><span class="url">MIDEAST<span>LENS</span>.ORG</span></div>
 </section><section class="page" id="disparity">
   <div class="runhead"><div class="logo sm"><span class="g">MIDEAST</span><span class="c">LENS</span></div><div class="t">Israel <b>Fact Sheet</b></div></div>
@@ -1439,15 +1455,15 @@ table.sv td.m{color:var(--muted);font-weight:400}
   <h2 class="big">The Disparity: Who Is Killing Whom</h2>
   <div class="context"><span class="lab">CONTEXT:</span>On Israel’s own security data, Non-Israeli Arab terror in Judea and Samaria is organized, armed and lethal. Jewish nationalist crime is mostly arson, vandalism and assault by a small group.</div>
   <div class="svstats" style="grid-template-columns:1.25fr 1fr;margin:4mm 0 3mm">
-    <div><div class="v">26–55<em>×</em></div><p><b>more Non-Israeli Arab attacks per year</b> recorded by the IDF (2018–2022) than even the UN’s maximum of possible settler incidents — 833 unverified allegations in 7.5 years, about 114 a year. Calculated from Regavim’s and Amit Segal’s figures.<sup>10</sup></p></div>
-    <div><div class="v">~5<em>×</em></div><p><b>as many killed:</b> 54 Israelis murdered in 2024–25, against 10 Non-Israeli Arabs killed in Jewish nationalist attacks, on IDF and Shin Bet data.<sup>11</sup></p></div>
+    <div><div class="v">26–55<em>×</em></div><p><b>more Non-Israeli Arab attacks per year</b> recorded by the IDF (2018–2022) than even the UN’s maximum of possible settler incidents — 833 unverified allegations in 7.5 years, about 114 a year. Calculated from Regavim’s and Amit Segal’s figures.<sup>11</sup></p></div>
+    <div><div class="v">~5<em>×</em></div><p><b>as many killed:</b> 54 Israelis murdered in 2024–25, against 10 Non-Israeli Arabs killed in Jewish nationalist attacks, on IDF and Shin Bet data.<sup>12</sup></p></div>
   </div>
   <div class="svgrid" style="grid-template-columns:1fr 1fr;margin-top:2mm">
     <div>
       <h3 class="sv">Deaths in Judea &amp; Samaria</h3>
       <svg viewBox="0 0 520 230" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M60,190 V66.5 q0,-4 4,-4 h56 q4,0 4,4 V190 Z" fill="#2F3A1E"/><text x="92.0" y="54.5" text-anchor="middle" font-family="Roboto" font-stretch="75%" font-weight="800" font-size="26" fill="#1C1E19">34</text><path d="M132,190 V171.5 q0,-4 4,-4 h56 q4,0 4,4 V190 Z" fill="#C9D08A"/><text x="164.0" y="159.5" text-anchor="middle" font-family="Roboto" font-stretch="75%" font-weight="800" font-size="26" fill="#1C1E19">6</text><text x="128" y="214" text-anchor="middle" font-family="Roboto" font-stretch="75%" font-weight="700" font-size="20" fill="#74776C">2024</text><path d="M290,190 V119.0 q0,-4 4,-4 h56 q4,0 4,4 V190 Z" fill="#2F3A1E"/><text x="322.0" y="107.0" text-anchor="middle" font-family="Roboto" font-stretch="75%" font-weight="800" font-size="26" fill="#1C1E19">20</text><path d="M362,190 V179.0 q0,-4 4,-4 h56 q4,0 4,4 V190 Z" fill="#C9D08A"/><text x="394.0" y="167.0" text-anchor="middle" font-family="Roboto" font-stretch="75%" font-weight="800" font-size="26" fill="#1C1E19">4</text><text x="358" y="214" text-anchor="middle" font-family="Roboto" font-stretch="75%" font-weight="700" font-size="20" fill="#74776C">2025</text><line x1="40" y1="190" x2="520" y2="190" stroke="#1C1E19" stroke-width="1.2"/></svg>
       <div class="flegend" style="margin-top:1mm"><span><i style="background:#2F3A1E"></i>Israelis murdered in Non-Israeli Arab terror attacks</span><span><i style="background:#C9D08A"></i>Non-Israeli Arabs killed in Jewish nationalist attacks</span></div>
-      <p class="svnote">The UN counts 9 Non-Israeli Arabs killed by settlers in 2025 — including cases disputed above.<sup>8</sup></p><div class="example" style="margin-top:3mm"><span class="lab">THE CLEAREST CASE</span>In July 2025 Awdah Hathaleen was shot dead in Umm al-Kheir. Settler Yinon Levi, filmed firing toward the crowd, was indicted in August 2026 for reckless manslaughter — the first such indictment since 7 October 2023. The trial is pending.<sup>13</sup></div>
+      <p class="svnote">The UN counts 9 Non-Israeli Arabs killed by settlers in 2025 — including cases disputed above.<sup>9</sup></p><div class="example" style="margin-top:3mm"><span class="lab">THE CLEAREST CASE</span>In July 2025 Awdah Hathaleen was shot dead in Umm al-Kheir. Settler Yinon Levi, filmed firing toward the crowd, was indicted in August 2026 for reckless manslaughter — the first such indictment since 7 October 2023. The trial is pending.<sup>14</sup></div>
     </div>
     <div>
       <h3 class="sv">2025 at a glance</h3>
@@ -1470,8 +1486,8 @@ table.sv td.m{color:var(--muted);font-weight:400}
     <tr><td>Israelis murdered in terror attacks</td><td class="m">—</td><td>41</td><td>34</td><td>20</td><td class="m">—</td></tr>
         <tr><td>Non-Israeli Arabs killed in Jewish nationalist attacks</td><td class="m">—</td><td class="m">—</td><td>6</td><td>4</td><td>7</td></tr>
   </table>
-  <p class="svnote">*2026 to November. Non-Israeli Arab terror fell sharply after the IDF’s 2025 counterterror campaign.<sup>12</sup></p>
-  <div class="fns"><p><sup>10</sup>Regavim, <i>False Flags and Real Agendas</i> (2025), p. 44; IDF attack counts as reported by Amit Segal (column, Dec 2023: 25,257 in 2019–2022) and <i>Makor Rishon</i> (2,921 in 2018). <sup>11</sup>Israelis murdered: security data via Kan News; Non-Israeli Arabs killed: IDF/Shin Bet data, <i>Times of Israel</i>, Nov 2026. <sup>12</sup>Shin Bet annual report 2025; IDF Central Command annual data, <i>Times of Israel</i> and <i>Jerusalem Post</i>, Jan 2026. <sup>13</sup>Israeli Ministry of Justice; AP, 6 Aug 2026.</p></div>
+  <p class="svnote">*2026 to November. Non-Israeli Arab terror fell sharply after the IDF’s 2025 counterterror campaign.<sup>13</sup></p>
+  <div class="fns"><p><sup>11</sup>Regavim, <i>False Flags and Real Agendas</i> (2025), p. 44; IDF attack counts as reported by Amit Segal (column, Dec 2023: 25,257 in 2019–2022) and <i>Makor Rishon</i> (2,921 in 2018). <sup>12</sup>Israelis murdered: security data via Kan News; Non-Israeli Arabs killed: IDF/Shin Bet data, <i>Times of Israel</i>, Nov 2026. <sup>13</sup>Shin Bet annual report 2025; IDF Central Command annual data, <i>Times of Israel</i> and <i>Jerusalem Post</i>, Jan 2026. <sup>14</sup>Israeli Ministry of Justice; AP, 6 Aug 2026.</p></div>
   <div class="foot"><span class="pg">PAGE 11</span><span>Context on Israel &amp; the Middle East from a Jerusalem Perspective</span><span class="url">MIDEAST<span>LENS</span>.ORG</span></div>
 </section>
 
