@@ -17,6 +17,8 @@ const litaniF = require('./litani.json');
 const jordanF = { type: 'FeatureCollection', features: water.rivers.filter(f => f.properties.name === 'Jordan' && f.properties.cla === 'River') };
 const suezF = { type: 'FeatureCollection', features: water.rivers.filter(f => f.properties.name === 'Suez Canal') };
 const lakesF = { type: 'FeatureCollection', features: [...water.lakes, require('./qaraoun.json')] };
+const gazaWest = require('./gaza_west.json');
+const gazaStrip = { type: 'Feature', geometry: { type: 'Polygon', coordinates: pal.geometry.coordinates.find(p => p[0][0][0] < 34.6) } };
 const W = 1780, H = 1660;
 const C = { sea: '#C9DDE4', land: '#EFEFEB', isr: '#FFFFFF', line: '#FFFFFF', ink: '#1C1E19', grey: '#9A9D94',
   water: '#5E7F8A', river: '#7FA8B6', dot: '#9C9C96' };
@@ -63,18 +65,18 @@ const halo = (c = '#fff') => `paint-order:stroke;stroke:${c};stroke-width:5px;st
 const t = (x, y, s, st, anchor = 'start', extra = '') => `<text x="${x}" y="${y}" text-anchor="${anchor}" style="${st}" ${extra}>${s}</text>`;
 
 let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-<defs><clipPath id="clip"><rect width="${W}" height="${H}"/></clipPath></defs>
+<defs><clipPath id="clip"><rect width="${W}" height="${H}"/></clipPath><clipPath id="gaza"><path d="${path(gazaStrip)}"/></clipPath><pattern id="hamas" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)"><rect width="4" height="4" fill="#FFFFFF"/><rect width="1.8" height="4" fill="#8E8E88"/></pattern></defs>
 <g clip-path="url(#clip)">
 <rect width="${W}" height="${H}" fill="${C.sea}"/>
 ${countries.filter(c => d3.geoArea(c) < 6).map(c => `<path d="${path(c)}" fill="${C.land}"/>`).join("")}
-<path d="${path(borders)}" fill="none" stroke="${C.line}" stroke-width="2.4"/>
+<path d="${path(borders)}" fill="none" stroke="${C.line}" stroke-width="3.6"/>
 <path d="${path(isrUnion)}" fill="${C.isr}"/>
 <path d="${path(suezF)}" fill="none" stroke="${C.sea}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="${path(litaniF)}" fill="none" stroke="${C.river}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="${path(litaniF)}" fill="none" stroke="${C.river}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-<path d="${path(jordanF)}" fill="none" stroke="${C.river}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="${path(jordanF)}" fill="none" stroke="${C.river}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="${path(gazaWest)}" fill="url(#hamas)" clip-path="url(#gaza)"/>
 <path d="${path(pal)}" fill="none" stroke="${C.dot}" stroke-width="2.2" stroke-dasharray="0.1 5" stroke-linecap="round"/>
-<path d="${line(golanLine)}" fill="none" stroke="${C.dot}" stroke-width="2.2" stroke-dasharray="0.1 5" stroke-linecap="round"/>
 <path d="${path(isrUnion)}" fill="none" stroke="${C.ink}" stroke-width="2.6" stroke-linejoin="round"/>
 <path d="${path(lakesF)}" fill="${C.sea}" stroke="#A9C3CC" stroke-width="1"/>
 </g>
@@ -83,8 +85,9 @@ ${countries.filter(c => d3.geoArea(c) < 6).map(c => `<path d="${path(c)}" fill="
 const [mx, my] = P(33.25, 32.62); o += t(mx, my, 'Mediterranean Sea', `${F.sea};font-size:38px;fill:${C.water}`, 'middle');
 let [x, y] = P(35.66, 32.73); o += t(x + 6, y + 14, 'Sea of Galilee', `${F.sea};font-size:19px;fill:${C.water}`);
 [x, y] = P(35.60, 31.50); o += t(x + 10, y, 'Dead Sea', `${F.sea};font-size:20px;fill:${C.water}`);
-[x, y] = P(34.73, 28.98); o += t(x, y, 'Gulf of Aqaba', `${F.sea};font-size:19px;fill:${C.water}`, 'middle', `transform="rotate(66 ${x} ${y})"`);
-[x, y] = P(32.90, 29.30); o += t(x, y, 'Gulf of Suez', `${F.sea};font-size:19px;fill:${C.water}`, 'middle', `transform="rotate(56 ${x} ${y})"`);
+const along = (a, b) => { const p = P(...a), q = P(...b); let ang = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180; return ang.toFixed(1); };
+[x, y] = P(34.778, 29.02); o += t(x, y + 6, 'Gulf of Aqaba', `${F.sea};font-size:17px;fill:${C.water}`, 'middle', `transform="rotate(${along([34.725, 28.8], [34.89, 29.4])} ${x} ${y})"`);
+[x, y] = P(32.80, 29.15); o += t(x, y + 6, 'Gulf of Suez', `${F.sea};font-size:18px;fill:${C.water}`, 'middle', `transform="rotate(${along([32.9, 29.0], [32.735, 29.3])} ${x} ${y})"`);
 [x, y] = P(32.44, 30.68); o += t(x, y, 'Suez Canal', `${F.sea};font-size:19px;fill:${C.water};${halo(C.land)}`, 'middle', `transform="rotate(-84 ${x} ${y})"`);
 [x, y] = P(35.62, 32.30); o += t(x, y, 'Jordan River', `${F.sea};font-size:17px;fill:${C.water};${halo(C.land)}`, 'middle', `transform="rotate(-82 ${x} ${y})"`);
 [x, y] = P(35.40, 33.345); o += t(x, y - 12, 'Litani River', `${F.sea};font-size:17px;fill:${C.water};${halo(C.land)}`, 'middle');
