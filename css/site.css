@@ -322,9 +322,9 @@ a.it:hover b,a.it.on b{color:var(--mo)}
 .mast--knesset{background:#2a2a2a}
 .mast--knesset .mast-art{background:#2a2a2a}
 .mast--knesset .kbg{position:absolute;display:block;max-width:none;height:auto;border-radius:0;
-  width:auto;height:615px;left:calc(50% - 205px);top:-2px;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 84%,transparent 100%);
-          mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 84%,transparent 100%)}
+  width:auto;height:738px;left:calc(50% - 319px);top:-87px;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 13%,#000 90%,transparent 100%);
+          mask-image:linear-gradient(to right,transparent 0,#000 13%,#000 90%,transparent 100%)}
 .mast--knesset .mast-art::after{content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,rgba(20,20,20,.78) 0,rgba(20,20,20,.55) calc(50% - 60px),rgba(20,20,20,0) calc(50% + 160px)),
              linear-gradient(180deg,rgba(20,20,20,.35),rgba(20,20,20,0) 30%)}
