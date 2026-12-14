@@ -244,3 +244,74 @@ a.it:hover b,a.it.on b{color:var(--mo)}
 
 /* drop cap: three lines, accent colour */
 .body>p:first-of-type::first-letter{float:left;font-family:var(--cond);font-stretch:75%;font-weight:800;color:var(--orange);font-size:100px;line-height:.78;margin:6px 10px 0 -2px;text-transform:uppercase}
+
+/* ---------- placeholder graphic in a banner ---------- */
+.ph-art{position:absolute;top:130px;right:calc(50% - 515px);width:300px;height:290px;border:2px dashed rgba(58,58,58,.28);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:rgba(58,58,58,.45);background:rgba(255,255,255,.18)}
+@media (max-width:1100px){.ph-art{right:24px;width:320px}}
+@media (max-width:900px){.ph-art{display:none}}
+
+/* ---------- data pages (cheat sheet parts) ---------- */
+.data{background:#fff;padding:64px 0 30px}
+.data .wrap{max-width:980px}
+.data .lead{max-width:669px;margin:0 auto 46px}
+.data h2.sec{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:32px;line-height:1.05;color:#1C1E19;margin:56px 0 6px}
+.data .secnote{font-size:14px;color:var(--menu);margin:0 0 22px}
+.kick{font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--menu)}
+.leaders{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.leader{border-top:3px solid #1C1E19;padding:16px 0 6px}
+.leader.pm{border-top-color:var(--mo)}
+.leader .who{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:40px;line-height:1;color:#1C1E19;margin:8px 0 8px}
+.leader .role{font-size:14.5px;color:var(--text);line-height:1.5}
+.hemi{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.hemi svg{width:100%;height:auto;display:block}
+.hemi .total{text-align:center;font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--menu);margin-top:-6px}
+.leg{border-top:2px solid #1C1E19}
+.leg .row{display:grid;grid-template-columns:18px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.leg i{width:16px;height:16px;border-radius:50%;display:block}
+.leg .nm{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:19px;line-height:1.1;color:#1C1E19}
+.leg .nm small{display:block;font-family:"Open Sans",sans-serif;font-stretch:100%;font-weight:400;font-size:13px;color:var(--menu);margin-top:3px;line-height:1.4}
+.leg .nu{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:34px;color:#1C1E19}
+.vote{margin:16px 0 0;font-size:14px;line-height:1.6;color:var(--text);background:#F7F7F3;border-left:3px solid var(--orange);padding:12px 16px}
+.ktable{width:100%;border-collapse:collapse;font-size:15px}
+.ktable th{text-align:left;font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--menu);padding:0 10px 10px 0;border-bottom:2px solid #1C1E19}
+.ktable td{padding:12px 10px 12px 0;border-bottom:1px solid var(--rule);vertical-align:middle;color:var(--text)}
+.ktable td.p{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:19px;color:#1C1E19;white-space:nowrap}
+.ktable td.d{font-size:13.5px;color:var(--menu)}
+.ktable td.s{width:34%}
+.bar{display:flex;align-items:center;gap:10px}
+.bar b{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:22px;color:#1C1E19;min-width:28px;text-align:right}
+.bar i{display:block;height:12px;border-radius:2px;background:var(--mo)}
+.seatnote{font-size:13.5px;color:var(--menu);margin:12px 0 0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid #1C1E19}
+.facts div{padding:18px 18px 18px 0;border-bottom:1px solid var(--rule)}
+.facts b{display:block;font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:42px;line-height:1;color:#1C1E19}
+.facts b small{font-size:.5em;color:var(--orange);margin-left:2px}
+.facts span{display:block;font-size:14px;color:var(--text);line-height:1.45;margin-top:8px}
+.csband{margin-top:70px;background:#F7F7F3;border-top:1px solid var(--rule);padding:44px 0}
+.csband .wrap{max-width:980px;display:grid;grid-template-columns:150px 1fr auto;gap:34px;align-items:center}
+.csband img{width:100%;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.15)}
+.csband h3{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:30px;margin:4px 0 6px;color:#1C1E19}
+.csband p{margin:0;color:var(--text);font-size:15px;line-height:1.55;max-width:470px}
+.lockup{font-family:var(--cond);font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.lockup .g{color:#1C1E19}.lockup .c{color:var(--mo)}.lockup em{font-style:normal;color:var(--orange);margin-left:6px}
+@media (max-width:900px){
+  .leaders,.hemi{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}
+  .csband .wrap{grid-template-columns:110px 1fr}
+  .csband .btns{grid-column:1/-1}
+  .ktable td.d,.ktable th.d{display:none}
+}
+
+/* ---------- Israel Cheat Sheet download page ---------- */
+.cs{background:#fff;padding:64px 0 70px}
+.cs .wrap{max-width:980px;display:grid;grid-template-columns:330px 1fr;gap:56px;align-items:start}
+.cs .cover{width:100%;border-radius:6px;box-shadow:0 22px 50px rgba(28,30,25,.2);border:1px solid var(--rule)}
+.cs h2{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:40px;line-height:1;margin:8px 0 16px;color:#1C1E19}
+.cs .pitch{font-family:var(--serif);font-size:18px;line-height:1.7;color:var(--text);margin:0 0 26px}
+.cs .pitch i{color:#1C1E19}
+.cs .btns{margin-bottom:30px}
+.cs ul.inside{list-style:none;margin:0;padding:0;border-top:2px solid #1C1E19;columns:2;column-gap:28px}
+.cs ul.inside li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14.5px;color:var(--text);display:flex;justify-content:space-between;gap:10px}
+.cs ul.inside li a{color:var(--mo);font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.cs .small{font-size:13px;color:var(--menu);margin-top:18px}
+@media (max-width:900px){.cs .wrap{grid-template-columns:1fr}.cs .cover{max-width:260px}.cs ul.inside{columns:1}}

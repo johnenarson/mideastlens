@@ -11,15 +11,18 @@ MENU = [('Sound', 'Bites', None), ('The', 'Players', 'lab/the-players/'), ('Wive
 TAGLINE = 'Facts, context, and sources from a Jerusalem perspective.'
 
 def tree_items(rel, lab=True):
-    """Menu tree: (label, href or None, [children]) — children are (label, href or None)."""
-    L = (lambda p: f'{rel}lab/{p}') if lab else (lambda p: None)
+    """Menu: only pages that exist. (label, href, [(child, href)])"""
+    L = lambda p: f'{rel}lab/{p}'
+    cs = [('Government &amp; the Knesset', f'{rel}cheat-sheet/knesset/'),
+          ('Read it online', f'{rel}fact-sheet.html'),
+          ('Download the PDF', f'{rel}Israel-Cheat-Sheet-Mideast-Lens.pdf')]
+    dig = [('Resources', f'{rel}fact-sheet.html#resources'), ('Definitions', f'{rel}fact-sheet.html#definitions')]
     items = [('Home', f'{rel}lab/' if lab else (rel or './'), [])]
     if lab:
-        items.append(('Start Here', None, [('The Middle East', L('middle-east/')), ('The Charter of Hamas', L('hamas-charter/')), ('Short-term Memory Loss', L('short-term-memory-loss/'))]))
-    items += [('Sound Bites', None, []),
-              ('The Players', L('the-players/'), [('The Charter of Hamas', L('hamas-charter/')), ('The PLO &amp; the PA', None), ('Iran’s Proxies', None)]),
-              ('Wives Tales', None, []), ('Mass Consciousness', None, []), ('Sewer System', None, []), ('Tragically Flawed', None, []),
-              ('Keep Digging', f'{rel}fact-sheet.html#digging-deeper', [('The Israel Fact Sheet', f'{rel}fact-sheet.html'), ('Resources', f'{rel}fact-sheet.html#resources'), ('Definitions', f'{rel}fact-sheet.html#definitions'), ('Download the PDF', f'{rel}Israel-Fact-Sheet-Mideast-Lens.pdf')])]
+        items += [('Start Here', None, [('The Middle East', L('middle-east/')), ('The Charter of Hamas', L('hamas-charter/')), ('Short-term Memory Loss', L('short-term-memory-loss/'))]),
+                  ('The Players', L('the-players/'), [('The Charter of Hamas', L('hamas-charter/'))])]
+    items += [('Israel Cheat Sheet', f'{rel}cheat-sheet/', cs),
+              ('Keep Digging', f'{rel}fact-sheet.html#digging-deeper', dig)]
     return items
 
 def tree(rel, lab=True, on=None):
@@ -70,8 +73,8 @@ def drawer(rel, on=None, lab=True):
 <script src="{rel}js/menu.js" defer></script>
 '''
 
-def brand(rel):
-    return f'<a class="brand" href="{rel}lab/"><img src="{rel}img/mel-logo-light.png" alt="Mideast Lens" width="318" height="80"></a>'
+def brand(rel, lab=True):
+    return f'<a class="brand" href="{rel + "lab/" if lab else (rel or "./")}"><img src="{rel}img/mel-logo-light.png" alt="Mideast Lens" width="318" height="80"></a>'
 
 def head(title, rel):
     return f'''<!DOCTYPE html>
@@ -88,22 +91,22 @@ def head(title, rel):
 <body>
 '''
 
-def foot(rel, on=None):
-    return drawer(rel, on) + f'''<footer><div class="wrap">
-  <a class="brandf" href="{rel}lab/"><img src="{rel}img/mel-logo-light.png" alt="Mideast Lens"></a>
+def foot(rel, on=None, lab=True):
+    return drawer(rel, on, lab) + f'''<footer><div class="wrap">
+  <a class="brandf" href="{rel + "lab/" if lab else (rel or "./")}"><img src="{rel}img/mel-logo-light.png" alt="Mideast Lens"></a>
   <span>{TAGLINE}</span>
   <span class="credit">Compiled and edited by <b>John Enarson</b> · <a href="https://johnenarson.com">johnenarson.com</a></span>
-  <span class="preview">Design lab · unlisted</span>
+  <span class="preview">{"Design lab · unlisted" if lab else "Preview · not yet public"}</span>
 </div></footer>
 </body>
 </html>
 '''
 
-def mast(cls, inner, extra, rel, on=None, slogan=None):
-    if slogan is None: slogan = 'mast--rational' not in cls
+def mast(cls, inner, extra, rel, on=None, slogan=None, lab=True):
+    if slogan is None: slogan = True
     sl = '<p class="slogan">Facts, context, and sources from a Jerusalem perspective</p>' if slogan else ''
     return f'''<section class="mast {cls}"><div class="mast-in">
-  <div class="mast-top">{brand(rel)}{sl}{menu_button(rel, True, on)}</div>
+  <div class="mast-top">{brand(rel, lab)}{sl}{menu_button(rel, lab, on)}</div>
   {inner}
 </div>
 <div class="mast-art">{extra}</div>
