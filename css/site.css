@@ -95,10 +95,9 @@
 .body a{color:var(--mo);text-underline-offset:3px}
 .body blockquote{border-left:3px solid var(--ml);padding-left:18px;font-style:italic;margin:0 0 1.35em}
 .pq{float:left;width:300px;margin:6px 34px 22px -170px;padding-bottom:18px;border-bottom:1px solid #C9CAC2;text-align:left;font-family:var(--cond);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:28px;line-height:1.12;color:var(--ink)}
-.pq b{font-size:1.24em;line-height:1}
-.pq.olive{color:var(--ml)}
-.pq.orange{color:var(--orange)}
-.pq cite{display:block;font-family:"Open Sans",sans-serif;font-style:normal;font-weight:600;font-size:12px;letter-spacing:.08em;color:var(--menu);margin-top:12px;text-transform:uppercase}
+.pq b{font-size:1em}
+.pq,.pq.olive,.pq.orange{color:#111}
+.pq cite{display:block;font-family:"Open Sans",sans-serif;font-style:normal;font-weight:600;font-size:12px;letter-spacing:.08em;color:var(--orange);margin-top:12px;text-transform:uppercase}
 .sources{margin:36px 0 0;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;line-height:1.6;color:var(--menu)}
 .sources b{font-family:var(--cond);font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-right:6px}
 .sources a{color:inherit}
@@ -242,3 +241,6 @@ a.it:hover b,a.it.on b{color:var(--mo)}
 .mast{overflow:visible}
 .mast-art{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}
 .mast-top .mnav{position:relative;margin-left:auto}
+
+/* drop cap: three lines, accent colour */
+.body>p:first-of-type::first-letter{float:left;font-family:var(--cond);font-stretch:75%;font-weight:800;color:var(--orange);font-size:100px;line-height:.78;margin:6px 10px 0 -2px;text-transform:uppercase}
