@@ -322,7 +322,7 @@ a.it:hover b,a.it.on b{color:var(--mo)}
 .mast--knesset{background:#2a2a2a}
 .mast--knesset .mast-art{background:#2a2a2a}
 .mast--knesset .kbg{position:absolute;display:block;max-width:none;height:auto;border-radius:0;
-  width:auto;height:738px;left:calc(50% - 319px);top:-87px;
+  width:auto;height:812px;left:calc(50% - 390px);top:-110px;
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 13%,#000 90%,transparent 100%);
           mask-image:linear-gradient(to right,transparent 0,#000 13%,#000 90%,transparent 100%)}
 .mast--knesset .mast-art::after{content:"";position:absolute;inset:0;
@@ -339,3 +339,17 @@ a.it:hover b,a.it.on b{color:var(--mo)}
   .mast--knesset .kbg{width:auto;height:100%;top:0;left:auto;right:-130px;-webkit-mask-image:none;mask-image:none}
   .mast--knesset .mast-art::after{background:linear-gradient(90deg,rgba(20,20,20,.85) 0,rgba(20,20,20,.6) 55%,rgba(20,20,20,.25) 100%)}
 }
+.mast--knesset .tag{margin-top:30px}
+.mast--knesset .tag .lab{font-family:var(--cond);font-stretch:75%;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ml);margin-right:4px}
+/* Knesset page article */
+.kpage .khead{font-size:34px;margin:0 0 22px}
+.kpage .body>p:first-of-type::first-letter{color:var(--ink)}
+sup.fn{font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:.72em;color:var(--mo);margin-left:1px;line-height:0}
+/* page notes: sources at the foot of the page, as in the cheat sheet */
+.pnotes{padding:30px 0 34px}
+.pnotes .fns{max-width:669px;margin:0 auto;font-size:13px;line-height:1.55;color:var(--menu)}
+.pnotes .fns::before{content:"";display:block;width:60px;border-top:1px solid #BDBDB4;margin-bottom:10px}
+.pnotes .fns p{margin:0 0 4px;padding-left:14px;text-indent:-14px}
+.pnotes .fns sup{font-family:var(--cond);font-stretch:75%;font-weight:700;color:var(--mo);margin-right:5px}
+.pnotes .fns a{color:inherit}
+

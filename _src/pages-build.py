@@ -44,17 +44,15 @@ def knesset():
     banner = S.mast('mast--type mast--knesset', '''<div class="welcome">
     <p class="pre">Government &amp;</p>
     <h1>The Knesset</h1>
-    <p class="hand">who runs the country?</p>
-    <p class="tag">A parliamentary democracy of 120 seats, where voters choose parties and a government lives or dies by the confidence of the Knesset.</p>
+    <p class="tag"><b class="lab">Government type:</b> Israel is a functioning parliamentary democracy with an independent judiciary and a free press. Its parliament is called the Knesset.</p>
   </div>''', f'<img class="kbg" src="{rel}img/banner-knesset.jpg" alt="" width="1860" height="1239">', rel, lab=False)
     html = head('Government & the Knesset', rel, 'Who governs Israel: the Prime Minister, the opposition and the 120 seats of the 26th Knesset.') + banner + f'''
-<main class="data"><div class="wrap">
+<main class="data kpage"><div class="wrap">
   <div class="lead">
-    <div class="meta">Israel Cheat Sheet · Page 5</div>
-    <div class="body"><p>Israel is a functioning parliamentary democracy with an independent judiciary and a free press. Its parliament, the <b>Knesset</b>, has 120 members. Israelis vote for party lists, not individual candidates, and a government needs the confidence of the Knesset to rule.</p></div>
+    <p class="hand khead">Who leads the country?</p>
+    <div class="body"><p>Israel’s parliament, the <b>Knesset</b>, has 120 seats. Israelis vote for party lists, not individual candidates, and the seats are shared out in proportion to the vote. A government lives or dies by the confidence of the Knesset: it takes office only after winning a confidence vote, and it falls if 61 members vote in an alternative government.<sup class="fn">1</sup></p></div>
   </div>
 
-  <h2 class="sec">Who leads</h2>
   <div class="leaders">
     <div class="leader pm"><img class="face" src="{rel}img/sketch-eisenkot.jpg" alt="Sketch of Gadi Eisenkot" width="800" height="800"><div class="kick">Prime Minister</div><div class="who">Gadi Eisenkot</div><div class="role">Yashar! · 15th Prime Minister, sworn in on 10 December 2026 · minority coalition</div></div>
     <div class="leader"><img class="face" src="{rel}img/sketch-netanyahu.jpg" alt="Sketch of Benjamin Netanyahu" width="800" height="800"><div class="kick">Leader of the Opposition</div><div class="who">Benjamin Netanyahu</div><div class="role">Likud · Prime Minister 1996–99, 2009–21 and 2022–26</div></div>
@@ -71,25 +69,27 @@ def knesset():
       <div class="row"><i style="background:#E3E4DC;border:1.5px solid #787F21;box-sizing:border-box"></i><div class="nm">Naftali Bennett<small>Independent</small></div><div class="nu">1</div></div>
     </div>
   </div>
-  <p class="vote"><b>Confidence vote, 10 Dec 2026: 58–50.</b> Ra’am (8) voted in favour from outside the coalition; the Joint List abstained. Four coalition MKs (two UTJ, one Yisrael Beiteinu, one Yashar!) and Bennett voted against.</p>
+  <p class="vote"><b>Confidence vote, 10 Dec 2026: 58–50.</b> Ra’am (8) voted in favour from outside the coalition; the Joint List abstained. Four coalition MKs (two UTJ, one Yisrael Beiteinu, one Yashar!) and Bennett voted against.<sup class="fn">2</sup></p>
 
   <h2 class="sec">Seats won on 27 October 2026</h2>
   <p class="secnote">The 26th Knesset, as elected.</p>
   <table class="ktable"><thead><tr><th>Party</th><th>Leader</th><th class="d">Profile</th><th>Seats</th></tr></thead><tbody>{rows}</tbody></table>
-  <p class="seatnote">Since the election, six Together MKs have joined Yashar! (now 27 seats) and United Torah Judaism has joined the Eisenkot coalition.</p>
+  <p class="seatnote">Since the election, six Together MKs have joined Yashar! (now 27 seats) and United Torah Judaism has joined the Eisenkot coalition.<sup class="fn">2</sup></p>
 
   <h2 class="sec">How it works</h2>
-  <p class="secnote">The rules behind the numbers.</p>
+  <p class="secnote">The rules behind the numbers.<sup class="fn">1</sup></p>
   <div class="facts">
     <div><b>120</b><span>members of the Knesset, elected nationwide by proportional representation</span></div>
     <div><b>61</b><span>seats for a majority — the number every coalition is counting toward</span></div>
     <div><b>3.25<small>%</small></b><span>of the vote is needed for a party to enter the Knesset</span></div>
     <div><b>4</b><span>years in a full term, though most Knessets end early</span></div>
   </div>
-
-  <div class="sources" style="max-width:669px;margin:40px auto 0"><b>Sources</b> Mideast Lens <a href="{rel}fact-sheet.html#government">Israel Cheat Sheet</a>, p. 5 · <a href="https://main.knesset.gov.il/en">The Knesset</a>.</div>
 </div></main>
-''' + csband(rel) + S.foot(rel, None, lab=False)
+''' + csband(rel) + f'''<section class="pnotes"><div class="wrap"><div class="fns">
+  <p><sup>1</sup>The Knesset, official website, <a href="https://main.knesset.gov.il/en">main.knesset.gov.il/en</a>.</p>
+  <p><sup>2</sup>Mideast Lens, <a href="{rel}fact-sheet.html#government"><i>Israel Cheat Sheet</i></a>, p. 5 (December 2026).</p>
+</div></div></section>
+''' + S.foot(rel, None, lab=False)
     (ROOT / 'cheat-sheet' / 'knesset').mkdir(parents=True, exist_ok=True)
     (ROOT / 'cheat-sheet' / 'knesset' / 'index.html').write_text(html)
 
