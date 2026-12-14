@@ -42,11 +42,11 @@ def knesset():
     rel = '../../'
     rows = ''.join(f'<tr><td class="p">{p}</td><td>{l}</td><td class="d">{d}</td><td class="s"><div class="bar"><b>{n}</b><i style="width:{n/27*100:.1f}%"></i></div></td></tr>' for p, l, d, n in PARTIES)
     banner = S.mast('mast--type mast--knesset', '''<div class="welcome">
-    <p class="pre">Government &amp;</p>
+    <p class="pre">Israel’s Government &amp;</p>
     <h1>The Knesset</h1>
     <p class="tag"><b class="lab">Government type:</b> Israel is a functioning parliamentary democracy with an independent judiciary and a free press. Its parliament is called the Knesset.</p>
   </div>''', f'<img class="kbg" src="{rel}img/banner-knesset.jpg" alt="" width="2000" height="1333">', rel, lab=False)
-    html = head('Government & the Knesset', rel, 'Who governs Israel: the Prime Minister, the opposition and the 120 seats of the 26th Knesset.') + banner + f'''
+    html = head('Israel’s Government & the Knesset', rel, 'Who governs Israel: the Prime Minister, the opposition and the 120 seats of the 26th Knesset.') + banner + f'''
 <main class="data kpage"><div class="wrap">
   <div class="lead">
     <p class="hand khead">Who leads the country?</p>
