@@ -46,7 +46,7 @@ def knesset():
     <h1>The Knesset</h1>
     <p class="hand">who runs the country?</p>
     <p class="tag">A parliamentary democracy of 120 seats, where voters choose parties and a government lives or dies by the confidence of the Knesset.</p>
-  </div>''', f'<img class="kbg" src="{rel}img/banner-knesset.jpg" alt="" width="1600" height="1066">', rel, lab=False)
+  </div>''', f'<img class="kbg" src="{rel}img/banner-knesset.jpg" alt="" width="1860" height="1239">', rel, lab=False)
     html = head('Government & the Knesset', rel, 'Who governs Israel: the Prime Minister, the opposition and the 120 seats of the 26th Knesset.') + banner + f'''
 <main class="data"><div class="wrap">
   <div class="lead">

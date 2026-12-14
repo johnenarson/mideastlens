@@ -322,9 +322,9 @@ a.it:hover b,a.it.on b{color:var(--mo)}
 .mast--knesset{background:#2a2a2a}
 .mast--knesset .mast-art{background:#2a2a2a}
 .mast--knesset .kbg{position:absolute;display:block;max-width:none;height:auto;border-radius:0;
-  width:1600px;left:calc(50% - 715px);top:-195px;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 16%,#000 82%,transparent 100%);
-          mask-image:linear-gradient(to right,transparent 0,#000 16%,#000 82%,transparent 100%)}
+  width:auto;height:615px;left:calc(50% - 205px);top:-2px;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 84%,transparent 100%);
+          mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 84%,transparent 100%)}
 .mast--knesset .mast-art::after{content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,rgba(20,20,20,.78) 0,rgba(20,20,20,.55) calc(50% - 60px),rgba(20,20,20,0) calc(50% + 160px)),
              linear-gradient(180deg,rgba(20,20,20,.35),rgba(20,20,20,0) 30%)}
@@ -336,6 +336,6 @@ a.it:hover b,a.it.on b{color:var(--mo)}
 .mast--knesset .hand{color:#F2F2EC}
 .mast--knesset .tag{color:#D6D7CF;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 @media (max-width:900px){
-  .mast--knesset .kbg{width:auto;height:100%;top:0;left:auto;right:-38%;-webkit-mask-image:none;mask-image:none}
+  .mast--knesset .kbg{width:auto;height:100%;top:0;left:auto;right:-130px;-webkit-mask-image:none;mask-image:none}
   .mast--knesset .mast-art::after{background:linear-gradient(90deg,rgba(20,20,20,.85) 0,rgba(20,20,20,.6) 55%,rgba(20,20,20,.25) 100%)}
 }
