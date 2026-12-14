@@ -142,6 +142,18 @@ def home():
     s = s.replace('Every figure in the Fact Sheet is footnoted', 'Every figure in the Cheat Sheet is footnoted')
     f.write_text(s)
 
+def version_downloads():
+    """Every link to the cheat sheet PDF downloads it with the version in the file name,
+    e.g. Israel-Cheat-Sheet-Mideast-Lens-v1.30.pdf. The version comes from fact-sheet.html."""
+    v = re.search(r'Version (\d+\.\d+)', (ROOT / 'fact-sheet.html').read_text()).group(1)
+    name = PDF.replace('.pdf', f'-v{v}.pdf')
+    pat = re.compile(r'(href="[^"]*' + re.escape(PDF) + r'")(?: download(?:="[^"]*")?)?')
+    for f in ROOT.rglob('*.html'):
+        if '_src' in f.parts or f.name == 'fact-sheet.html': continue
+        t = f.read_text(); n = pat.sub(lambda m: f'{m.group(1)} download="{name}"', t)
+        if n != t: f.write_text(n)
+
 if __name__ == '__main__':
     S.build()
     knesset(); cheatsheet(); home()
+    version_downloads()
