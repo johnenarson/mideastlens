@@ -53,12 +53,12 @@
 .mast--hamas h1{font-size:176px}
 .mast--hamas .tag{max-width:390px}
 
-/* Short-term Memory Loss (typographic) */
-.mast--memory .ghost{position:absolute;z-index:1;right:calc(50% - 680px);bottom:-30px;font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:210px;line-height:1;color:rgba(255,255,255,.6);letter-spacing:-.01em;text-shadow:0 0 44px rgba(0,0,0,.07);pointer-events:none}
-.mast--memory .ghost small{display:block;font-size:30px;letter-spacing:.16em;color:rgba(110,112,102,.6);margin:0 0 -14px 8px;text-transform:uppercase}
-.mast--memory h1{font-size:124px}
-.mast--memory .hand{font-size:40px;margin:18px 0 0 6px}
-.mast--memory .tag{margin-top:12px}
+/* typographic banners (no photo): Short-term Memory Loss, The Law, Relative, Weights & Measures */
+.mast--type .ghost{position:absolute;z-index:1;right:calc(50% - 680px);bottom:-30px;font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:210px;line-height:1;color:rgba(255,255,255,.6);letter-spacing:-.01em;text-shadow:0 0 44px rgba(0,0,0,.07);pointer-events:none}
+.mast--type .ghost small{display:block;font-size:30px;letter-spacing:.16em;color:rgba(110,112,102,.6);margin:0 0 -14px 8px;text-transform:uppercase}
+.mast--type h1{font-size:124px}
+.mast--type .hand{font-size:40px;margin:18px 0 0 6px}
+.mast--type .tag{margin-top:12px}
 
 @media (max-width:1180px){
   .mast h1{font-size:150px}
@@ -74,14 +74,14 @@
   .menu{justify-content:flex-start;gap:24px;overflow-x:auto;font-size:14px;margin-top:22px;padding-bottom:6px;scrollbar-width:none}
   .welcome{margin-top:34px}
   .pre{font-size:24px}
-  .mast h1,.mast--hamas h1,.mast--memory h1{font-size:clamp(64px,18vw,140px)}
+  .mast h1,.mast--hamas h1,.mast--type h1{font-size:clamp(64px,18vw,140px)}
   .tag{margin-left:3px;font-size:15px;line-height:1.55;max-width:60%}
   .mast--rational .ein{width:520px;right:-190px;top:auto;bottom:-60px;opacity:.85}
   .mast--hamas .hamas{width:640px;right:-250px;top:auto;bottom:-30px;opacity:.5}
   .me-grid{grid-template-columns:1fr;padding-left:0;gap:18px}
   .me-grid .stack{order:-1;text-align:left}
   .me-grid .hand{font-size:34px}
-  .mast--memory .ghost{font-size:150px;left:auto;right:-20px}
+  .mast--type .ghost{font-size:150px;left:auto;right:-20px}
 }
 @media (max-width:560px){.tag,.me-grid .tag{max-width:100%}.mast--rational .ein{width:420px;right:-160px;opacity:.4}.mast--hamas .hamas{opacity:.25}}
 
@@ -133,3 +133,60 @@ footer .credit a{color:inherit;text-decoration:underline;text-underline-offset:2
 footer .preview{font-family:var(--cond);font-stretch:75%;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#DCE2B4}
 .keep{background:#F7F7F3;border-top:1px solid var(--rule);padding:56px 0 64px}
 .keep h2{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:34px;margin:0 0 22px;color:#1C1E19}
+
+/* ---------- typographic banner extras ---------- */
+.mast--type h1.long{font-size:96px}
+.mast--type .ghost.em{font-size:150px;bottom:-10px}
+.mast--type .ghost.sym{font-family:Georgia,serif;font-weight:400;font-size:330px;bottom:-80px}
+.mast--type .ghost svg{width:400px;height:auto;display:block}
+.mast--type .pre.orange,.mast--type .pre.orange span{color:var(--orange)}
+
+/* ---------- compact banner (section, utility pages) ---------- */
+.mast--compact{height:auto;min-height:360px}.mast--compact .mast-in{padding-bottom:42px}
+.mast--compact h1{font-size:112px}
+.mast--compact .welcome{margin-top:34px}
+@media (max-width:900px){.mast--compact{height:auto}.mast--compact h1{font-size:clamp(56px,15vw,100px)}}
+
+/* ---------- section list ---------- */
+.list{background:#fff;padding:64px 0 72px}
+.list .wrap{max-width:1030px}
+.item{display:grid;grid-template-columns:300px 1fr;gap:40px;padding:30px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;align-items:center}
+.item:first-child{border-top:2px solid #1C1E19}
+.item .tcard{border:1px solid var(--rule);min-height:200px;background:#FAFAF7}
+.item h3{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:32px;line-height:1.05;margin:6px 0 10px;color:#1C1E19}
+.item p{font-family:var(--serif);font-size:15.5px;line-height:1.7;color:var(--text);margin:0}
+.item .k{font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--menu)}
+.item .more{display:inline-block;margin-top:12px;font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mo)}
+a.item:hover h3{color:var(--mo)}
+@media (max-width:800px){.item{grid-template-columns:1fr;gap:16px}}
+
+/* ---------- style guide ---------- */
+.guide{background:#fff;padding:60px 0 80px}
+.guide .wrap{max-width:1030px}
+.guide h2{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:30px;margin:52px 0 18px;padding-bottom:10px;border-bottom:2px solid #1C1E19;color:#1C1E19}
+.guide h2:first-child{margin-top:0}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.sw div{border:1px solid var(--rule);border-radius:6px;overflow:hidden;font-size:13px;color:var(--text)}
+.sw i{display:block;height:84px}
+.sw span{display:block;padding:8px 10px}
+.sw b{display:block;color:#1C1E19}
+.spec{display:grid;grid-template-columns:200px 1fr;gap:10px 30px;align-items:baseline}
+.spec .l{font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--menu)}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btnx{display:inline-flex;align-items:center;font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border:2px solid #1C1E19;border-radius:4px;color:#1C1E19}
+.btnx.olive{background:var(--mo);border-color:var(--mo);color:#fff}
+.btnx.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.demo .pq{float:none;margin:0;width:auto}
+@media (max-width:800px){.spec{grid-template-columns:1fr}.demo{grid-template-columns:1fr}}
+
+/* ---------- lab index ---------- */
+.labgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.labcard{display:block;text-decoration:none;color:inherit;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#fff;transition:box-shadow .15s}
+.labcard:hover{box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.labcard img{display:block;width:100%;aspect-ratio:1400/525;object-fit:cover;object-position:top;border-radius:0;border-bottom:1px solid var(--rule)}
+.labcard div{padding:14px 18px 16px}
+.labcard b{display:block;font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:21px;color:#1C1E19}
+.labcard span{font-size:14px;color:var(--menu)}
+.labnote{font-size:15px;color:var(--text);max-width:720px;margin:0 0 30px;line-height:1.6}
+@media (max-width:800px){.labgrid{grid-template-columns:1fr}}
