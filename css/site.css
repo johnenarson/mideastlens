@@ -330,9 +330,11 @@ a.it:hover b,a.it.on b{color:var(--mo)}
 .mast--knesset .kbg{position:absolute;display:block;max-width:none;border-radius:0;
   width:1650px;height:auto;left:50%;top:50%;transform:translate(-50%,-44%);
   mix-blend-mode:multiply;opacity:.5;filter:grayscale(1) contrast(.8) brightness(1.6);
-  -webkit-mask-image:linear-gradient(to right,transparent calc(50% - 520px),rgba(0,0,0,.22) calc(50% - 60px),#000 calc(50% + 330px),#000 84%,transparent 100%);
-          mask-image:linear-gradient(to right,transparent calc(50% - 520px),rgba(0,0,0,.22) calc(50% - 60px),#000 calc(50% + 330px),#000 84%,transparent 100%)}
+  -webkit-mask-image:linear-gradient(to right,transparent calc(50% - 480px),rgba(0,0,0,.12) calc(50% + 60px),rgba(0,0,0,.55) calc(50% + 300px),#000 calc(50% + 520px),#000 86%,transparent 100%);
+          mask-image:linear-gradient(to right,transparent calc(50% - 480px),rgba(0,0,0,.12) calc(50% + 60px),rgba(0,0,0,.55) calc(50% + 300px),#000 calc(50% + 520px),#000 86%,transparent 100%)}
 .mast--knesset .tag{margin-top:30px}
+.mast--knesset .pre{color:var(--mo)}
+.mast--knesset h1{text-shadow:0 0 40px rgba(0,0,0,.16),0 3px 14px rgba(0,0,0,.14)}
 .mast--knesset .tag .lab{font-family:var(--cond);font-stretch:75%;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mo);margin-right:4px}
 @media (max-width:900px){
   .mast--knesset .kbg{width:auto;height:100%;top:0;left:50%;transform:translateX(-45%);opacity:.2;
