@@ -10,8 +10,37 @@ MENU = [('Sound', 'Bites', None), ('The', 'Players', 'lab/the-players/'), ('Wive
 
 TAGLINE = 'Facts, context, and sources from a Jerusalem perspective.'
 
-def menu_button():
-    return '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span>Menu</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>'
+def tree_items(rel, lab=True):
+    """Menu tree: (label, href or None, [children]) — children are (label, href or None)."""
+    L = (lambda p: f'{rel}lab/{p}') if lab else (lambda p: None)
+    items = [('Home', f'{rel}lab/' if lab else (rel or './'), [])]
+    if lab:
+        items.append(('Start Here', None, [('The Middle East', L('middle-east/')), ('The Charter of Hamas', L('hamas-charter/')), ('Short-term Memory Loss', L('short-term-memory-loss/'))]))
+    items += [('Sound Bites', None, []),
+              ('The Players', L('the-players/'), [('The Charter of Hamas', L('hamas-charter/')), ('The PLO &amp; the PA', None), ('Iran’s Proxies', None)]),
+              ('Wives Tales', None, []), ('Mass Consciousness', None, []), ('Sewer System', None, []), ('Tragically Flawed', None, []),
+              ('Keep Digging', f'{rel}fact-sheet.html#digging-deeper', [('The Israel Fact Sheet', f'{rel}fact-sheet.html'), ('Resources', f'{rel}fact-sheet.html#resources'), ('Definitions', f'{rel}fact-sheet.html#definitions'), ('Download the PDF', f'{rel}Israel-Fact-Sheet-Mideast-Lens.pdf')])]
+    return items
+
+def tree(rel, lab=True, on=None):
+    def node(label, href, cls=''):
+        if href:
+            return f'<a href="{href}"{cls}>{label}</a>'
+        return f'<span class="soon" title="Coming soon">{label}</span>'
+    lis = []
+    for label, href, kids in tree_items(rel, lab):
+        on_cls = ' class="on"' if on and on.lower() in label.lower() else ''
+        if kids and (href or any(h for _, h in kids)):
+            sub = ''.join(f'<li>{node(k, h)}</li>' for k, h in kids)
+            target = href or kids[0][1]
+            lis.append(f'<li class="has">{node(label, href or "#", on_cls) if href else f"<span class=\"grp\" tabindex=\"0\">{label}</span>"}<ul class="sub">{sub}</ul></li>')
+        else:
+            lis.append(f'<li>{node(label, href, on_cls)}</li>')
+    return f'<div class="tree" role="navigation" aria-label="Main"><span class="elbow" aria-hidden="true"></span><ul>{"".join(lis)}</ul></div>'
+
+def menu_button(rel='../../', lab=True, on=None, with_tree=True):
+    btn = '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span>Menu</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>'
+    return f'<div class="mnav">{btn}{tree(rel, lab, on) if with_tree else ""}</div>'
 
 def drawer(rel, on=None, lab=True):
     lis = []
@@ -71,10 +100,10 @@ def mast(cls, inner, extra, rel, on=None, slogan=None):
     if slogan is None: slogan = 'mast--rational' not in cls
     sl = '<p class="slogan">Facts, context, and sources from a Jerusalem perspective</p>' if slogan else ''
     return f'''<section class="mast {cls}"><div class="mast-in">
-  <div class="mast-top">{brand(rel)}{sl}{menu_button()}</div>
+  <div class="mast-top">{brand(rel)}{sl}{menu_button(rel, True, on)}</div>
   {inner}
 </div>
-{extra}
+<div class="mast-art">{extra}</div>
 </section>
 '''
 
@@ -249,7 +278,7 @@ def build():
   <div class="l">Handwritten</div><div class="hand" style="font-size:34px">does context make any difference?</div>
   <div class="l">Banner tagline</div><div class="tag" style="margin:0">Some refuse to be swayed by facts and sound reasoning. <b>Think for yourself.</b></div>
   <div class="l">Article body</div><div style="font-family:var(--serif);font-size:17px;line-height:1.85;color:#494848">Merriweather, 17 px on a 1.85 line height. Long reading text is set in a serif for comfort; everything else is condensed sans.</div>
-  <div class="l">Menu button</div><div>{menu_button()}</div>
+  <div class="l">Menu button</div><div>{menu_button(with_tree=False)}</div>
   <div class="l">Fonts</div><div style="font-size:15px;color:#494848">Roboto Condensed (titles, menu) · Merriweather (articles) · Caveat (handwritten) · Helvetica Neue / Arial (taglines) · Open Sans (interface)</div>
 </div>
 <h2>Pull quotes</h2>

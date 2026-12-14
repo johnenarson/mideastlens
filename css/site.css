@@ -11,7 +11,7 @@
 }
 
 /* ---------- masthead banner ---------- */
-.mast{position:relative;overflow:hidden;min-height:525px;border-bottom:1px solid #A8A8A8;box-shadow:0 1px 0 #ECECEC;
+.mast{position:relative;overflow:hidden;min-height:525px;
   background:url(../img/hero-bg.jpg) center top/1400px 100% no-repeat,linear-gradient(#B5B5B1,#C7C6C3 50%,#E1E1DB)}
 .mast-in{position:relative;z-index:2;max-width:1030px;margin:0 auto;padding:40px 28px 44px}
 .brand{display:inline-block;position:relative;z-index:2}
@@ -191,7 +191,7 @@ a.item:hover h3{color:var(--mo)}
 @media (max-width:800px){.labgrid{grid-template-columns:1fr}}
 
 /* ---------- MENU button (staggered lines) + drawer ---------- */
-.mast-top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center}
+.mast-top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center}
 .mast .welcome{margin-top:84px}
 .mast--compact .welcome{margin-top:56px}
 .me-grid{margin-top:64px}
@@ -238,3 +238,45 @@ body.menu-open .drawer{transform:none}
 /* pull quotes hang partly into the left margin on wide screens only */
 @media (max-width:1100px){.pq{margin-left:-60px;width:260px}}
 @media (max-width:900px){.slogan{display:none}.pq{margin:6px 0 26px;width:auto}}
+
+/* ---------- desktop hover menu: timeline tree ---------- */
+.mast{overflow:visible}
+.mast-art{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.mast-top .mnav{position:relative;margin-left:auto}
+.tree{display:none}
+@media (hover:hover) and (min-width:901px){
+  .tree{display:block;position:absolute;top:100%;right:-26px;padding-top:16px;z-index:30;white-space:nowrap;
+    visibility:hidden;opacity:0;transition:opacity .2s ease .15s,visibility 0s linear .35s}
+  .mnav:hover .tree,.mnav:focus-within .tree,.mnav.pinned .tree{visibility:visible;opacity:1;transition-delay:0s}
+  .tree .elbow{position:absolute;right:0;top:-22px;width:26px;height:38px;border-top:2px solid #2A2B27;border-right:2px solid #2A2B27;
+    transform-origin:left top;clip-path:inset(0 100% 100% 0);transition:clip-path .28s ease}
+  .mnav:hover .elbow,.mnav:focus-within .elbow,.mnav.pinned .elbow{clip-path:inset(0 0 0 0)}
+  .tree>ul{position:relative;list-style:none;margin:0;padding:0}
+  .tree>ul::before{content:"";position:absolute;right:0;top:0;height:17px;width:2px;background:#2A2B27}
+  .tree>ul>li:not(:last-child)::before{content:"";position:absolute;right:0;top:17px;bottom:-17px;width:2px;background:#2A2B27}
+  .tree li{position:relative;text-align:right;list-style:none}
+  .tree>ul>li{padding:0 22px 0 0;opacity:0;transform:translateX(8px);transition:opacity .2s,transform .2s}
+  .mnav:hover .tree>ul>li,.mnav:focus-within .tree>ul>li,.mnav.pinned .tree>ul>li{opacity:1;transform:none}
+  .tree>ul>li:nth-child(1){transition-delay:.12s}.tree>ul>li:nth-child(2){transition-delay:.15s}.tree>ul>li:nth-child(3){transition-delay:.18s}
+  .tree>ul>li:nth-child(4){transition-delay:.21s}.tree>ul>li:nth-child(5){transition-delay:.24s}.tree>ul>li:nth-child(6){transition-delay:.27s}
+  .tree>ul>li:nth-child(7){transition-delay:.30s}.tree>ul>li:nth-child(8){transition-delay:.33s}.tree>ul>li:nth-child(9){transition-delay:.36s}.tree>ul>li:nth-child(10){transition-delay:.39s}
+  .tree a,.tree span.soon,.tree span.grp{display:inline-block;padding:8px 0;font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#1C1E19;text-decoration:none;
+    text-shadow:0 0 3px #fff,0 0 8px #fff,0 0 16px rgba(255,255,255,.95),0 0 26px rgba(255,255,255,.8);position:relative;cursor:pointer}
+  .tree span.soon{color:#6E7066;cursor:default}
+  .tree span.soon::before{content:"soon";font-size:9px;letter-spacing:.16em;color:#A4A69D;margin-right:10px;vertical-align:1px}
+  .tree a:hover,.tree span.grp:hover,.tree a.on{color:var(--mo)}
+  /* dots on the line */
+  .tree>ul>li>a::after,.tree>ul>li>span::after{content:"";position:absolute;right:-27px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#1C1E19;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+  .tree>ul>li>span.soon::after{background:#fff;border:2px solid #85877E;width:10px;height:10px;box-sizing:border-box}
+  .tree>ul>li.has>a::after,.tree>ul>li.has>span::after{background:var(--mo)}
+  /* sub-branch */
+  .tree .sub{display:none;position:relative;list-style:none;margin:2px 0 8px;padding:0 22px 0 0}
+  .tree li.has:hover>.sub,.tree li.has:focus-within>.sub{display:block;animation:grow .25s ease}
+  .tree .sub::before{content:"";position:absolute;right:0;top:-6px;bottom:13px;width:2px;background:#2A2B27}
+  .tree .sub::after{content:"";position:absolute;right:-22px;top:-6px;width:22px;height:2px;background:#2A2B27}
+  .tree .sub a,.tree .sub span.soon{font-size:12px;letter-spacing:.16em;padding:6px 0}
+  .tree .sub li>a::after,.tree .sub li>span::after{content:"";position:absolute;right:-26px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#1C1E19;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+  .tree .sub li>span.soon::after{background:#fff;border:2px solid #85877E;box-sizing:border-box}
+  .tree .sub li>span.soon::before{display:none}
+  @keyframes grow{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+}
