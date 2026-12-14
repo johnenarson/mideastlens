@@ -289,18 +289,25 @@ a.it:hover b,a.it.on b{color:var(--mo)}
 .facts b{display:block;font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:42px;line-height:1;color:#1C1E19}
 .facts b small{font-size:.5em;color:var(--orange);margin-left:2px}
 .facts span{display:block;font-size:14px;color:var(--text);line-height:1.45;margin-top:8px}
-.csband{margin-top:70px;background:#F7F7F3;border-top:1px solid var(--rule);padding:44px 0}
-.csband .wrap{max-width:980px;display:grid;grid-template-columns:150px 1fr auto;gap:34px;align-items:center}
-.csband img{width:100%;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.15)}
-.csband h3{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:30px;margin:4px 0 6px;color:#1C1E19}
+.csband{position:relative;overflow:hidden;margin-top:70px;background:#F7F7F3;border-top:1px solid var(--rule);padding:62px 0}
+.csband .wrap{max-width:980px;display:grid;grid-template-columns:250px 1fr auto;gap:40px;align-items:center;min-height:200px}
+.csband .cover{position:relative;align-self:stretch;display:block}
+/* cover: 90% larger, tilted left, sinking ~35% below the band and poking into the left margin */
+.csband .cover img{position:absolute;width:285px;left:-80px;bottom:-200px;transform:rotate(-15deg);transform-origin:50% 50%;border-radius:4px;box-shadow:0 14px 34px rgba(0,0,0,.2);transition:transform .25s ease}
+.csband .cover:hover img{transform:rotate(-12deg) translateY(-8px)}
+.csband h3{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:40px;line-height:1;margin:8px 0 10px;color:#1C1E19}
 .csband p{margin:0;color:var(--text);font-size:15px;line-height:1.55;max-width:470px}
 .lockup{font-family:var(--cond);font-stretch:75%;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.csband .lockup{font-size:14px;letter-spacing:.14em}
 .lockup .g{color:#1C1E19}.lockup .c{color:var(--mo)}.lockup em{font-style:normal;color:var(--orange);margin-left:6px}
 @media (max-width:900px){
   .leaders,.hemi{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr}
-  .csband .wrap{grid-template-columns:110px 1fr}
-  .csband .btns{grid-column:1/-1}
+  .csband{padding:40px 0 44px}
+  .csband .wrap{grid-template-columns:120px 1fr;gap:24px}
+  .csband .cover img{width:160px;left:-28px;bottom:-95px}
+  .csband .btns{grid-column:2}
+  .csband h3{font-size:32px}
   .ktable td.d,.ktable th.d{display:none}
 }
 
@@ -346,10 +353,10 @@ a.it:hover b,a.it.on b{color:var(--mo)}
 .kpage .body>p:first-of-type::first-letter{color:var(--ink)}
 sup.fn{font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:.72em;color:var(--mo);margin-left:1px;line-height:0}
 /* page notes: sources at the foot of the page, as in the cheat sheet */
-.pnotes{padding:30px 0 34px}
+.pnotes{padding:46px 0 0}
 .pnotes .fns{max-width:669px;margin:0 auto;font-size:13px;line-height:1.55;color:var(--menu)}
 .pnotes .fns::before{content:"";display:block;width:60px;border-top:1px solid #BDBDB4;margin-bottom:10px}
-.pnotes .fns p{margin:0 0 4px;padding-left:14px;text-indent:-14px}
-.pnotes .fns sup{font-family:var(--cond);font-stretch:75%;font-weight:700;color:var(--mo);margin-right:5px}
+.pnotes .fns p{margin:0}
+.pnotes .fns sup{font-family:var(--cond);font-stretch:75%;font-weight:700;color:var(--mo);margin-right:3px}
 .pnotes .fns a{color:inherit}
 

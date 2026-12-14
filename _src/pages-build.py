@@ -5,6 +5,7 @@ spec = importlib.util.spec_from_file_location('mlsite', '/home/claude/tools/site
 S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 ROOT = pathlib.Path('/home/claude/mideastlens')
 PDF = 'Israel-Cheat-Sheet-Mideast-Lens.pdf'
+BANDPITCH = 'Want to sound like you know what you’re talking about with facts at your fingertips? Download the <i>Israel Cheat Sheet</i>.'
 PITCH = 'Want the facts at your fingertips and sound like you know what you’re talking about? Download the <i>Israel Cheat Sheet</i>.'
 
 def head(title, rel, desc):
@@ -13,8 +14,8 @@ def head(title, rel, desc):
 
 def csband(rel):
     return f'''<section class="csband"><div class="wrap">
-  <a href="{rel}cheat-sheet/"><img src="{rel}img/cover-01.png" alt="Cover of the Israel Cheat Sheet"></a>
-  <div><div class="lockup"><span class="g">Mideast</span><span class="c">Lens</span><em>Israel Cheat Sheet</em></div><h3>Take it with you</h3><p>{PITCH}</p></div>
+  <a class="cover" href="{rel}cheat-sheet/"><img src="{rel}img/cover-01.png" alt="Cover of the Israel Cheat Sheet"></a>
+  <div><div class="lockup"><span class="g">Mideast</span><span class="c">Lens</span></div><h3>Israel Cheat Sheet.</h3><p>{BANDPITCH}</p></div>
   <div class="btns"><a class="btnx orange" href="{rel}{PDF}" download>Download PDF</a></div>
 </div></section>
 '''
@@ -85,11 +86,10 @@ def knesset():
     <div><b>4</b><span>years in a full term, though most Knessets end early</span></div>
   </div>
 </div></main>
-''' + csband(rel) + f'''<section class="pnotes"><div class="wrap"><div class="fns">
-  <p><sup>1</sup>The Knesset, official website, <a href="https://main.knesset.gov.il/en">main.knesset.gov.il/en</a>.</p>
-  <p><sup>2</sup>Mideast Lens, <a href="{rel}fact-sheet.html#government"><i>Israel Cheat Sheet</i></a>, p. 5 (December 2026).</p>
+<section class="pnotes"><div class="wrap"><div class="fns">
+  <p><sup>1</sup>The Knesset, official website, <a href="https://main.knesset.gov.il/en">main.knesset.gov.il/en</a>. <sup>2</sup>Mideast Lens, <a href="{rel}fact-sheet.html#government"><i>Israel Cheat Sheet</i></a>, p. 5 (December 2026).</p>
 </div></div></section>
-''' + S.foot(rel, None, lab=False)
+''' + csband(rel) + S.foot(rel, None, lab=False)
     (ROOT / 'cheat-sheet' / 'knesset').mkdir(parents=True, exist_ok=True)
     (ROOT / 'cheat-sheet' / 'knesset' / 'index.html').write_text(html)
 
