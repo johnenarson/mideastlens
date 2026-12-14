@@ -11,16 +11,7 @@
 </head>
 <body>
 <section class="mast mast--type mast--compact"><div class="mast-in">
-  <a class="brand" href="../../lab/"><img src="../../img/mel-logo-light.png" alt="Mideast Lens" width="318" height="80"></a>
-  <nav class="menu" aria-label="Main">
-    <span title="Coming soon">Sound <b>Bites</b></span>
-    <a href="../../lab/the-players/">The <b>Players</b></a>
-    <span title="Coming soon">Wives <b>Tales</b></span>
-    <span title="Coming soon">Mass <b>Consciousness</b></span>
-    <span title="Coming soon">Sewer <b>System</b></span>
-    <span title="Coming soon">Tragically <b>Flawed</b></span>
-    <a href="../../fact-sheet.html#digging-deeper">Keep <b>Digging</b></a>
-  </nav>
+  <div class="mast-top"><a class="brand" href="../../lab/"><img src="../../img/mel-logo-light.png" alt="Mideast Lens" width="318" height="80"></a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span>Menu</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
   <div class="welcome">
     <p class="pre">Mideast Lens</p>
     <h1>Style Guide</h1>
@@ -40,7 +31,7 @@
   <div class="l">Handwritten</div><div class="hand" style="font-size:34px">does context make any difference?</div>
   <div class="l">Banner tagline</div><div class="tag" style="margin:0">Some refuse to be swayed by facts and sound reasoning. <b>Think for yourself.</b></div>
   <div class="l">Article body</div><div style="font-family:var(--serif);font-size:17px;line-height:1.85;color:#494848">Merriweather, 17 px on a 1.85 line height. Long reading text is set in a serif for comfort; everything else is condensed sans.</div>
-  <div class="l">Menu</div><div class="menu" style="justify-content:flex-start;margin:0;gap:28px"><span>Sound <b>Bites</b></span><span>The <b>Players</b></span></div>
+  <div class="l">Menu button</div><div><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span>Menu</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
   <div class="l">Fonts</div><div style="font-size:15px;color:#494848">Roboto Condensed (titles, menu) · Merriweather (articles) · Caveat (handwritten) · Helvetica Neue / Arial (taglines) · Open Sans (interface)</div>
 </div>
 <h2>Pull quotes</h2>
@@ -54,9 +45,23 @@
 <h2>Title cards</h2>
 <div class="tcards"><a class="tcard orange" href="../../lab/middle-east/"><div class="stack"><span class="a">The</span><span class="b">Middle</span><span class="c">East</span></div><div class="hand">the hottest spot on the planet</div></a><a class="tcard " href="../../lab/hamas-charter/"><div class="stack"><span class="a">The Charter of</span><span class="c">Hamas</span></div><div class="hand">in their own words — you decide</div></a><div class="tcard"><div class="stack"><span class="a">Thus Sayeth</span><span class="c">The Law</span></div><div class="hand">what in the world is international law?</div><div class="soon">Coming soon</div></div></div>
 </div></section>
+<div class="drawer-bg"></div>
+<nav class="drawer" id="site-menu" aria-label="Main" aria-hidden="true">
+  <button class="close" type="button">Close <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+  <ul>
+    <li><span><span class="nm">Sound <b>Bites</b></span> <em>Soon</em></span></li><li><a href="../../lab/the-players/"><span class="nm">The <b>Players</b></span></a></li><li><span><span class="nm">Wives <b>Tales</b></span> <em>Soon</em></span></li><li><span><span class="nm">Mass <b>Consciousness</b></span> <em>Soon</em></span></li><li><span><span class="nm">Sewer <b>System</b></span> <em>Soon</em></span></li><li><span><span class="nm">Tragically <b>Flawed</b></span> <em>Soon</em></span></li><li><a href="../../fact-sheet.html#digging-deeper"><span class="nm">Keep <b>Digging</b></span></a></li>
+  </ul>
+  <div class="more">
+    <a href="../../lab/">Home</a>
+    <a href="../../fact-sheet.html">The Israel Fact Sheet</a>
+    <a href="../../Israel-Fact-Sheet-Mideast-Lens.pdf">Download the PDF</a>
+  </div>
+  <p class="tagline">facts, context, and sources from a Jerusalem perspective</p>
+</nav>
+<script src="../../js/menu.js" defer></script>
 <footer><div class="wrap">
   <a class="brandf" href="../../lab/"><img src="../../img/mel-logo-light.png" alt="Mideast Lens"></a>
-  <span>Israel &amp; the Middle East, with sources from a Jerusalem perspective.</span>
+  <span>Facts, context, and sources from a Jerusalem perspective.</span>
   <span class="credit">Compiled and edited by <b>John Enarson</b> · <a href="https://johnenarson.com">johnenarson.com</a></span>
   <span class="preview">Design lab · unlisted</span>
 </div></footer>

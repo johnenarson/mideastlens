@@ -8,15 +8,35 @@ MENU = [('Sound', 'Bites', None), ('The', 'Players', 'lab/the-players/'), ('Wive
         ('Mass', 'Consciousness', None), ('Sewer', 'System', None),
         ('Tragically', 'Flawed', None), ('Keep', 'Digging', 'fact-sheet.html#digging-deeper')]
 
-def menu(rel, on=None):
-    out = []
+TAGLINE = 'Facts, context, and sources from a Jerusalem perspective.'
+
+def menu_button():
+    return '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span>Menu</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>'
+
+def drawer(rel, on=None, lab=True):
+    lis = []
     for a, b, href in MENU:
-        cls = ' class="on"' if on == b else ''
         if href:
-            out.append(f'<a{cls} href="{rel}{href}">{a} <b>{b}</b></a>')
+            cls = ' class="on"' if on == b else ''
+            lis.append(f'<li><a{cls} href="{rel}{href}"><span class="nm">{a} <b>{b}</b></span></a></li>')
         else:
-            out.append(f'<span title="Coming soon">{a} <b>{b}</b></span>')
-    return '<nav class="menu" aria-label="Main">\n    ' + '\n    '.join(out) + '\n  </nav>'
+            lis.append(f'<li><span><span class="nm">{a} <b>{b}</b></span> <em>Soon</em></span></li>')
+    home = f'{rel}lab/' if lab else rel
+    return f'''<div class="drawer-bg"></div>
+<nav class="drawer" id="site-menu" aria-label="Main" aria-hidden="true">
+  <button class="close" type="button">Close <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+  <ul>
+    {"".join(lis)}
+  </ul>
+  <div class="more">
+    <a href="{home}">Home</a>
+    <a href="{rel}fact-sheet.html">The Israel Fact Sheet</a>
+    <a href="{rel}Israel-Fact-Sheet-Mideast-Lens.pdf">Download the PDF</a>
+  </div>
+  <p class="tagline">facts, context, and sources from a Jerusalem perspective</p>
+</nav>
+<script src="{rel}js/menu.js" defer></script>
+'''
 
 def brand(rel):
     return f'<a class="brand" href="{rel}lab/"><img src="{rel}img/mel-logo-light.png" alt="Mideast Lens" width="318" height="80"></a>'
@@ -36,10 +56,10 @@ def head(title, rel):
 <body>
 '''
 
-def foot(rel):
-    return f'''<footer><div class="wrap">
+def foot(rel, on=None):
+    return drawer(rel, on) + f'''<footer><div class="wrap">
   <a class="brandf" href="{rel}lab/"><img src="{rel}img/mel-logo-light.png" alt="Mideast Lens"></a>
-  <span>Israel &amp; the Middle East, with sources from a Jerusalem perspective.</span>
+  <span>{TAGLINE}</span>
   <span class="credit">Compiled and edited by <b>John Enarson</b> · <a href="https://johnenarson.com">johnenarson.com</a></span>
   <span class="preview">Design lab · unlisted</span>
 </div></footer>
@@ -49,8 +69,7 @@ def foot(rel):
 
 def mast(cls, inner, extra, rel, on=None):
     return f'''<section class="mast {cls}"><div class="mast-in">
-  {brand(rel)}
-  {menu(rel, on)}
+  <div class="mast-top">{brand(rel)}{menu_button()}</div>
   {inner}
 </div>
 {extra}
@@ -183,7 +202,7 @@ def build():
 <div class="sources">{a['sources']}</div>
 </div></main>
 
-''' + keep_reading(slug, rel2) + foot(rel2)
+''' + keep_reading(slug, rel2) + foot(rel2, a['on'])
         write(LAB / slug / 'index.html', html)
 
     name, cls, inner, extra, _ = B[0]
@@ -206,7 +225,7 @@ def build():
         rows += f'<div class="item"><div class="tcard">{stack(lines)}<div class="hand">{hand}</div><div class="soon">Coming soon</div></div><div><div class="k">The Players · Placeholder</div><h3>{t}</h3><p>{d}</p></div></div>'
     html = head('The Players (sample section)', rel2) + compact('The', 'Players', 'who’s who in the Middle East', '', rel2, on='Players') + f'''
 <section class="list"><div class="wrap">{rows}</div></section>
-''' + foot(rel2)
+''' + foot(rel2, 'Players')
     write(LAB / 'the-players' / 'index.html', html)
 
     gal = ''
@@ -228,7 +247,7 @@ def build():
   <div class="l">Handwritten</div><div class="hand" style="font-size:34px">does context make any difference?</div>
   <div class="l">Banner tagline</div><div class="tag" style="margin:0">Some refuse to be swayed by facts and sound reasoning. <b>Think for yourself.</b></div>
   <div class="l">Article body</div><div style="font-family:var(--serif);font-size:17px;line-height:1.85;color:#494848">Merriweather, 17 px on a 1.85 line height. Long reading text is set in a serif for comfort; everything else is condensed sans.</div>
-  <div class="l">Menu</div><div class="menu" style="justify-content:flex-start;margin:0;gap:28px"><span>Sound <b>Bites</b></span><span>The <b>Players</b></span></div>
+  <div class="l">Menu button</div><div>{menu_button()}</div>
   <div class="l">Fonts</div><div style="font-size:15px;color:#494848">Roboto Condensed (titles, menu) · Merriweather (articles) · Caveat (handwritten) · Helvetica Neue / Arial (taglines) · Open Sans (interface)</div>
 </div>
 <h2>Pull quotes</h2>
