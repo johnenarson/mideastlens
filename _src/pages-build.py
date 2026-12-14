@@ -45,7 +45,7 @@ def knesset():
     <p class="pre">Government &amp;</p>
     <h1>The Knesset</h1>
     <p class="tag"><b class="lab">Government type:</b> Israel is a functioning parliamentary democracy with an independent judiciary and a free press. Its parliament is called the Knesset.</p>
-  </div>''', f'<img class="kbg" src="{rel}img/banner-knesset.jpg" alt="" width="1860" height="1239">', rel, lab=False)
+  </div>''', f'<img class="kbg" src="{rel}img/banner-knesset.jpg" alt="" width="2000" height="1333">', rel, lab=False)
     html = head('Government & the Knesset', rel, 'Who governs Israel: the Prime Minister, the opposition and the 120 seats of the 26th Knesset.') + banner + f'''
 <main class="data kpage"><div class="wrap">
   <div class="lead">
