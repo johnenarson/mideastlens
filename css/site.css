@@ -35,7 +35,7 @@
 .art-img{position:absolute;z-index:1;pointer-events:none;border-radius:0;height:auto}
 
 /* home: Dedicated to the Rational */
-.mast--rational .ein{bottom:-110px;left:calc(50% - 120px);width:800px}
+.mast--rational .ein{bottom:-118px;left:calc(50% - 80px);width:856px}
 
 /* The Middle East (map) */
 .mast--map{background:url(../img/banner-middle-east.jpg) center bottom/1400px 525px no-repeat,linear-gradient(#B5B5B1,#C7C6C3 50%,#E1E1DB)}
@@ -61,7 +61,7 @@
 
 @media (max-width:1180px){
   .mast h1{font-size:150px}
-  .mast--rational .ein{left:auto;right:-150px}
+  .mast--rational .ein{left:auto;right:-190px}
   .mast--hamas .hamas{left:auto;right:-260px}
   .mast--map .s2{font-size:100px}.mast--map .s3{font-size:124px}
   .me-grid{padding-left:20px;gap:30px}
