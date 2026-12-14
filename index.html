@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Mideast Lens — Israel &amp; the Middle East, with sources from a Jerusalem perspective</title>
+<title>Mideast Lens — Dedicated to the Rational</title>
 <meta name="description" content="Facts, maps and sources on Israel and the Middle East, from a Jerusalem perspective.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wdth,wght@75..100,400..900&family=Open+Sans:wght@400;600;700&family=Lora:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
@@ -107,26 +107,58 @@ img{border-radius:6px}
 
 footer .credit b{font-weight:700}
 footer .credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* masthead banner */
+.mast{position:relative;overflow:hidden;border-bottom:1px solid #A9A9A7;box-shadow:0 1px 0 #EEE;
+  background:radial-gradient(ellipse 48% 78% at 52% 58%,rgba(250,250,249,1) 0%,rgba(248,248,247,.9) 28%,rgba(245,245,243,0) 100%),linear-gradient(#B5B5B3 0%,#C8C8C5 40%,#E0E1DC 100%)}
+.mast-in{position:relative;max-width:1040px;margin:0 auto;padding:40px 28px 46px;min-height:525px}
+.brand{display:inline-block;position:relative;z-index:3}
+.brand img{width:318px;height:auto;display:block;border-radius:0}
+.menu{position:relative;z-index:3;display:flex;justify-content:space-between;gap:18px;margin-top:34px;font-family:"Open Sans",sans-serif;font-size:15px;letter-spacing:.01em;text-transform:uppercase;color:#3B3B3A;white-space:nowrap}
+.menu span,.menu a{text-decoration:none;color:inherit}
+.menu span{cursor:default}
+.menu a:hover b{color:var(--olive-d)}
+.menu b{font-weight:700}
+.welcome{position:relative;z-index:2;margin-top:44px}
+.pre{font-family:Roboto,sans-serif;font-stretch:75%;font-weight:800;font-size:34px;line-height:1;text-transform:uppercase;color:#A3AA1F;letter-spacing:-.005em}
+.pre span{color:#707C1E}
+.mast h1{font-family:Roboto,sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;color:#fff;font-size:clamp(84px,12.6vw,176px);line-height:.8;letter-spacing:-.012em;margin:10px 0 0 -.045em;
+  text-shadow:0 10px 34px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.05)}
+.tag{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16.5px;line-height:1.55;color:#4A4A48;max-width:425px;margin:22px 0 0 20px}
+.tag b{color:#3A3A38}
+.ein{position:absolute;z-index:1;bottom:0;right:-58px;width:495px;height:auto;border-radius:0;pointer-events:none}
+@media (max-width:1060px){.ein{right:-20px;width:46vw}}
+@media (max-width:900px){
+  .mast-in{min-height:0;padding:26px 20px 30px}
+  .brand img{width:220px}
+  .menu{justify-content:flex-start;gap:22px;overflow-x:auto;font-size:13px;margin-top:22px;padding-bottom:6px;scrollbar-width:none}
+  .welcome{margin-top:34px}
+  .pre{font-size:24px}
+  .tag{margin-left:4px;font-size:15px;max-width:62%}
+  .ein{width:min(70vw,420px);right:-70px;opacity:.75}
+}
+@media (max-width:560px){.tag{max-width:100%}.ein{opacity:.35}}
+footer .brandf img{width:170px;height:auto;display:block;border-radius:0}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="logo" href="./">MIDEAST<span>LENS</span></a>
-  <ul><li><a href="#sections">Fact Sheet</a></li><li><a href="#maps">Maps</a></li><li><a href="fact-sheet.html#resources">Resources</a></li><li><a href="fact-sheet.html#definitions">Definitions</a></li></ul>
-  <a class="btn sm primary" href="Israel-Fact-Sheet-Mideast-Lens.pdf" download>Download PDF</a>
-</div></header>
-
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <div class="kicker">Israel &amp; the Middle East</div>
-    <h1>Get the <em>context</em> the headlines leave out.</h1>
-    <p class="lede">Facts, maps and figures on Israel and the Middle East, with sources from a Jerusalem perspective.</p>
-    <div class="cta">
-      <a class="btn primary" href="fact-sheet.html">Read the Fact Sheet →</a>
-      <a class="btn ghost" href="Israel-Fact-Sheet-Mideast-Lens.pdf" download>Download PDF</a>
-    </div>
+<section class="mast"><div class="mast-in">
+  <a class="brand" href="./"><img src="img/mel-logo-light.png" alt="Mideast Lens" width="318" height="80"></a>
+  <nav class="menu" aria-label="Main">
+    <span title="Coming soon">Sound <b>Bites</b></span>
+    <span title="Coming soon">The <b>Players</b></span>
+    <span title="Coming soon">Wives <b>Tales</b></span>
+    <span title="Coming soon">Mass <b>Consciousness</b></span>
+    <span title="Coming soon">Sewer <b>System</b></span>
+    <span title="Coming soon">Tragically <b>Flawed</b></span>
+    <a href="fact-sheet.html#digging-deeper">Keep <b>Digging</b></a>
+  </nav>
+  <div class="welcome">
+    <p class="pre"><span>Dedicated</span> to the</p>
+    <h1>Rational</h1>
+    <p class="tag">Some refuse to be swayed by facts and sound reasoning. That is by definition irrational and unreasonable. This site is dedicated to those who can <b>think for themselves.</b></p>
   </div>
-  <figure class="hero-map"><img src="img/map-israel.jpg" alt="Map of Israel and its neighbours, from Beirut to the Gulf of Aqaba"><figcaption>A narrow land: Israel at its waist is about 15 km wide.</figcaption></figure>
+  <img class="ein" src="img/hero-rational.png" alt="" width="910" height="631">
 </div></section>
 
 <section class="numbers"><div class="wrap nums">
@@ -182,7 +214,7 @@ footer .credit a{color:inherit;text-decoration:underline;text-underline-offset:2
 </div></section>
 
 <footer><div class="wrap">
-  <a class="logo" href="./">MIDEAST<span>LENS</span></a>
+  <a class="brandf" href="./"><img src="img/mel-logo-light.png" alt="Mideast Lens"></a>
   <span>Israel &amp; the Middle East, with sources from a Jerusalem perspective.</span>
   <span class="credit">Compiled and edited by <b>John Enarson</b> · <a href="https://johnenarson.com">johnenarson.com</a></span>
   <span class="preview">Preview · not yet public</span>
