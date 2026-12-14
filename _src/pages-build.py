@@ -102,8 +102,8 @@ def cheatsheet():
     rel = '../'
     lis = ''.join(f'<li><span>{t}</span>' + (f'<a href="{h}">Read online →</a>' if h else '') + '</li>' for t, h in INSIDE)
     banner = S.mast('mast--type mast--compact', f'''<div class="welcome">
-    <p class="pre"><span>Mideast</span> Lens</p>
-    <h1 class="long">Israel Cheat Sheet</h1>
+    <p class="pre">Israel</p>
+    <h1>Cheat Sheet</h1>
     <p class="hand">the facts at your fingertips</p>
   </div>''', '', rel, lab=False)
     html = head('Israel Cheat Sheet', rel, 'Download the Israel Cheat Sheet: the numbers, the history and the sources you need, in one A4 PDF.') + banner + f'''
