@@ -258,8 +258,10 @@ a.it:hover b,a.it.on b{color:var(--mo)}
 .data .secnote{font-size:14px;color:var(--menu);margin:0 0 22px}
 .kick{font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--menu)}
 .leaders{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.leader{border-top:3px solid #1C1E19;padding:16px 0 6px}
-.leader.pm{border-top-color:var(--mo)}
+.leader{padding:0 0 6px}
+.leader .face{display:block;width:100%;max-width:260px;height:auto;aspect-ratio:1/1;object-fit:cover;margin:0 0 18px}
+.leader .kick{border-top:3px solid #1C1E19;padding-top:16px}
+.leader.pm .kick{border-top-color:var(--mo)}
 .leader .who{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:40px;line-height:1;color:#1C1E19;margin:8px 0 8px}
 .leader .role{font-size:14.5px;color:var(--text);line-height:1.5}
 .hemi{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}

@@ -56,8 +56,8 @@ def knesset():
 
   <h2 class="sec">Who leads</h2>
   <div class="leaders">
-    <div class="leader pm"><div class="kick">Prime Minister</div><div class="who">Gadi Eisenkot</div><div class="role">Yashar! · 15th Prime Minister, sworn in on 10 December 2026 · minority coalition</div></div>
-    <div class="leader"><div class="kick">Leader of the Opposition</div><div class="who">Benjamin Netanyahu</div><div class="role">Likud · Prime Minister 1996–99, 2009–21 and 2022–26</div></div>
+    <div class="leader pm"><img class="face" src="{rel}img/sketch-eisenkot.jpg" alt="Sketch of Gadi Eisenkot" width="800" height="800"><div class="kick">Prime Minister</div><div class="who">Gadi Eisenkot</div><div class="role">Yashar! · 15th Prime Minister, sworn in on 10 December 2026 · minority coalition</div></div>
+    <div class="leader"><img class="face" src="{rel}img/sketch-netanyahu.jpg" alt="Sketch of Benjamin Netanyahu" width="800" height="800"><div class="kick">Leader of the Opposition</div><div class="who">Benjamin Netanyahu</div><div class="role">Likud · Prime Minister 1996–99, 2009–21 and 2022–26</div></div>
   </div>
 
   <h2 class="sec">The Knesset today</h2>
