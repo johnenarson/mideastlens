@@ -1,0 +1,135 @@
+@font-face{font-family:Caveat;font-weight:600;font-display:swap;src:url(../fonts/caveat-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Caveat;font-weight:700;font-display:swap;src:url(../fonts/caveat-latin-700-normal.woff2) format("woff2")}
+/* Mideast Lens — shared site styles (banners, menu, articles, title cards)
+   Built from Israel_Website_2026_source_layers.psd */
+:root{
+  --mo:#787F21;--ml:#A3AB12;--orange:#DC5D00;
+  --ink:#222;--text:#494848;--menu:#6E7066;--rule:#DADBD3;
+  --cond:Roboto,"Helvetica Neue",Arial,sans-serif;
+  --hand:Caveat,"Comic Sans MS",cursive;
+  --serif:Merriweather,Georgia,serif;
+}
+
+/* ---------- masthead banner ---------- */
+.mast{position:relative;overflow:hidden;height:525px;border-bottom:1px solid #A8A8A8;box-shadow:0 1px 0 #ECECEC;
+  background:url(../img/hero-bg.jpg) center top/1400px 525px no-repeat,linear-gradient(#B5B5B1,#C7C6C3 50%,#E1E1DB)}
+.mast-in{position:relative;z-index:2;max-width:1030px;margin:0 auto;padding:44px 28px 0}
+.brand{display:inline-block;position:relative;z-index:2}
+.brand img{width:318px;height:auto;display:block;border-radius:0}
+.menu{position:relative;z-index:2;display:flex;justify-content:space-between;gap:16px;margin-top:30px;
+  font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:16px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--menu);white-space:nowrap}
+.menu span,.menu a{text-decoration:none;color:inherit}
+.menu span{cursor:default}
+.menu a:hover,.menu .on{color:var(--mo)}
+.menu b{font-weight:inherit}
+
+.welcome{position:relative;z-index:2;margin-top:44px}
+.pre{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:32px;line-height:1;text-transform:uppercase;color:var(--ml)}
+.pre span{color:var(--mo)}
+.pre.dark,.pre.dark span{color:var(--ink)}
+.mast h1{font-family:var(--cond);font-stretch:75%;font-weight:800;text-transform:uppercase;color:#fff;font-size:176px;line-height:.78;letter-spacing:-.01em;margin:8px 0 0 -.045em;
+  text-shadow:0 0 40px rgba(0,0,0,.09),0 6px 18px rgba(0,0,0,.06)}
+.mast h1.olive{color:var(--mo);text-shadow:none}
+.tag{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16.5px;line-height:25px;color:var(--text);max-width:415px;margin:22px 0 0 19px}
+.tag b{color:#3A3A3A}
+.hand{font-family:var(--hand);font-weight:600;color:#1F1F1F;line-height:1.05}
+.art-img{position:absolute;z-index:1;pointer-events:none;border-radius:0;height:auto}
+
+/* home: Dedicated to the Rational */
+.mast--rational .ein{top:50px;left:calc(50% - 120px);width:800px}
+
+/* The Middle East (map) */
+.mast--map{background:url(../img/banner-middle-east.jpg) center top/1400px 525px no-repeat,linear-gradient(#B5B5B1,#C7C6C3 50%,#E1E1DB)}
+.me-grid{position:relative;z-index:2;display:grid;grid-template-columns:420px 1fr;gap:52px;align-items:center;margin-top:30px;padding-left:61px}
+.me-grid .hand{font-size:44px}
+.me-grid .tag{margin:16px 0 0;max-width:410px}
+.stack{font-family:var(--cond);font-stretch:75%;font-weight:800;text-transform:uppercase;line-height:.84;letter-spacing:-.005em}
+.stack span{display:block}
+.mast--map .stack{color:var(--orange);text-align:center;justify-self:start}
+.mast--map .s1{font-size:62px}.mast--map .s2{font-size:118px}.mast--map .s3{font-size:146px}
+
+/* The Charter of Hamas */
+.mast--hamas .hamas{top:114px;left:calc(50% - 483px);width:1033px}
+.mast--hamas h1{font-size:176px}
+.mast--hamas .tag{max-width:390px}
+
+/* Short-term Memory Loss (typographic) */
+.mast--memory .ghost{position:absolute;z-index:1;right:calc(50% - 680px);bottom:-30px;font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:210px;line-height:1;color:rgba(255,255,255,.6);letter-spacing:-.01em;text-shadow:0 0 44px rgba(0,0,0,.07);pointer-events:none}
+.mast--memory .ghost small{display:block;font-size:30px;letter-spacing:.16em;color:rgba(110,112,102,.6);margin:0 0 -14px 8px;text-transform:uppercase}
+.mast--memory h1{font-size:124px}
+.mast--memory .hand{font-size:40px;margin:18px 0 0 6px}
+.mast--memory .tag{margin-top:12px}
+
+@media (max-width:1180px){
+  .mast h1{font-size:150px}
+  .mast--rational .ein{left:auto;right:-150px}
+  .mast--hamas .hamas{left:auto;right:-260px}
+  .mast--map .s2{font-size:100px}.mast--map .s3{font-size:124px}
+  .me-grid{padding-left:20px;gap:30px}
+}
+@media (max-width:900px){
+  .mast{height:auto}
+  .mast-in{padding:26px 20px 34px}
+  .brand img{width:220px}
+  .menu{justify-content:flex-start;gap:24px;overflow-x:auto;font-size:14px;margin-top:22px;padding-bottom:6px;scrollbar-width:none}
+  .welcome{margin-top:34px}
+  .pre{font-size:24px}
+  .mast h1,.mast--hamas h1,.mast--memory h1{font-size:clamp(64px,18vw,140px)}
+  .tag{margin-left:3px;font-size:15px;line-height:1.55;max-width:60%}
+  .mast--rational .ein{width:520px;right:-190px;top:auto;bottom:-60px;opacity:.85}
+  .mast--hamas .hamas{width:640px;right:-250px;top:auto;bottom:-30px;opacity:.5}
+  .me-grid{grid-template-columns:1fr;padding-left:0;gap:18px}
+  .me-grid .stack{order:-1;text-align:left}
+  .me-grid .hand{font-size:34px}
+  .mast--memory .ghost{font-size:150px;left:auto;right:-20px}
+}
+@media (max-width:560px){.tag,.me-grid .tag{max-width:100%}.mast--rational .ein{width:420px;right:-160px;opacity:.4}.mast--hamas .hamas{opacity:.25}}
+
+/* ---------- article ---------- */
+.article{background:#fff;padding:72px 0 40px}
+.article .inner{max-width:848px;margin:0 auto;padding:0 24px}
+.meta{margin-left:308px;font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--menu);margin-bottom:26px}
+.meta .draft{color:var(--orange);margin-left:10px}
+.body{margin-left:308px;font-family:var(--serif);font-size:17px;line-height:1.85;color:var(--text)}
+.body p{margin:0 0 1.35em}
+.body h2{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:30px;line-height:1.1;color:var(--ink);margin:1.6em 0 .5em;text-transform:none}
+.body a{color:var(--mo);text-underline-offset:3px}
+.body blockquote{border-left:3px solid var(--ml);padding-left:18px;font-style:italic;margin:0 0 1.35em}
+.pq{float:left;width:257px;margin:4px 0 20px -308px;text-align:right;font-family:var(--cond);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:30px;line-height:1.12;color:var(--ink)}
+.pq b{font-size:1.24em;line-height:1}
+.pq.olive{color:var(--ml)}
+.pq.orange{color:var(--orange)}
+.pq cite{display:block;font-family:"Open Sans",sans-serif;font-style:normal;font-weight:600;font-size:12px;letter-spacing:.08em;color:var(--menu);margin-top:12px;text-transform:uppercase}
+.sources{margin:36px 0 0 308px;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;line-height:1.6;color:var(--menu)}
+.sources b{font-family:var(--cond);font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-right:6px}
+.sources a{color:inherit}
+@media (max-width:900px){
+  .meta,.body,.sources{margin-left:0}
+  .pq{float:none;width:auto;margin:6px 0 26px;text-align:left;font-size:26px;border-left:4px solid currentColor;padding-left:16px}
+  .article{padding-top:44px}
+}
+
+/* ---------- title cards (from the PSD) ---------- */
+.tcards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.tcard{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;padding:34px 20px 30px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);min-height:230px;color:#3A3A3A;transition:background .15s}
+a.tcard:hover{background:#F6F6F2}
+.tcard .stack .a{font-size:26px}.tcard .stack .b{font-size:46px}.tcard .stack .c{font-size:56px}
+.tcard.orange{color:var(--orange)}
+.tcard .hand{font-size:27px;margin-top:12px;max-width:230px}
+.tcard .soon{font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#A9AAA3;margin-top:10px}
+@media (max-width:900px){.tcards{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tcards{grid-template-columns:1fr}}
+
+/* ---------- footer brand ---------- */
+footer .brandf img{width:170px;height:auto;display:block;border-radius:0}
+
+/* ---------- base (shared by inner pages) ---------- */
+*{box-sizing:border-box}
+body{margin:0;font-family:"Open Sans",system-ui,sans-serif;color:#1C1E19;background:#fff;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+footer{background:#1C1E19;color:#C9CBC3;padding:44px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+footer .preview{font-family:var(--cond);font-stretch:75%;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#DCE2B4}
+.keep{background:#F7F7F3;border-top:1px solid var(--rule);padding:56px 0 64px}
+.keep h2{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:34px;margin:0 0 22px;color:#1C1E19}
