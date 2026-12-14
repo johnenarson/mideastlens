@@ -11,11 +11,11 @@
 }
 
 /* ---------- masthead banner ---------- */
-.mast{position:relative;overflow:hidden;height:525px;border-bottom:1px solid #A8A8A8;box-shadow:0 1px 0 #ECECEC;
-  background:url(../img/hero-bg.jpg) center top/1400px 525px no-repeat,linear-gradient(#B5B5B1,#C7C6C3 50%,#E1E1DB)}
-.mast-in{position:relative;z-index:2;max-width:1030px;margin:0 auto;padding:44px 28px 0}
+.mast{position:relative;overflow:hidden;min-height:525px;border-bottom:1px solid #A8A8A8;box-shadow:0 1px 0 #ECECEC;
+  background:url(../img/hero-bg.jpg) center top/1400px 100% no-repeat,linear-gradient(#B5B5B1,#C7C6C3 50%,#E1E1DB)}
+.mast-in{position:relative;z-index:2;max-width:1030px;margin:0 auto;padding:40px 28px 44px}
 .brand{display:inline-block;position:relative;z-index:2}
-.brand img{width:318px;height:auto;display:block;border-radius:0}
+.brand img{width:220px;height:auto;display:block;border-radius:0}
 .menu{position:relative;z-index:2;display:flex;justify-content:space-between;gap:16px;margin-top:30px;
   font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:16px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--menu);white-space:nowrap}
 .menu span,.menu a{text-decoration:none;color:inherit}
@@ -36,10 +36,10 @@
 .art-img{position:absolute;z-index:1;pointer-events:none;border-radius:0;height:auto}
 
 /* home: Dedicated to the Rational */
-.mast--rational .ein{top:50px;left:calc(50% - 120px);width:800px}
+.mast--rational .ein{bottom:-110px;left:calc(50% - 120px);width:800px}
 
 /* The Middle East (map) */
-.mast--map{background:url(../img/banner-middle-east.jpg) center top/1400px 525px no-repeat,linear-gradient(#B5B5B1,#C7C6C3 50%,#E1E1DB)}
+.mast--map{background:url(../img/banner-middle-east.jpg) center bottom/1400px 525px no-repeat,linear-gradient(#B5B5B1,#C7C6C3 50%,#E1E1DB)}
 .me-grid{position:relative;z-index:2;display:grid;grid-template-columns:420px 1fr;gap:52px;align-items:center;margin-top:30px;padding-left:61px}
 .me-grid .hand{font-size:44px}
 .me-grid .tag{margin:16px 0 0;max-width:410px}
@@ -49,7 +49,7 @@
 .mast--map .s1{font-size:62px}.mast--map .s2{font-size:118px}.mast--map .s3{font-size:146px}
 
 /* The Charter of Hamas */
-.mast--hamas .hamas{top:114px;left:calc(50% - 483px);width:1033px}
+.mast--hamas .hamas{bottom:0;left:calc(50% - 483px);width:1033px}
 .mast--hamas h1{font-size:176px}
 .mast--hamas .tag{max-width:390px}
 
@@ -68,9 +68,9 @@
   .me-grid{padding-left:20px;gap:30px}
 }
 @media (max-width:900px){
-  .mast{height:auto}
+  .mast{height:auto;min-height:0}
   .mast-in{padding:26px 20px 34px}
-  .brand img{width:220px}
+  .brand img{width:180px}
   .menu{justify-content:flex-start;gap:24px;overflow-x:auto;font-size:14px;margin-top:22px;padding-bottom:6px;scrollbar-width:none}
   .welcome{margin-top:34px}
   .pre{font-size:24px}
@@ -87,25 +87,24 @@
 
 /* ---------- article ---------- */
 .article{background:#fff;padding:72px 0 40px}
-.article .inner{max-width:848px;margin:0 auto;padding:0 24px}
-.meta{margin-left:308px;font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--menu);margin-bottom:26px}
+.article .inner{max-width:669px;margin:0 auto;padding:0 24px}
+.meta{font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--menu);margin-bottom:26px}
 .meta .draft{color:var(--orange);margin-left:10px}
-.body{margin-left:308px;font-family:var(--serif);font-size:17px;line-height:1.85;color:var(--text)}
+.body{font-family:var(--serif);font-size:15.8px;line-height:1.85;color:var(--text)}
 .body p{margin:0 0 1.35em}
 .body h2{font-family:var(--cond);font-stretch:75%;font-weight:800;font-size:30px;line-height:1.1;color:var(--ink);margin:1.6em 0 .5em;text-transform:none}
 .body a{color:var(--mo);text-underline-offset:3px}
 .body blockquote{border-left:3px solid var(--ml);padding-left:18px;font-style:italic;margin:0 0 1.35em}
-.pq{float:left;width:257px;margin:4px 0 20px -308px;text-align:right;font-family:var(--cond);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:30px;line-height:1.12;color:var(--ink)}
+.pq{float:left;width:300px;margin:6px 34px 22px -170px;padding-bottom:18px;border-bottom:1px solid #C9CAC2;text-align:left;font-family:var(--cond);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:28px;line-height:1.12;color:var(--ink)}
 .pq b{font-size:1.24em;line-height:1}
 .pq.olive{color:var(--ml)}
 .pq.orange{color:var(--orange)}
 .pq cite{display:block;font-family:"Open Sans",sans-serif;font-style:normal;font-weight:600;font-size:12px;letter-spacing:.08em;color:var(--menu);margin-top:12px;text-transform:uppercase}
-.sources{margin:36px 0 0 308px;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;line-height:1.6;color:var(--menu)}
+.sources{margin:36px 0 0;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;line-height:1.6;color:var(--menu)}
 .sources b{font-family:var(--cond);font-stretch:75%;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-right:6px}
 .sources a{color:inherit}
 @media (max-width:900px){
-  .meta,.body,.sources{margin-left:0}
-  .pq{float:none;width:auto;margin:6px 0 26px;text-align:left;font-size:26px;border-left:4px solid currentColor;padding-left:16px}
+  .pq{float:none;width:auto;margin:6px 0 26px;font-size:25px}
   .article{padding-top:44px}
 }
 
@@ -142,7 +141,7 @@ footer .preview{font-family:var(--cond);font-stretch:75%;font-weight:700;letter-
 .mast--type .pre.orange,.mast--type .pre.orange span{color:var(--orange)}
 
 /* ---------- compact banner (section, utility pages) ---------- */
-.mast--compact{height:auto;min-height:360px}.mast--compact .mast-in{padding-bottom:42px}
+.mast--compact{min-height:340px}
 .mast--compact h1{font-size:112px}
 .mast--compact .welcome{margin-top:34px}
 @media (max-width:900px){.mast--compact{height:auto}.mast--compact h1{font-size:clamp(56px,15vw,100px)}}
@@ -193,9 +192,9 @@ a.item:hover h3{color:var(--mo)}
 
 /* ---------- MENU button (staggered lines) + drawer ---------- */
 .mast-top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center}
-.mast .welcome{margin-top:92px}
-.mast--compact .welcome{margin-top:70px}
-.me-grid{margin-top:76px}
+.mast .welcome{margin-top:84px}
+.mast--compact .welcome{margin-top:56px}
+.me-grid{margin-top:64px}
 .menu-btn{display:flex;align-items:center;gap:12px;background:none;border:0;padding:10px 0 10px 10px;cursor:pointer;color:#3A3A3A;font:inherit}
 .menu-btn span{font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:inherit}
 .menu-btn .bars{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:32px}
@@ -231,3 +230,11 @@ body.menu-open .drawer{transform:none}
   .menu-btn span{font-size:12px}
   .drawer{padding:26px 26px 30px}
 }
+
+/* tagline beside the logo */
+.mast-top .brand{flex:none}
+.slogan{flex:1;margin:0 0 0 22px;padding-left:18px;border-left:1px solid rgba(58,58,58,.35);max-width:310px;font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:13px;line-height:1.35;letter-spacing:.12em;text-transform:uppercase;color:#5E6058}
+.mast-top .menu-btn{margin-left:auto}
+/* pull quotes hang partly into the left margin on wide screens only */
+@media (max-width:1100px){.pq{margin-left:-60px;width:260px}}
+@media (max-width:900px){.slogan{display:none}.pq{margin:6px 0 26px;width:auto}}

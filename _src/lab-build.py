@@ -67,9 +67,11 @@ def foot(rel, on=None):
 </html>
 '''
 
-def mast(cls, inner, extra, rel, on=None):
+def mast(cls, inner, extra, rel, on=None, slogan=None):
+    if slogan is None: slogan = 'mast--rational' not in cls
+    sl = '<p class="slogan">Facts, context, and sources from a Jerusalem perspective</p>' if slogan else ''
     return f'''<section class="mast {cls}"><div class="mast-in">
-  <div class="mast-top">{brand(rel)}{menu_button()}</div>
+  <div class="mast-top">{brand(rel)}{sl}{menu_button()}</div>
   {inner}
 </div>
 {extra}
