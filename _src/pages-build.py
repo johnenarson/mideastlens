@@ -41,12 +41,12 @@ PARTIES = [('Likud', 'Benjamin Netanyahu', 'Nationalist-Democratic Right', 27),
 def knesset():
     rel = '../../'
     rows = ''.join(f'<tr><td class="p">{p}</td><td>{l}</td><td class="d">{d}</td><td class="s"><div class="bar"><b>{n}</b><i style="width:{n/27*100:.1f}%"></i></div></td></tr>' for p, l, d, n in PARTIES)
-    banner = S.mast('mast--type', '''<div class="welcome">
+    banner = S.mast('mast--type mast--knesset', '''<div class="welcome">
     <p class="pre">Government &amp;</p>
     <h1>The Knesset</h1>
     <p class="hand">who runs the country?</p>
     <p class="tag">A parliamentary democracy of 120 seats, where voters choose parties and a government lives or dies by the confidence of the Knesset.</p>
-  </div>''', '<div class="ph-art">Graphic placeholder</div>', rel, lab=False)
+  </div>''', f'<img class="kbg" src="{rel}img/banner-knesset.jpg" alt="" width="1600" height="1066">', rel, lab=False)
     html = head('Government & the Knesset', rel, 'Who governs Israel: the Prime Minister, the opposition and the 120 seats of the 26th Knesset.') + banner + f'''
 <main class="data"><div class="wrap">
   <div class="lead">

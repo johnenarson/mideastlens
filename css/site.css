@@ -317,3 +317,25 @@ a.it:hover b,a.it.on b{color:var(--mo)}
 .cs ul.inside li a{color:var(--mo);font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .cs .small{font-size:13px;color:var(--menu);margin-top:18px}
 @media (max-width:900px){.cs .wrap{grid-template-columns:1fr}.cs .cover{max-width:260px}.cs ul.inside{columns:1}}
+
+/* ---------- Knesset banner: photo collage, light on dark ---------- */
+.mast--knesset{background:#2a2a2a}
+.mast--knesset .mast-art{background:#2a2a2a}
+.mast--knesset .kbg{position:absolute;display:block;max-width:none;height:auto;border-radius:0;
+  width:1600px;left:calc(50% - 715px);top:-195px;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 16%,#000 82%,transparent 100%);
+          mask-image:linear-gradient(to right,transparent 0,#000 16%,#000 82%,transparent 100%)}
+.mast--knesset .mast-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(20,20,20,.78) 0,rgba(20,20,20,.55) calc(50% - 60px),rgba(20,20,20,0) calc(50% + 160px)),
+             linear-gradient(180deg,rgba(20,20,20,.35),rgba(20,20,20,0) 30%)}
+.mast--knesset .slogan{color:#C9CAC2;border-left-color:rgba(255,255,255,.35)}
+.mast--knesset .menu-btn{color:#E8E8E2}
+.mast--knesset .menu-btn:hover{color:#fff}
+.mast--knesset .pre{color:var(--ml)}
+.mast--knesset h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.mast--knesset .hand{color:#F2F2EC}
+.mast--knesset .tag{color:#D6D7CF;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+@media (max-width:900px){
+  .mast--knesset .kbg{width:auto;height:100%;top:0;left:auto;right:-38%;-webkit-mask-image:none;mask-image:none}
+  .mast--knesset .mast-art::after{background:linear-gradient(90deg,rgba(20,20,20,.85) 0,rgba(20,20,20,.6) 55%,rgba(20,20,20,.25) 100%)}
+}
