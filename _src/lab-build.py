@@ -40,28 +40,31 @@ def tree(rel, lab=True, on=None):
 
 def menu_button(rel='../../', lab=True, on=None, with_tree=True):
     btn = '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span>Menu</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>'
-    return f'<div class="mnav">{btn}{tree(rel, lab, on) if with_tree else ""}</div>'
+    return f'<div class="mnav">{btn}</div>'
 
 def drawer(rel, on=None, lab=True):
     lis = []
-    for a, b, href in MENU:
+    for label, href, kids in tree_items(rel, lab):
+        a, _, b = label.partition(' ')
+        name = f'{a} <b>{b}</b>' if b else f'<b>{a}</b>'
+        on_cls = ' on' if on and on.lower() in label.lower() else ''
+        live_kids = [(k, h) for k, h in kids]
         if href:
-            cls = ' class="on"' if on == b else ''
-            lis.append(f'<li><a{cls} href="{rel}{href}"><span class="nm">{a} <b>{b}</b></span></a></li>')
+            top = f'<a class="it{on_cls}" href="{href}"><span>{name}</span></a>'
+        elif live_kids and any(h for _, h in live_kids):
+            top = f'<span class="it"><span>{name}</span></span>'
         else:
-            lis.append(f'<li><span><span class="nm">{a} <b>{b}</b></span> <em>Soon</em></span></li>')
-    home = f'{rel}lab/' if lab else rel
+            top = f'<span class="it soon"><span>{name}</span><em>Soon</em></span>'
+        sub = ''
+        if live_kids and any(h for _, h in live_kids):
+            sub = '<ul class="sub">' + ''.join(f'<li><a href="{h}">{k}</a></li>' if h else f'<li><span>{k}</span></li>' for k, h in live_kids) + '</ul>'
+        lis.append(f'<li>{top}{sub}</li>')
     return f'''<div class="drawer-bg"></div>
 <nav class="drawer" id="site-menu" aria-label="Main" aria-hidden="true">
   <button class="close" type="button">Close <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
   <ul>
     {"".join(lis)}
   </ul>
-  <div class="more">
-    <a href="{home}">Home</a>
-    <a href="{rel}fact-sheet.html">The Israel Fact Sheet</a>
-    <a href="{rel}Israel-Fact-Sheet-Mideast-Lens.pdf">Download the PDF</a>
-  </div>
   <p class="tagline">facts, context, and sources from a Jerusalem perspective</p>
 </nav>
 <script src="{rel}js/menu.js" defer></script>
@@ -210,7 +213,7 @@ def compact(title_pre, title, hand, tag, rel, on=None):
     inner = f'''<div class="welcome">
     <p class="pre">{title_pre}</p>
     <h1>{title}</h1>
-    {f'<p class="hand" style="font-size:34px;margin:14px 0 0 6px">{hand}</p>' if hand else ''}
+    {f'<p class="hand" style="font-size:24px;margin:16px 0 0 4px">{hand}</p>' if hand else ''}
     {f'<p class="tag">{tag}</p>' if tag else ''}
   </div>'''
     return mast('mast--type mast--compact', inner, '', rel, on)
@@ -275,7 +278,7 @@ def build():
 <div class="spec">
   <div class="l">Banner title</div><div style="font-family:Roboto;font-stretch:75%;font-weight:800;font-size:72px;line-height:.9;text-transform:uppercase;color:#A3AB12">Rational</div>
   <div class="l">Kicker</div><div class="pre" style="font-size:28px"><span>Dedicated</span> to the</div>
-  <div class="l">Handwritten</div><div class="hand" style="font-size:34px">does context make any difference?</div>
+  <div class="l">Handwritten</div><div class="hand" style="font-size:26px">does context make any difference?</div>
   <div class="l">Banner tagline</div><div class="tag" style="margin:0">Some refuse to be swayed by facts and sound reasoning. <b>Think for yourself.</b></div>
   <div class="l">Article body</div><div style="font-family:var(--serif);font-size:17px;line-height:1.85;color:#494848">Merriweather, 17 px on a 1.85 line height. Long reading text is set in a serif for comfort; everything else is condensed sans.</div>
   <div class="l">Menu button</div><div>{menu_button(with_tree=False)}</div>

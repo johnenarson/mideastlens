@@ -16,8 +16,7 @@
     btn.setAttribute('aria-expanded',on?'true':'false');
   }
   btn.addEventListener('click',function(){
-    if(desk.matches&&nav&&nav.querySelector('.tree')){setPin(!nav.classList.contains('pinned'));}
-    else{setDrawer(true);}
+    setDrawer(true);
   });
   if(dr){dr.querySelector('.close').addEventListener('click',function(){setDrawer(false)});}
   if(bg)bg.addEventListener('click',function(){setDrawer(false)});
