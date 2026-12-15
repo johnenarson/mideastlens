@@ -368,7 +368,7 @@ out.push(...labelsOut);
   out.push(`<rect x="${x0}" y="${y0}" width="${L}" height="9" fill="${C.ink}"/><rect x="${x0 + L / 5}" y="${y0}" width="${L / 5}" height="9" fill="#fff"/><rect x="${x0 + 3 * L / 5}" y="${y0}" width="${L / 5}" height="9" fill="#fff"/><rect x="${x0}" y="${y0}" width="${L}" height="9" fill="none" stroke="${C.ink}" stroke-width="2"/>`);
   out.push(T(x0, y0 - 12, '0', { class: 'cn', 'font-size': 24, 'font-weight': 700, fill: C.ink }));
   out.push(T(x0 + L, y0 - 12, '5 km', { class: 'cn', 'font-size': 24, 'font-weight': 700, fill: C.ink, 'text-anchor': 'middle' }));
-  for (let m = 0; m <= 3; m++) { const mx = x0 + m * 1.609344 * kmPx; out.push(`<path d="M${mx.toFixed(1)},${y0 + 9}V${y0 + 18}" stroke="${C.ink}" stroke-width="2"/>`); }
+  for (let m = 0; m <= 3; m++) { const mx = x0 + m * 1.609344 * kmPx; out.push(`<path d="M${mx.toFixed(1)},${y0 + 9}V${y0 + 19}" stroke="#FFFFFF" stroke-width="9"/><path d="M${mx.toFixed(1)},${y0 + 9}V${y0 + 18}" stroke="${C.ink}" stroke-width="2.4"/>`); }   // white backing so ticks show on the Egypt border
   out.push(T(x0 + 3 * 1.609344 * kmPx, y0 + 40, '3 mi', { class: 'cn', 'font-size': 24, 'font-weight': 700, fill: C.ink, 'text-anchor': 'middle' }));
   const nx = W - 94 - 16, ny = 94 + 40;
   out.push(`<path d="M${nx},${ny - 40}L${nx + 16},${ny + 14}L${nx},${ny + 4}L${nx - 16},${ny + 14}Z" fill="${C.ink}"/>`);

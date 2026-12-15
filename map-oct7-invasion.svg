@@ -388,10 +388,10 @@
 <rect x="94" y="2197" width="204.4999999999999" height="9" fill="#1C1E19"/><rect x="134.89999999999998" y="2197" width="40.89999999999998" height="9" fill="#fff"/><rect x="216.69999999999993" y="2197" width="40.89999999999998" height="9" fill="#fff"/><rect x="94" y="2197" width="204.4999999999999" height="9" fill="none" stroke="#1C1E19" stroke-width="2"/>
 <text x="94" y="2185" class="cn" font-size="24" font-weight="700" fill="#1C1E19">0</text>
 <text x="298.4999999999999" y="2185" class="cn" font-size="24" font-weight="700" fill="#1C1E19" text-anchor="middle">5 km</text>
-<path d="M94.0,2206V2215" stroke="#1C1E19" stroke-width="2"/>
-<path d="M159.8,2206V2215" stroke="#1C1E19" stroke-width="2"/>
-<path d="M225.6,2206V2215" stroke="#1C1E19" stroke-width="2"/>
-<path d="M291.5,2206V2215" stroke="#1C1E19" stroke-width="2"/>
+<path d="M94.0,2206V2216" stroke="#FFFFFF" stroke-width="9"/><path d="M94.0,2206V2215" stroke="#1C1E19" stroke-width="2.4"/>
+<path d="M159.8,2206V2216" stroke="#FFFFFF" stroke-width="9"/><path d="M159.8,2206V2215" stroke="#1C1E19" stroke-width="2.4"/>
+<path d="M225.6,2206V2216" stroke="#FFFFFF" stroke-width="9"/><path d="M225.6,2206V2215" stroke="#1C1E19" stroke-width="2.4"/>
+<path d="M291.5,2206V2216" stroke="#FFFFFF" stroke-width="9"/><path d="M291.5,2206V2215" stroke="#1C1E19" stroke-width="2.4"/>
 <text x="291.46650879999993" y="2237" class="cn" font-size="24" font-weight="700" fill="#1C1E19" text-anchor="middle">3 mi</text>
 <path d="M1690,94L1706,148L1690,138L1674,148Z" fill="#1C1E19"/>
 <text x="1690" y="186" class="cn" font-size="32" font-weight="800" fill="#1C1E19" text-anchor="middle">N</text>
