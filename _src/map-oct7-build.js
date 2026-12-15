@@ -51,7 +51,7 @@ const roads = {
   '241': [[34.431, 31.302], [34.470, 31.302], [34.523, 31.302], [34.570, 31.307], [34.612, 31.310]],
   '234': [[34.523, 31.302], [34.522, 31.270], [34.524, 31.230], [34.530, 31.190], [34.535, 31.160]],
 };
-const shields = [['4', 34.566, 31.630], ['34', 34.632, 31.312], ['232', 34.4375, 31.318], ['25', 34.690, 31.362], ['234', 34.522, 31.245]];
+const shields = [['4', 34.566, 31.630], ['34', 34.632, 31.312], ['232', 34.4375, 31.318], ['25', 34.690, 31.362], ['234', 34.522, 31.245], ['241', 34.488, 31.3078]];
 
 // ---------------- places ----------------
 // communities: [name, lon, lat, kind (a = attacked, o = other, A = attacked city, O = other city), casualty note ('|' = new line)]
@@ -62,9 +62,9 @@ const places = [
   ['Yakhini', 34.6001, 31.4832, 'a'], ['Nahal Oz', 34.4982, 31.4724, 'a', 'Kibbutz: 15 killed,|8 abducted|Base: 53 soldiers killed,|10 abducted'], ['Sa’ad', 34.5338, 31.4700, 'a'],
   ['Alumim', 34.5137, 31.4521, 'a', '22 killed · 5 abducted'], ['Be’eri', 34.4911, 31.4242, 'a', '101 residents + 31 defenders|killed · 32 abducted'],
   ['Re’im', 34.4596, 31.3851, 'a', '7 residents + 15 defenders|killed · 5 abducted'], ['Kissufim', 34.3994, 31.3742, 'a', '17 civilians + 27 soldiers killed'],
-  ['Ein HaShlosha', 34.4010, 31.3514, 'a', '3 residents + 1 civil defense|squad member killed'], ['Nirim', 34.3950, 31.3352, 'a', '5 residents + 10 soldiers|killed · 5 abducted'],
+  ['Ein HaShlosha', 34.4010, 31.3514, 'a', '3 residents + 1 civil defense|member killed'], ['Nirim', 34.3950, 31.3352, 'a', '5 residents + 10 soldiers|killed · 5 abducted'],
   ['Nir Oz', 34.4008, 31.3096, 'a', '47 killed · 76 abducted'], ['Magen', 34.4289, 31.2991, 'a'], ['Ein HaBesor', 34.4438, 31.2806, 'a'],
-  ['Mivtachim', 34.4073, 31.2418, 'a'], ['Nir Yitzhak', 34.3578, 31.2379, 'a', '6 civil defense squad|members killed · 5 abducted'], ['Sufa', 34.3426, 31.2365, 'a'], ['Holit', 34.3265, 31.2319, 'a', '13 residents + 3 soldiers killed · 6 abducted'],
+  ['Mivtachim', 34.4073, 31.2418, 'a'], ['Nir Yitzhak', 34.3578, 31.2379, 'a', '6 civil defense members|killed · 5 abducted'], ['Sufa', 34.3426, 31.2365, 'a'], ['Holit', 34.3265, 31.2319, 'a', '13 residents + 3 soldiers killed · 6 abducted'],
   ['Kerem Shalom', 34.2840, 31.2277, 'a', '6 defenders killed'], ['Pri Gan', 34.3529, 31.2229, 'a'], ['Yated', 34.3274, 31.2060, 'a'],
   ['Ofakim', 34.6195, 31.3100, 'A', '33 killed'],
   ['Shuva', 34.5454, 31.4500, 'o'], ['Tkuma', 34.5776, 31.4486, 'o'], ['Netivot', 34.5875, 31.4230, 'O'], ['Yoshivia', 34.6091, 31.4435, 'o'],
@@ -77,7 +77,7 @@ const gazaPlaces = [['Gaza City', 34.4590, 31.5100], ['Beit Hanoun', 34.5358, 31
   ['Khan Yunis', 34.3063, 31.3402], ['Rafah', 34.2595, 31.2870]];
 // sites attacked: [name, lon, lat, note]
 const sites = [['Zikim Beach', 34.5043, 31.6125, '17 civilians + 1 soldier killed'], ['Erez Crossing', 34.5462, 31.5578, '9 soldiers killed · 3 abducted'],
-  ['Black Arrow Jct.', 34.5470, 31.5052, '13 security forces killed'], ['Nova Festival', 34.4697, 31.3981, '344 + 34 defenders killed|44 abducted'],
+  ['Black Arrow Jct.', 34.5470, 31.5052, '13 defenders killed'], ['Nova Festival', 34.4697, 31.3981, '344 + 34 defenders killed|44 abducted'],
   ['Psyduck Festival', 34.4120, 31.3440, '17 killed'], ['Sha’ar HaNegev Jct.', 34.5863, 31.5078]];
 // IDF bases attacked: [lon, lat, name, note]
 const bases = [[34.5160, 31.6015], [34.5135, 31.5905], [34.5520, 31.5530], [34.4920, 31.4670],

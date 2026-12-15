@@ -28,6 +28,8 @@
 <text x="1816.5" y="1397.5" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">25</text>
 <rect x="1135.2" y="1909.9" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
 <text x="1162.7" y="1930.4" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">234</text>
+<rect x="1002.9000000000001" y="1624" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
+<text x="1030.4" y="1644.5" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">241</text>
 <text x="645.1" y="958.5" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle">GAZA</text><text x="645.1" y="1042.5" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle">STRIP</text>
 <text x="695.7" y="568.9" class="lo" font-size="44" fill="#5E7F8A" text-anchor="middle" transform="rotate(-47 695.7 568.9)">Mediterranean Sea</text>
 <text x="-265.5" y="2195.9" class="cn" font-size="52" font-weight="800" letter-spacing="6" fill="#A6A99F" text-anchor="middle">EGYPT</text>
@@ -238,12 +240,6 @@
 <text x="1100.4" y="1164.4" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Be’eri</text>
 <text x="1100.4" y="1182.9" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">101 residents + 31 defenders</text>
 <text x="1100.4" y="1201.4" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">killed · 32 abducted</text>
-<text x="715.8" y="1418.3" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Ein HaShlosha</text>
-<text x="715.8" y="1436.8" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">3 residents + 1 civil defense</text>
-<text x="715.8" y="1455.3" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">squad member killed</text>
-<text x="537.7" y="1945.2" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Nir Yitzhak</text>
-<text x="537.7" y="1963.7" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">6 civil defense squad</text>
-<text x="537.7" y="1982.2" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">members killed · 5 abducted</text>
 <text x="911.8" y="1330.7" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Re’im</text>
 <text x="911.8" y="1349.2" text-anchor="middle"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">7 residents + 15 defenders</text>
 <text x="911.8" y="1367.7" text-anchor="middle"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">killed · 5 abducted</text>
@@ -253,6 +249,12 @@
 <path d="M410.1,1991.3L444.9,2028.7" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M410.1,1991.3L444.9,2028.7" stroke="#33352F" stroke-width="1.3" stroke-linecap="round"/>
 <text x="447.9" y="2054.5" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Holit</text>
 <text x="447.9" y="2073.0" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">13 residents + 3 soldiers killed · 6 abducted</text>
+<text x="715.8" y="1418.3" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Ein HaShlosha</text>
+<text x="715.8" y="1436.8" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">3 residents + 1 civil defense</text>
+<text x="715.8" y="1455.3" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">member killed</text>
+<text x="537.7" y="1945.2" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Nir Yitzhak</text>
+<text x="537.7" y="1963.7" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">6 civil defense members</text>
+<text x="537.7" y="1982.2" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">killed · 5 abducted</text>
 <path d="M981.2,1225.5L1052.2,1225.5" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M981.2,1225.5L1052.2,1225.5" stroke="#33352F" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1055.2" y="1233.5" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="#1C1E19">NOVA FESTIVAL</text>
 <text x="1055.2" y="1252.0" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">344 + 34 defenders killed</text>
@@ -267,13 +269,13 @@
 <path d="M1278.5,500.7L1357.9,515.3" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M1278.5,500.7L1357.9,515.3" stroke="#33352F" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1360.9" y="536.7" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="#1C1E19">EREZ CROSSING</text>
 <text x="1360.9" y="555.2" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">9 soldiers killed · 3 abducted</text>
-<path d="M1248.4,718.2L1213.0,660.9" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M1248.4,718.2L1213.0,660.9" stroke="#33352F" stroke-width="1.3" stroke-linecap="round"/>
-<text x="1216.0" y="658.9" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="#1C1E19">BLACK ARROW JCT.</text>
-<text x="1216.0" y="677.4" text-anchor="end"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">13 security forces killed</text>
 <text x="707.0" y="1622.8" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Nir Oz</text>
 <text x="707.0" y="1641.3" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">47 killed · 76 abducted</text>
 <text x="1130.4" y="1021.2" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Alumim</text>
 <text x="1130.4" y="1039.7" text-anchor="middle"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">22 killed · 5 abducted</text>
+<path d="M1248.4,718.2L1213.0,660.9" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M1248.4,718.2L1213.0,660.9" stroke="#33352F" stroke-width="1.3" stroke-linecap="round"/>
+<text x="1216.0" y="658.9" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="#1C1E19">BLACK ARROW JCT.</text>
+<text x="1216.0" y="677.4" text-anchor="end"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">13 defenders killed</text>
 <path d="M236.5,2013.7L236.5,2061.9" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M236.5,2013.7L236.5,2061.9" stroke="#33352F" stroke-width="1.3" stroke-linecap="round"/>
 <text x="252.5" y="2087.7" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Kerem Shalom</text>
 <text x="252.5" y="2106.2" text-anchor="middle"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">6 defenders killed</text>
@@ -316,8 +318,7 @@
 <path d="M754.4,1907.9L771.4,1907.9" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M754.4,1907.9L771.4,1907.9" stroke="#33352F" stroke-width="1.3" stroke-linecap="round"/>
 <text x="774.4" y="1911.8" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Amioz</text>
 <text x="820.6" y="1960.0" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Ohad</text>
-<path d="M767.6,1998.0L832.6,1998.0" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M767.6,1998.0L832.6,1998.0" stroke="#33352F" stroke-width="1.3" stroke-linecap="round"/>
-<text x="835.6" y="2001.9" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Sde Nitzan</text>
+<text x="769.6" y="2001.9" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Sde Nitzan</text>
 <text x="955.6" y="2081.1" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Gvulot</text>
 <text x="1221.4" y="2106.1" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Tze’elim</text>
 <path d="M429.8,2063.9L417.1,2050.6" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M429.8,2063.9L417.1,2050.6" stroke="#33352F" stroke-width="1.3" stroke-linecap="round"/>
@@ -329,7 +330,7 @@
 <text x="1369.7" y="46.6" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="30" fill="#74776C">Ashkelon</text>
 <text x="927.5" y="718.9" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" font-weight="600" fill="#8A8D83">Gaza City</text>
 <text x="1206.4" y="603.4" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" font-weight="600" fill="#8A8D83">Beit Hanoun</text>
-<text x="1012.9" y="621.5" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" font-weight="600" fill="#8A8D83">Jabalia</text>
+<text x="1002.9" y="640.4" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" font-weight="600" fill="#8A8D83">Jabalia</text>
 <text x="484.5" y="1139.5" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" font-weight="600" fill="#8A8D83">Deir al-Balah</text>
 <text x="313.3" y="1493.3" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" font-weight="600" fill="#8A8D83">Khan Yunis</text>
 <text x="131.1" y="1735.6" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" font-weight="600" fill="#8A8D83">Rafah</text>
