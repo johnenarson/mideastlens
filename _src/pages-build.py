@@ -87,7 +87,7 @@ def knesset():
   </div>
 </div></main>
 <section class="pnotes"><div class="wrap"><div class="fns">
-  <p><sup>1</sup>The Knesset, official website, <a href="https://main.knesset.gov.il/en">main.knesset.gov.il/en</a>. <sup>2</sup>Mideast Lens, <a href="{rel}fact-sheet.html#government"><i>Israel Cheat Sheet</i></a>, p. 5 (December 2026).</p>
+  <p><sup>1</sup>The Knesset, official website, <a href="https://main.knesset.gov.il/en">main.knesset.gov.il/en</a>. <sup>2</sup>Mideast Lens, <a href="{rel}fact-sheet.html#government"><i>Israel Cheat Sheet</i></a>, pp. 5–6 (December 2026).</p>
 </div></div></section>
 ''' + csband(rel) + S.foot(rel, None, lab=False)
     (ROOT / 'cheat-sheet' / 'knesset').mkdir(parents=True, exist_ok=True)
@@ -116,7 +116,7 @@ def cheatsheet():
     <div class="btns"><a class="btnx orange" href="{rel}{PDF}" download>Download the PDF</a><a class="btnx" href="{rel}fact-sheet.html">Read it online</a></div>
     <div class="kick" style="margin-bottom:10px">What’s inside</div>
     <ul class="inside">{lis}</ul>
-    <p class="small">Free · A4 PDF · 20 pages · every figure footnoted to its source. Updated December 2026.</p>
+    <p class="small">Free · A4 PDF · 21 pages · every figure footnoted to its source. Updated December 2026.</p>
   </div>
 </div></main>
 ''' + S.foot(rel, None, lab=False)
