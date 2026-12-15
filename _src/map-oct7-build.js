@@ -60,7 +60,7 @@ const places = [
   ['Zikim', 34.5221, 31.6094, 'a'], ['Yad Mordechai', 34.5590, 31.5887, 'a'], ['Netiv HaAsara', 34.5395, 31.5717, 'a', '17 killed'],
   ['Erez', 34.5666, 31.5605, 'a'], ['Sderot', 34.5960, 31.5270, 'A', '53 killed'], ['Nir Am', 34.5808, 31.5193, 'a'],
   ['Gevim', 34.5992, 31.5067, 'a'], ['Mefalsim', 34.5621, 31.5027, 'a'], ['Kfar Aza', 34.5333, 31.4833, 'a', '64 residents killed|19 abducted'],
-  ['Yakhini', 34.6001, 31.4832, 'a'], ['Nahal Oz', 34.4982, 31.4724, 'a', 'Kibbutz: 15 killed,|8 abducted|Base: 53 soldiers killed,|10 abducted'], ['Sa’ad', 34.5338, 31.4700, 'a'],
+  ['Yakhini', 34.6001, 31.4832, 'a'], ['Nahal Oz', 34.4982, 31.4724, 'a', '~Kibbutz: 15 killed,|8 abducted|Base: 53 soldiers killed,|10 abducted'], ['Sa’ad', 34.5338, 31.4700, 'a'],
   ['Alumim', 34.5137, 31.4521, 'a', '22 killed · 5 abducted'], ['Be’eri', 34.4911, 31.4242, 'a', '101 residents + 31 defenders|killed · 32 abducted'],
   ['Re’im', 34.4596, 31.3851, 'a', '~7 residents + 15 defenders|killed · 5 abducted'], ['Kissufim', 34.3994, 31.3742, 'a', '^17 civilians|27 soldiers|killed'],
   ['Ein HaShlosha', 34.4010, 31.3514, 'a', '3 residents + 1 civil defense|member killed'], ['Nirim', 34.3950, 31.3352, 'a', '5 residents + 10 soldiers|killed · 5 abducted'],
@@ -216,6 +216,11 @@ for (const k in roads) out.push(`<path d="${smooth(roads[k])}" fill="none" strok
 // routes (thin first, so the heavy columns sit on top)
 const routeXY = routes.map(([w, ...pts]) => [w, pts.map(p => P(...p))]);
 for (const [w, q] of routeXY.slice().sort((a, b) => a[0] - b[0])) out.push(drawArrow(w, q));
+// callout: Route 232, the "Highway of Death"
+{ const [sx, sy] = P(34.4375, 31.318), [tx, ty] = P(34.463, 31.326);
+  out.push(`<path d="M${(sx + 22).toFixed(1)},${sy.toFixed(1)}L${(tx - 8).toFixed(1)},${(ty - 6).toFixed(1)}" stroke="${C.muted}" stroke-width="1.4"/>`);
+  out.push(T(tx, ty - 10, 'Route 232:', { class: 'os', 'font-size': 19, 'font-weight': 600, fill: C.muted, ...{} }));
+  out.push(T(tx, ty + 12, 'Highway of Death', { class: 'os', 'font-size': 19, 'font-weight': 600, fill: C.muted })); }
 // road numbers on top of the routes
 for (const [n, lo, la] of shields) { const [x, y] = P(lo, la); const w = n.length * 13 + 16;
   out.push(`<rect x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="5" fill="#FFFFFF" stroke="${C.grey}" stroke-width="1.6"/>`);
