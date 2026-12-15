@@ -196,13 +196,13 @@ out.push(`<g fill="${C.urban}" stroke="${C.urbanEdge}" stroke-width="1" stroke-l
 out.push(`<path d="${urbanGZ.map(rings => rings.map(r => line(r) + 'Z').join('')).join('')}" fill="#E1E2DB" fill-rule="evenodd" stroke="#D8D9D1" stroke-width="1"/>`);   // Gaza: faded
 // borders: the Gaza fence dotted, the Egypt border solid
 out.push(`<path d="${line(fence)}" fill="none" stroke="${C.ink}" stroke-width="5.2" stroke-dasharray="8 5" stroke-linejoin="round"/>`);
-out.push(`<path d="${line([...rafahBorder].reverse().concat([[34.262, 31.150]]))}" fill="none" stroke="${C.grey}" stroke-width="2.4"/>`);
+out.push(`<path d="${line([...rafahBorder].reverse().concat([[34.262, 31.150]]))}" fill="none" stroke="#7C7F76" stroke-width="5.5" stroke-linejoin="round"/>`);   // Egypt border
 out.push(`<path d="${smooth(coast)}" fill="none" stroke="#9FB9C2" stroke-width="2"/>`);
 for (const k in roads) out.push(`<path d="${smooth(roads[k])}" fill="none" stroke="${C.road}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`);
 for (const [n, lo, la] of shields) { const [x, y] = P(lo, la); const w = n.length * 13 + 16;
   out.push(`<rect x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="5" fill="#FFFFFF" stroke="${C.grey}" stroke-width="1.6"/>`);
   out.push(T(x, y + 7.5, n, { class: 'cn', 'font-size': 20, 'font-weight': 700, fill: C.muted, 'text-anchor': 'middle' })); }
-{ const [x0, y0] = P(34.331, 31.386); const x = x0, y = y0 - 12;            // middle of the Strip, clear of the arrows                                               // GAZA STRIP: Israel-label style, grey, horizontal
+{ const [x0, y0] = P(34.389, 31.454); const x = x0, y = y0 - 12;            // middle of the Strip                                               // GAZA STRIP: Israel-label style, grey, horizontal
   const st = 'class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle"';
   out.push(`<text x="${x}" y="${y}" ${st}>GAZA</text><text x="${x}" y="${y + 84}" ${st}>STRIP</text>`); }
 { const [x, y] = P(34.262, 31.468); out.push(`<text x="${x}" y="${y}" class="lo" font-size="44" fill="${C.seaInk}" text-anchor="middle" transform="rotate(-47 ${x} ${y})">Mediterranean Sea</text>`); }
@@ -321,7 +321,7 @@ out.push(...labelsOut);
 { const x0 = 60, y0 = 60, w = 600, h = 600;
   out.push(`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="12" fill="#FFFFFF" opacity=".96"/>`);
   let y = y0 + 58;
-  out.push(T(x0 + 34, y, 'OCTOBER 7, 2023', { class: 'cn', 'font-size': 26, 'font-weight': 800, 'letter-spacing': 3, fill: C.ink }));
+  out.push(T(x0 + 34, y, 'OCTOBER 7, 2023', { class: 'cn', 'font-size': 26, 'font-weight': 800, 'letter-spacing': 3, fill: C.olive }));
   y += 52; out.push(T(x0 + 34, y, 'The Hamas Invasion', { class: 'cn', 'font-size': 52, 'font-weight': 800, fill: C.ink }));
   y += 34; out.push(`<line x1="${x0 + 34}" x2="${x0 + w - 34}" y1="${y}" y2="${y}" stroke="${C.ink}" stroke-width="2"/>`);
   y += 42;
