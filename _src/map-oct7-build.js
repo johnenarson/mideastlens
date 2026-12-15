@@ -58,7 +58,7 @@ const places = [
   ['Zikim', 34.5221, 31.6094, 'a'], ['Yad Mordechai', 34.5590, 31.5887, 'a'], ['Netiv HaAsara', 34.5395, 31.5717, 'a', '17 killed'],
   ['Erez', 34.5666, 31.5605, 'a'], ['Sderot', 34.5960, 31.5270, 'A', '53 killed'], ['Nir Am', 34.5808, 31.5193, 'a'],
   ['Gevim', 34.5992, 31.5067, 'a'], ['Mefalsim', 34.5621, 31.5027, 'a'], ['Kfar Aza', 34.5333, 31.4833, 'a', '64 residents killed|19 abducted'],
-  ['Yakhini', 34.6001, 31.4832, 'a'], ['Nahal Oz', 34.4982, 31.4724, 'a', 'Kibbutz: 15 killed · 8 abducted|Base: 53 soldiers killed · 10 abducted'], ['Sa’ad', 34.5338, 31.4700, 'a'],
+  ['Yakhini', 34.6001, 31.4832, 'a'], ['Nahal Oz', 34.4982, 31.4724, 'a', 'Kibbutz: 15 killed,|8 abducted|Base: 53 soldiers killed,|10 abducted'], ['Sa’ad', 34.5338, 31.4700, 'a'],
   ['Alumim', 34.5137, 31.4521, 'a'], ['Be’eri', 34.4911, 31.4242, 'a', '101 residents + 31 defenders|killed · 32 abducted'],
   ['Re’im', 34.4596, 31.3851, 'a', '7 residents + 15 defenders|killed · 5 abducted'], ['Kissufim', 34.3994, 31.3742, 'a'],
   ['Ein HaShlosha', 34.4010, 31.3514, 'a'], ['Nirim', 34.3950, 31.3352, 'a', '5 residents + 10 soldiers|killed · 5 abducted'],
@@ -241,11 +241,11 @@ const inGazaXY = (x, y) => { let c = false; for (let i = 0, j = GZXY.length - 1;
   if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
 // hand placements for the crowded border belt: [dx, dy of the first baseline, anchor]
 const FIX = {
-  'Zikim Beach': [-14, -36, 'end'], 'Netiv HaAsara': [16, -6, 'start'], 'Erez Crossing': [14, 42, 'start'], 'Erez': [16, 6, 'start'],
+  'Zikim Beach': [-14, -36, 'end'], 'Netiv HaAsara': [16, -6, 'start'], 'Erez Crossing': [104, 40, 'start'], 'Erez': [16, 6, 'start'],
   'Sderot': [22, 6, 'start'], 'Nir Am': [-14, -16, 'end'], 'Black Arrow': [12, -28, 'start'], 'Mefalsim': [0, 40, 'middle'],
   'Sha’ar HaNegev Jct.': [14, 42, 'start'], 'Gevim': [18, -4, 'start'], 'Kfar Aza': [18, -2, 'start'], 'Sa’ad': [16, 24, 'start'],
-  'Nahal Oz': process.env.NOTES !== '0' ? [200, 140, 'start'] : [-14, -14, 'end'], 'Alumim': [0, 42, 'middle'], 'Be’eri': [18, 6, 'start'], 'Netivot': [16, 9, 'start'],
-  'Nova Festival': [24, 6, 'start'], 'Re’im': [16, 36, 'start'], 'Ein HaShlosha': [16, -8, 'start'], 'Psyduck Festival': [24, 6, 'start'],
+  'Nahal Oz': process.env.NOTES !== '0' ? [132, 170, 'start'] : [-14, -14, 'end'], 'Alumim': [0, 42, 'middle'], 'Be’eri': [58, 58, 'start'], 'Netivot': [16, 9, 'start'],
+  'Nova Festival': [96, 8, 'start'], 'Re’im': [16, 36, 'start'], 'Ein HaShlosha': [16, -8, 'start'], 'Psyduck Festival': [24, 6, 'start'],
   'Nirim': [16, 8, 'start'], 'Nir Oz': [16, -6, 'start'], 'Magen': [16, 10, 'start'], 'Mivtachim': [0, 36, 'middle'],
   'Nir Yitzhak': [14, -10, 'start'], 'Sufa': [0, 38, 'middle'], 'Holit': [-16, 8, 'end'], 'Kerem Shalom': [0, 40, 'middle'], 'Yated': [16, 8, 'start'],
 };
