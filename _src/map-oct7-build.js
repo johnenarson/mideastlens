@@ -159,7 +159,10 @@ out.push(`<path d="${line([...rafahBorder, [34.150, 31.283], [34.047, 31.2292], 
 out.push(`<path d="${smooth(coast)}L${P(33.9, 31.75)}L${P(33.9, 31.10)}Z" fill="${C.sea}"/>`);
 out.push(`<path d="${line(fence)}${line(rafahBorder.slice(1)).replace('M', 'L')}${smooth(coast.slice(3, 12)).replace('M', 'L')}Z" fill="url(#gz)" stroke="none"/>`);
 // towns
-for (const [lo, la, rx, ry, g] of towns) { const [x, y] = P(lo, la); out.push(`<ellipse cx="${x}" cy="${y}" rx="${rx * kmPx}" ry="${ry * kmPx}" fill="${g ? '#D9DAD1' : C.town}"/>`); }
+for (const [lo, la, rx, ry, g] of towns) { if (!g) continue; const [x, y] = P(lo, la); out.push(`<ellipse cx="${x}" cy="${y}" rx="${rx * kmPx}" ry="${ry * kmPx}" fill="#D9DAD1"/>`); }
+// built-up areas in Israel: OpenStreetMap landuse (residential, industrial, commercial, retail), fetched Dec 2026
+const builtup = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'osm-builtup.json'), 'utf8'));
+out.push(`<g fill="#DCDDD5" stroke="#CBCCC3" stroke-width="1" stroke-linejoin="round">` + builtup.map(([k, r]) => `<path d="${line(r)}Z"${k === 'ind' || k === 'com' || k === 'ret' ? ' fill="#E3E3DC"' : ''}/>`).join('') + `</g>`);
 // borders
 out.push(`<path d="${line(fence)}" fill="none" stroke="${C.ink}" stroke-width="3.2" stroke-linejoin="round"/>`);
 out.push(`<path d="${line(rafahBorder)}" fill="none" stroke="${C.ink}" stroke-width="3.2"/>`);
