@@ -1,4 +1,4 @@
-// "The Hamas Invasion, October 7, 2023" — full-page map for the Mideast Lens Israel Cheat Sheet.
+// "Hamas Invasion & Massacres, October 7, 2023" — full-page map for the Mideast Lens Israel Cheat Sheet.
 // After the Israel Police History & Heritage Branch map ("Israel Police on October 7th, 2023").
 // Geography from OpenStreetMap (Dec 2026): Gaza border (Nominatim), places (Nominatim), built-up areas in Israel
 // (landuse, osm-builtup.json) and in Gaza (built-up share of the OpenStreetMap street map, osm-gaza-raster.json -> osm-gaza-urban.json). Coast: Natural Earth 1:10m.
@@ -234,7 +234,7 @@ const textW = (s, size, kind) => s.length * size * ({ cn: 0.47, cnCaps: 0.56, os
 const routeSamples = [];
 for (const [w, q] of routeXY) for (let i = 1; i < q.length; i++) { const a = q[i - 1], b = q[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
   for (let t = 0; t <= L; t += 9) routeSamples.push([a[0] + (b[0] - a[0]) * t / L, a[1] + (b[1] - a[1]) * t / L, SW[w] / 2 + 3]); }
-const placed = [[40, 40, 680, 720], ...shields.map(([n, lo, la]) => { const [x, y] = P(lo, la); const w = n.length * 13 + 16; return [x - w / 2, y - 13, x + w / 2, y + 13]; })];                                            // the key
+const placed = [[40, 40, 680, 808], ...shields.map(([n, lo, la]) => { const [x, y] = P(lo, la); const w = n.length * 13 + 16; return [x - w / 2, y - 13, x + w / 2, y + 13]; })];                                            // the key
 const boxHit = (r, s) => r[0] < s[2] && r[2] > s[0] && r[1] < s[3] && r[3] > s[1];
 const circHit = (r, c) => { const x = Math.max(r[0], Math.min(c[0], r[2])), y = Math.max(r[1], Math.min(c[1], r[3])); return Math.hypot(x - c[0], y - c[1]) < c[2]; };
 const labelsOut = [];
@@ -322,12 +322,15 @@ jobs.sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(j => j[2]());
 out.push(...labelsOut);
 
 // ---------------- key ----------------
-{ const x0 = 60, y0 = 60, w = 600, h = 640;
+{ const x0 = 60, y0 = 60, w = 600, h = 728;
   out.push(`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="12" fill="#FFFFFF" opacity=".96"/>`);
   let y = y0 + 58;
   out.push(T(x0 + 34, y, 'OCTOBER 7, 2023', { class: 'cn', 'font-size': 26, 'font-weight': 800, 'letter-spacing': 3, fill: C.olive }));
-  y += 52; out.push(T(x0 + 34, y, 'The Hamas Invasion', { class: 'cn', 'font-size': 52, 'font-weight': 800, fill: C.ink }));
+  y += 52; out.push(T(x0 + 34, y, 'Hamas Invasion &amp; Massacres', { class: 'cn', 'font-size': 47, 'font-weight': 800, fill: C.ink }));
   y += 34; out.push(`<line x1="${x0 + 34}" x2="${x0 + w - 34}" y1="${y}" y2="${y}" stroke="${C.ink}" stroke-width="2"/>`);
+  y += 38; out.push(T(x0 + 34, y, 'Border breached at <tspan font-weight="700">114</tspan> locations.', { class: 'os', 'font-size': 23, fill: C.body }));
+  y += 34; out.push(T(x0 + 34, y, '<tspan font-weight="700">73%</tspan> of victims listed on the map.', { class: 'os', 'font-size': 23, fill: C.body }));
+  y += 26; out.push(`<line x1="${x0 + 34}" x2="${x0 + w - 34}" y1="${y}" y2="${y}" stroke="#CFCFC6" stroke-width="1.2"/>`);
   y += 42;
   const row = (draw, label) => { out.push(draw(x0 + 64, y)); out.push(T(x0 + 112, y + 9, label, { class: 'os', 'font-size': 24, fill: C.body })); y += 46; };
   const arr = w_ => (x, yy) => drawArrow(w_, [[x - 30, yy], [x + 30, yy]]);
