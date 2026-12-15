@@ -400,14 +400,14 @@
 <path d="M98,842L150,842" stroke="#1C1E19" stroke-width="5.2" stroke-dasharray="8 5"/>
 <text x="172" y="851" class="os" font-size="24" fill="#33352F">Gaza border fence</text>
 <text x="92.0" y="1872.0" class="os" font-size="21" font-weight="600" fill="#8A8D83" text-anchor="middle" transform="rotate(72.8 92.0 1872.0)">Egyptian Border</text>
-<rect x="94" y="2197" width="204.4999999999999" height="9" fill="#1C1E19"/><rect x="134.89999999999998" y="2197" width="40.89999999999998" height="9" fill="#fff"/><rect x="216.69999999999993" y="2197" width="40.89999999999998" height="9" fill="#fff"/><rect x="94" y="2197" width="204.4999999999999" height="9" fill="none" stroke="#1C1E19" stroke-width="2"/>
-<text x="94" y="2185" class="cn" font-size="24" font-weight="700" fill="#1C1E19">0</text>
-<text x="298.4999999999999" y="2185" class="cn" font-size="24" font-weight="700" fill="#1C1E19" text-anchor="middle">5 km</text>
-<path d="M94.0,2206V2216" stroke="#FFFFFF" stroke-width="9"/><path d="M94.0,2206V2215" stroke="#1C1E19" stroke-width="2.4"/>
-<path d="M159.8,2206V2216" stroke="#FFFFFF" stroke-width="9"/><path d="M159.8,2206V2215" stroke="#1C1E19" stroke-width="2.4"/>
-<path d="M225.6,2206V2216" stroke="#FFFFFF" stroke-width="9"/><path d="M225.6,2206V2215" stroke="#1C1E19" stroke-width="2.4"/>
-<path d="M291.5,2206V2216" stroke="#FFFFFF" stroke-width="9"/><path d="M291.5,2206V2215" stroke="#1C1E19" stroke-width="2.4"/>
-<text x="291.46650879999993" y="2237" class="cn" font-size="24" font-weight="700" fill="#1C1E19" text-anchor="middle">3 mi</text>
+<rect x="1201.5" y="2197" width="204.4999999999999" height="9" fill="#1C1E19"/><rect x="1242.4" y="2197" width="40.89999999999998" height="9" fill="#fff"/><rect x="1324.1999999999998" y="2197" width="40.89999999999998" height="9" fill="#fff"/><rect x="1201.5" y="2197" width="204.4999999999999" height="9" fill="none" stroke="#1C1E19" stroke-width="2"/>
+<text x="1201.5" y="2185" class="cn" font-size="24" font-weight="700" fill="#1C1E19">0</text>
+<text x="1406" y="2185" class="cn" font-size="24" font-weight="700" fill="#1C1E19" text-anchor="middle">5 km</text>
+<path d="M1201.5,2206V2216" stroke="#FFFFFF" stroke-width="9"/><path d="M1201.5,2206V2215" stroke="#1C1E19" stroke-width="2.4"/>
+<path d="M1267.3,2206V2216" stroke="#FFFFFF" stroke-width="9"/><path d="M1267.3,2206V2215" stroke="#1C1E19" stroke-width="2.4"/>
+<path d="M1333.1,2206V2216" stroke="#FFFFFF" stroke-width="9"/><path d="M1333.1,2206V2215" stroke="#1C1E19" stroke-width="2.4"/>
+<path d="M1399.0,2206V2216" stroke="#FFFFFF" stroke-width="9"/><path d="M1399.0,2206V2215" stroke="#1C1E19" stroke-width="2.4"/>
+<text x="1398.9665088" y="2237" class="cn" font-size="24" font-weight="700" fill="#1C1E19" text-anchor="middle">3 mi</text>
 <path d="M1690,94L1706,148L1690,138L1674,148Z" fill="#1C1E19"/>
 <text x="1690" y="186" class="cn" font-size="32" font-weight="800" fill="#1C1E19" text-anchor="middle">N</text>
 <defs><clipPath id="inset"><rect x="1456" y="1850" width="250" height="390"/></clipPath></defs>
