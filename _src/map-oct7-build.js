@@ -81,14 +81,16 @@ const sites = [['Zikim Beach', 34.5043, 31.6125, '17 civilians + 1 soldier kille
   ['Psyduck Festival', 34.4120, 31.3440, '17 killed'], ['Sha’ar HaNegev Jct.', 34.5863, 31.5078]];
 // IDF bases attacked: [lon, lat, name, note]
 const bases = [[34.5150, 31.6040], [34.5125, 31.5975], [34.5520, 31.5530], [34.4920, 31.4670],
-  [34.4790, 31.4560], [34.4520, 31.3810], [34.3880, 31.3800], [34.3860, 31.3330], [34.3790, 31.3180], [34.4320, 31.2680],
-  [34.3380, 31.2430], [34.2880, 31.2230], [34.2740, 31.2190], [34.5150, 31.3000]];
+  [34.4790, 31.4560], [34.4520, 31.3810], [34.3880, 31.3800], [34.3860, 31.3640], [34.3790, 31.3180], [34.4320, 31.2680],
+  [34.3380, 31.2430], [34.2880, 31.2230], [34.2740, 31.2190], [34.5150, 31.3000],
+  [34.5035, 31.6000], [34.5085, 31.5915], [34.5620, 31.5440], [34.5705, 31.5300], [34.2705, 31.2150]];   // 14-18: after the police map
 // police battlegrounds
 const police = [[34.5975, 31.5250], [34.5920, 31.5320], [34.5850, 31.5220], [34.5790, 31.5160], [34.5863, 31.5060], [34.5985, 31.5045], [34.6000, 31.4800],
   [34.5880, 31.4330], [34.5300, 31.4870], [34.4960, 31.4760], [34.5390, 31.4660], [34.5120, 31.4490], [34.5450, 31.4470], [34.4880, 31.4285],
   [34.4660, 31.4020], [34.4740, 31.4000], [34.4680, 31.3940], [34.4570, 31.3820], [34.5000, 31.3560], [34.4030, 31.3545], [34.3970, 31.3380],
   [34.4320, 31.3030], [34.4400, 31.2860], [34.5180, 31.3070], [34.5500, 31.3050], [34.6230, 31.3130], [34.4090, 31.2450], [34.4160, 31.2510],
-  [34.3580, 31.2410], [34.3440, 31.2395], [34.3270, 31.2345], [34.2860, 31.2300], [34.3540, 31.2255], [34.3280, 31.2090], [34.5650, 31.5630], [34.5580, 31.5915]];
+  [34.3580, 31.2410], [34.3440, 31.2395], [34.3270, 31.2345], [34.2860, 31.2300], [34.3540, 31.2255], [34.3280, 31.2090], [34.5650, 31.5630], [34.5580, 31.5915],
+  [34.5525, 31.5068], [34.5600, 31.5038], [34.6035, 31.4850], [34.5320, 31.4725], [34.4990, 31.4790], [34.4700, 31.3958], [34.5990, 31.5305], [34.5900, 31.5150]];
 
 // ---------------- attack routes (after the police map) ----------------
 const toXY = (lo, la) => [(lo - 34.45) * 95.0, (la - 31.4) * 111.2];             // km, local
@@ -116,13 +118,13 @@ const B = i => [bases[i][0], bases[i][1]];
 const routes = [
   // north: by sea, Zikim, Yad Mordechai, Netiv HaAsara
   [2, [34.452, 31.598], [34.475, 31.612], [34.494, 31.614], at('Zikim Beach')], [1, at('Zikim Beach'), [34.510, 31.609], B(0)], [1, at('Zikim Beach'), [34.512, 31.614], at('Zikim')],
-  fr(2, B(1), 0.3, 1.8), fr(2, at('Yad Mordechai'), 0.9, 1.8), fr(1, at('Netiv HaAsara'), 0.2, 1.6),
+  fr(2, B(1), 0.3, 1.8), fr(2, B(14), 0.9, 1.8), fr(2, B(15), -0.2, 1.8), fr(2, at('Yad Mordechai'), 0.9, 1.8), fr(1, at('Netiv HaAsara'), 0.2, 1.6),
   // Erez Crossing and on to Erez, the base and Sderot
   fr(3, off('Erez Crossing', -0.001, -0.0005), 0.2, 1.8), fr(3, off('Erez Crossing', 0.001, -0.002), -0.5, 1.8),
   [2, at('Erez Crossing'), [34.556, 31.561], at('Erez')], [2, at('Erez Crossing'), [34.550, 31.554], B(2)],
   [1, B(2), [34.567, 31.546], [34.580, 31.538], [34.592, 31.530], [34.5975, 31.5255]],
   // Nir Am and Sderot
-  fr(2, off('Nir Am', -0.001, 0.002), 0.2, 1.8), fr(2, off('Sderot', -0.012, 0.004), 0.2, 2.0), [2, at('Nir Am'), [34.588, 31.523], [34.5950, 31.5255]],
+  fr(1, B(16), 0, 1.6), fr(2, B(17), 0.4, 1.8), fr(2, off('Nir Am', -0.001, 0.002), 0.2, 1.8), fr(2, off('Sderot', -0.012, 0.004), 0.2, 2.0), [2, at('Nir Am'), [34.588, 31.523], [34.5950, 31.5255]],
   // Black Arrow, Mefalsim, Sha'ar HaNegev junction, Gevim, Yakhini, down Route 34
   fr(3, off('Black Arrow', -0.001, 0.0005), 0.3, 2.0), fr(3, off('Black Arrow', 0.000, -0.001), -0.4, 2.0),
   [2, at('Black Arrow'), [34.555, 31.5045], at('Mefalsim')], [2, at('Mefalsim'), [34.574, 31.505], at('Sha’ar HaNegev Jct.')],
@@ -155,7 +157,7 @@ const routes = [
   fr(2, off('Nir Yitzhak', -0.001, 0.002), 0.5, 2.0), fr(2, off('Nir Yitzhak', 0.001, 0.000), -0.2, 2.0),
   fr(2, off('Sufa', -0.001, 0.002), 0.3, 2.0), fr(2, B(10), -0.4, 1.8),
   fr(2, off('Holit', -0.001, 0.002), 0.2, 2.0), fr(2, off('Holit', 0.001, -0.001), -0.5, 1.8),
-  fr(2, off('Kerem Shalom', 0.000, 0.002), 0.3, 1.6), [1, at('Kerem Shalom'), [34.2800, 31.2240], B(12)], [1, at('Kerem Shalom'), [34.3030, 31.2270], at('Holit')],
+  fr(2, off('Kerem Shalom', 0.000, 0.002), 0.3, 1.6), [1, at('Kerem Shalom'), [34.2800, 31.2240], B(12)], [1, B(12), B(18)], [1, at('Kerem Shalom'), [34.3030, 31.2270], at('Holit')],
   [1, at('Holit'), [34.3400, 31.2270], at('Pri Gan')], [1, at('Holit'), [34.3280, 31.2190], at('Yated')],
 ];
 
@@ -246,7 +248,7 @@ const FIX = {
   'Sderot': [22, 6, 'start'], 'Nir Am': [-14, -16, 'end'], 'Black Arrow': [12, -28, 'start'], 'Mefalsim': [0, 40, 'middle'],
   'Sha’ar HaNegev Jct.': [14, 42, 'start'], 'Gevim': [18, -4, 'start'], 'Kfar Aza': [18, -2, 'start'], 'Sa’ad': [16, 24, 'start'],
   'Nahal Oz': process.env.NOTES !== '0' ? [132, 170, 'start'] : [-14, -14, 'end'], 'Alumim': [0, 42, 'middle'], 'Be’eri': [58, 58, 'start'], 'Netivot': [16, 9, 'start'],
-  'Nova Festival': [96, 8, 'start'], 'Re’im': [-34, 46, 'middle'], 'Ein HaShlosha': [16, -8, 'start'], 'Psyduck Festival': [24, 6, 'start'],
+  'Nova Festival': [96, 8, 'start'], 'Kissufim': [14, 30, 'start'], 'Re’im': [-34, 46, 'middle'], 'Ein HaShlosha': [16, -8, 'start'], 'Psyduck Festival': [24, 6, 'start'],
   'Nirim': [16, 8, 'start'], 'Nir Oz': [16, -6, 'start'], 'Magen': [16, 10, 'start'], 'Mivtachim': [0, 36, 'middle'],
   'Nir Yitzhak': [14, -10, 'start'], 'Sufa': [0, 38, 'middle'], 'Holit': [-16, 8, 'end'], 'Kerem Shalom': [-6, 86, 'middle'], 'Yated': [16, 8, 'start'],
 };
@@ -367,13 +369,13 @@ out.push(...labelsOut);
     `<path d="M${gzRing.join('L')}Z" fill="#ECEDE7" stroke="${C.ink}" stroke-width="1" stroke-dasharray="3 2"/>`);
   // the area of the main map
   const a = IP(34.228, 31.6665), b = IP(34.681, 31.163);
-  out.push(`<rect x="${a[0]}" y="${a[1]}" width="${(b[0] - a[0]).toFixed(1)}" height="${(b[1] - a[1]).toFixed(1)}" fill="${C.red}" fill-opacity=".12" stroke="${C.red}" stroke-width="2.6"/>`);
+  out.push(`<rect x="${a[0]}" y="${a[1]}" width="${(b[0] - a[0]).toFixed(1)}" height="${(b[1] - a[1]).toFixed(1)}" fill="${C.olive}" fill-opacity=".15" stroke="${C.olive}" stroke-width="2.6"/>`);
   // Jerusalem (capital: square), Tel Aviv
   const [jx, jy] = IP(35.21, 31.78); out.push(`<rect x="${jx - 6}" y="${jy - 6}" width="12" height="12" fill="${C.ink}"/>` + T(jx + 11, jy + 6, 'Jerusalem', { class: 'cn', 'font-size': 19, 'font-weight': 800, fill: C.ink }));
   const [tx, ty] = IP(34.78, 32.08); out.push(`<circle cx="${tx}" cy="${ty}" r="4.5" fill="${C.ink}"/>` + T(tx - 9, ty + 6, 'Tel Aviv', { class: 'cn', 'font-size': 17, 'font-weight': 700, fill: C.body, 'text-anchor': 'end' }));
   const [ex, ey] = IP(35.0, 30.6); out.push(T(ex, ey, 'ISRAEL', { class: 'cn', 'font-size': 18, 'font-weight': 800, 'letter-spacing': 2, fill: C.ink, 'text-anchor': 'middle' }));
-  const [gx, gy] = IP(34.12, 30.72); out.push(T(gx, gy, 'EGYPT', { class: 'cn', 'font-size': 16, 'font-weight': 800, 'letter-spacing': 1.5, fill: '#A6A99F' }));
-  const [jox, joy] = IP(35.88, 31.0); out.push(T(jox, joy, 'JORDAN', { class: 'cn', 'font-size': 16, 'font-weight': 800, 'letter-spacing': 1.5, fill: '#A6A99F', 'text-anchor': 'end' }));
+  const [gx, gy] = IP(34.12, 30.80); out.push(T(gx, gy, 'EGYPT', { class: 'cn', 'font-size': 16, 'font-weight': 800, 'letter-spacing': 1.5, fill: C.ink }));
+  const [jox, joy] = IP(35.88, 31.0); out.push(T(jox, joy, 'JORDAN', { class: 'cn', 'font-size': 16, 'font-weight': 800, 'letter-spacing': 1.5, fill: C.ink, 'text-anchor': 'end' }));
   out.push(`</g><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="none" stroke="${C.ink}" stroke-width="1.6"/>`);
 }
 out.push(`<rect x="1" y="1" width="${W - 2}" height="${H - 2}" fill="none" stroke="${C.rule}" stroke-width="2"/>`);
