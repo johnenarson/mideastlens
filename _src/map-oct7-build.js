@@ -328,7 +328,7 @@ out.push(...labelsOut);
   let y = y0 + 58;
   out.push(T(x0 + 34, y, 'OCTOBER 7, 2023', { class: 'cn', 'font-size': 26, 'font-weight': 800, 'letter-spacing': 3, fill: C.olive }));
   y += 64; out.push(T(x0 + 34, y, 'Hamas Invasion &amp; Massacres', { class: 'cn', 'font-size': 60, 'font-weight': 800, fill: C.ink }));
-  y += 46; out.push(T(x0 + 34, y, 'Border breached at <tspan font-weight="700">114</tspan> locations.', { class: 'os', 'font-size': 23, fill: C.body }));
+  y += 46; out.push(T(x0 + 34, y, '<tspan font-weight="700">~5,600</tspan> invaders, in <tspan font-weight="700">3</tspan> waves, breach the border at <tspan font-weight="700">114</tspan> locations.', { class: 'os', 'font-size': 23, fill: C.body }));
   y += 34; out.push(T(x0 + 34, y, '<tspan font-weight="700">82%</tspan> of victims listed on the map.', { class: 'os', 'font-size': 23, fill: C.body }));
   y += 28; out.push(`<line x1="${x0 + 34}" x2="${x0 + w - 34}" y1="${y}" y2="${y}" stroke="${C.ink}" stroke-width="2"/>`);
   y += 42;
