@@ -247,7 +247,7 @@ const FIX = {
   'Nahal Oz': process.env.NOTES !== '0' ? [132, 170, 'start'] : [-14, -14, 'end'], 'Alumim': [0, 42, 'middle'], 'Be’eri': [58, 58, 'start'], 'Netivot': [16, 9, 'start'],
   'Nova Festival': [96, 8, 'start'], 'Re’im': [-34, 46, 'middle'], 'Ein HaShlosha': [16, -8, 'start'], 'Psyduck Festival': [24, 6, 'start'],
   'Nirim': [16, 8, 'start'], 'Nir Oz': [16, -6, 'start'], 'Magen': [16, 10, 'start'], 'Mivtachim': [0, 36, 'middle'],
-  'Nir Yitzhak': [14, -10, 'start'], 'Sufa': [0, 38, 'middle'], 'Holit': [-16, 8, 'end'], 'Kerem Shalom': [0, 40, 'middle'], 'Yated': [16, 8, 'start'],
+  'Nir Yitzhak': [14, -10, 'start'], 'Sufa': [0, 38, 'middle'], 'Holit': [-16, 8, 'end'], 'Kerem Shalom': [-6, 86, 'middle'], 'Yated': [16, 8, 'start'],
 };
 function fixedLabel(x, y, ownR, lines, f) {
   const lh = lines.map(l => l.size * 1.12), w = Math.max(...lines.map(l => textW(l.s, l.size, l.kind))), h = lh.reduce((a, b) => a + b, 0);
