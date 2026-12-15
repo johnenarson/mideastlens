@@ -117,7 +117,7 @@ const off = (n, dlo, dla) => { const [a, b] = at(n); return [a + dlo, b + dla]; 
 const B = i => [bases[i][0], bases[i][1]];
 const routes = [
   // north: by sea, Zikim, Yad Mordechai, Netiv HaAsara
-  [2, [34.452, 31.598], [34.475, 31.612], [34.494, 31.614], at('Zikim Beach')], [1, at('Zikim Beach'), [34.510, 31.609], B(0)], [1, at('Zikim Beach'), [34.512, 31.614], at('Zikim')],
+  [2, [34.448, 31.566], [34.468, 31.590], [34.486, 31.606], at('Zikim Beach')], [1, at('Zikim Beach'), [34.510, 31.609], B(0)], [1, at('Zikim Beach'), [34.512, 31.614], at('Zikim')],
   fr(2, B(1), 0.3, 1.8), fr(2, B(14), 0.9, 1.8), fr(2, B(15), -0.2, 1.8), fr(2, at('Yad Mordechai'), 0.9, 1.8), fr(1, at('Netiv HaAsara'), 0.2, 1.6),
   // Erez Crossing and on to Erez, the base and Sderot
   fr(3, off('Erez Crossing', -0.001, -0.0005), 0.2, 1.8), fr(3, off('Erez Crossing', 0.001, -0.002), -0.5, 1.8),
@@ -235,7 +235,7 @@ const textW = (s, size, kind) => s.length * size * ({ cn: 0.47, cnCaps: 0.56, os
 const routeSamples = [];
 for (const [w, q] of routeXY) for (let i = 1; i < q.length; i++) { const a = q[i - 1], b = q[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
   for (let t = 0; t <= L; t += 9) routeSamples.push([a[0] + (b[0] - a[0]) * t / L, a[1] + (b[1] - a[1]) * t / L, SW[w] / 2 + 3]); }
-const placed = [[40, 40, 840, 808], ...shields.map(([n, lo, la]) => { const [x, y] = P(lo, la); const w = n.length * 13 + 16; return [x - w / 2, y - 13, x + w / 2, y + 13]; })];                                            // the key
+const placed = [[40, 40, 840, 870], ...shields.map(([n, lo, la]) => { const [x, y] = P(lo, la); const w = n.length * 13 + 16; return [x - w / 2, y - 13, x + w / 2, y + 13]; })];                                            // the key
 const boxHit = (r, s) => r[0] < s[2] && r[2] > s[0] && r[1] < s[3] && r[3] > s[1];
 const circHit = (r, c) => { const x = Math.max(r[0], Math.min(c[0], r[2])), y = Math.max(r[1], Math.min(c[1], r[3])); return Math.hypot(x - c[0], y - c[1]) < c[2]; };
 const labelsOut = [];
@@ -328,7 +328,8 @@ out.push(...labelsOut);
 { const x0 = 60, y0 = 60, w = 600, h = 728;
   let y = y0 + 58;
   out.push(T(x0 + 34, y, 'OCTOBER 7, 2023', { class: 'cn', 'font-size': 26, 'font-weight': 800, 'letter-spacing': 3, fill: C.olive }));
-  y += 64; out.push(T(x0 + 34, y, 'Hamas Invasion &amp; Massacres', { class: 'cn', 'font-size': 60, 'font-weight': 800, fill: C.ink }));
+  y += 64; out.push(T(x0 + 34, y, 'Hamas Invasion', { class: 'cn', 'font-size': 60, 'font-weight': 800, fill: C.ink }));
+  y += 62; out.push(T(x0 + 34, y, '&amp; Massacres', { class: 'cn', 'font-size': 60, 'font-weight': 800, fill: C.ink }));
   y += 46; out.push(T(x0 + 34, y, '<tspan font-weight="700">~5,600</tspan> invaders, in <tspan font-weight="700">3</tspan> waves, breach the border at', { class: 'os', 'font-size': 23, fill: C.body }));
   y += 34; out.push(T(x0 + 34, y, '<tspan font-weight="700">114</tspan> locations. <tspan font-weight="700">82%</tspan> of victims listed on the map.', { class: 'os', 'font-size': 23, fill: C.body }));
   y += 28; out.push(`<line x1="${x0 + 34}" x2="${x0 + w - 34}" y1="${y}" y2="${y}" stroke="${C.ink}" stroke-width="2"/>`);
