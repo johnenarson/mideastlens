@@ -211,7 +211,7 @@ for (const [n, lo, la] of shields) { const [x, y] = P(lo, la); const w = n.lengt
 { const [x0, y0] = P(34.389, 31.454); const x = x0, y = y0 - 12;            // middle of the Strip                                               // GAZA STRIP: Israel-label style, grey, horizontal
   const st = 'class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle"';
   out.push(`<text x="${x}" y="${y}" ${st}>GAZA</text><text x="${x}" y="${y + 84}" ${st}>STRIP</text>`); }
-{ const [x, y] = P(34.273, 31.438); out.push(`<text x="${x}" y="${y}" class="lo" font-size="44" fill="${C.seaInk}" text-anchor="middle" transform="rotate(-47 ${x} ${y})">Mediterranean Sea</text>`); }
+{ const [x, y] = P(34.402, 31.542); out.push(`<text x="${x}" y="${y}" class="lo" font-size="44" fill="${C.seaInk}" text-anchor="middle" transform="rotate(-47 ${x} ${y})">Mediterranean Sea</text>`); }
 { const [x, y] = P(34.155, 31.185); out.push(T(x, y, 'EGYPT', { class: 'cn', 'font-size': 52, 'font-weight': 800, 'letter-spacing': 6, fill: '#A6A99F', 'text-anchor': 'middle' })); }
 { const [x0_, y] = P(34.578, 31.274), x = x0_ - 101; out.push(T(x, y, 'ISRAEL', { class: 'cn', 'font-size': 84, 'font-weight': 800, 'letter-spacing': 10, fill: C.ink, 'text-anchor': 'middle' })); }
 
@@ -236,7 +236,7 @@ const textW = (s, size, kind) => s.length * size * ({ cn: 0.47, cnCaps: 0.56, os
 const routeSamples = [];
 for (const [w, q] of routeXY) for (let i = 1; i < q.length; i++) { const a = q[i - 1], b = q[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
   for (let t = 0; t <= L; t += 9) routeSamples.push([a[0] + (b[0] - a[0]) * t / L, a[1] + (b[1] - a[1]) * t / L, SW[w] / 2 + 3]); }
-const placed = [[40, 40, 840, 870], ...shields.map(([n, lo, la]) => { const [x, y] = P(lo, la); const w = n.length * 13 + 16; return [x - w / 2, y - 13, x + w / 2, y + 13]; })];                                            // the key
+const placed = [[40, 40, 840, 904], ...shields.map(([n, lo, la]) => { const [x, y] = P(lo, la); const w = n.length * 13 + 16; return [x - w / 2, y - 13, x + w / 2, y + 13]; })];                                            // the key
 const boxHit = (r, s) => r[0] < s[2] && r[2] > s[0] && r[1] < s[3] && r[3] > s[1];
 const circHit = (r, c) => { const x = Math.max(r[0], Math.min(c[0], r[2])), y = Math.max(r[1], Math.min(c[1], r[3])); return Math.hypot(x - c[0], y - c[1]) < c[2]; };
 const labelsOut = [];
@@ -332,7 +332,8 @@ out.push(...labelsOut);
   y += 64; out.push(T(x0 + 34, y, 'Hamas Invasion', { class: 'cn', 'font-size': 60, 'font-weight': 800, fill: C.ink }));
   y += 62; out.push(T(x0 + 34, y, '&amp; Massacres', { class: 'cn', 'font-size': 60, 'font-weight': 800, fill: C.ink }));
   y += 46; out.push(T(x0 + 34, y, '<tspan font-weight="700">~5,600</tspan> invaders, in <tspan font-weight="700">3</tspan> waves, breach the border at', { class: 'os', 'font-size': 23, fill: C.body }));
-  y += 34; out.push(T(x0 + 34, y, '<tspan font-weight="700">114</tspan> locations. <tspan font-weight="700">82%</tspan> of victims listed on the map.', { class: 'os', 'font-size': 23, fill: C.body }));
+  y += 34; out.push(T(x0 + 34, y, '<tspan font-weight="700">114</tspan> locations. <tspan font-weight="700">1,200</tspan> killed, <tspan font-weight="700">251</tspan> abducted into Gaza.', { class: 'os', 'font-size': 23, fill: C.body }));
+  y += 34; out.push(T(x0 + 34, y, '<tspan font-weight="700">82%</tspan> of victims listed on the map.', { class: 'os', 'font-size': 23, fill: C.body }));
   y += 28; out.push(`<line x1="${x0 + 34}" x2="${x0 + w - 34}" y1="${y}" y2="${y}" stroke="${C.ink}" stroke-width="2"/>`);
   y += 42;
   const row = (draw, label) => { out.push(draw(x0 + 64, y)); out.push(T(x0 + 112, y + 9, label, { class: 'os', 'font-size': 24, fill: C.body })); y += 46; };
