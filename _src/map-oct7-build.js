@@ -198,7 +198,7 @@ out.push(`<g fill="${C.urban}" stroke="${C.urbanEdge}" stroke-width="1" stroke-l
 out.push(`<path d="${urbanGZ.map(rings => rings.map(r => line(r) + 'Z').join('')).join('')}" fill="#E1E2DB" fill-rule="evenodd" stroke="#D8D9D1" stroke-width="1"/>`);   // Gaza: faded
 // borders: the Gaza fence dotted, the Egypt border solid
 out.push(`<path d="${line(fence)}" fill="none" stroke="${C.ink}" stroke-width="5.2" stroke-dasharray="8 5" stroke-linejoin="round"/>`);
-out.push(`<path d="${line([...rafahBorder].reverse().concat([[34.262, 31.150]]))}" fill="none" stroke="#7C7F76" stroke-width="5.5" stroke-linejoin="round"/>`);   // Egypt border
+out.push(`<path d="${line([...rafahBorder].reverse().concat([[34.262, 31.150]]))}" fill="none" stroke="${C.ink}" stroke-width="5.5" stroke-linejoin="round"/>`);   // Egypt border
 out.push(`<path d="${smooth(coast)}" fill="none" stroke="#9FB9C2" stroke-width="2"/>`);
 for (const k in roads) out.push(`<path d="${smooth(roads[k])}" fill="none" stroke="${C.road}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`);
 for (const [n, lo, la] of shields) { const [x, y] = P(lo, la); const w = n.length * 13 + 16;
@@ -209,7 +209,7 @@ for (const [n, lo, la] of shields) { const [x, y] = P(lo, la); const w = n.lengt
   out.push(`<text x="${x}" y="${y}" ${st}>GAZA</text><text x="${x}" y="${y + 84}" ${st}>STRIP</text>`); }
 { const [x, y] = P(34.273, 31.438); out.push(`<text x="${x}" y="${y}" class="lo" font-size="44" fill="${C.seaInk}" text-anchor="middle" transform="rotate(-47 ${x} ${y})">Mediterranean Sea</text>`); }
 { const [x, y] = P(34.155, 31.185); out.push(T(x, y, 'EGYPT', { class: 'cn', 'font-size': 52, 'font-weight': 800, 'letter-spacing': 6, fill: '#A6A99F', 'text-anchor': 'middle' })); }
-{ const [x, y] = P(34.622, 31.215); out.push(T(x, y, 'ISRAEL', { class: 'cn', 'font-size': 84, 'font-weight': 800, 'letter-spacing': 10, fill: C.ink, 'text-anchor': 'middle' })); }
+{ const [x, y] = P(34.560, 31.262); out.push(T(x, y, 'ISRAEL', { class: 'cn', 'font-size': 84, 'font-weight': 800, 'letter-spacing': 10, fill: C.ink, 'text-anchor': 'middle' })); }
 
 // routes (thin first, so the heavy columns sit on top)
 const routeXY = routes.map(([w, ...pts]) => [w, pts.map(p => P(...p))]);
@@ -321,6 +321,7 @@ out.push(...labelsOut);
 
 // ---------------- key ----------------
 { const x0 = 60, y0 = 60, w = 600, h = 600;
+  out.push(`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="12" fill="#FFFFFF" opacity=".96"/>`);
   let y = y0 + 58;
   out.push(T(x0 + 34, y, 'OCTOBER 7, 2023', { class: 'cn', 'font-size': 26, 'font-weight': 800, 'letter-spacing': 3, fill: C.olive }));
   y += 52; out.push(T(x0 + 34, y, 'The Hamas Invasion', { class: 'cn', 'font-size': 52, 'font-weight': 800, fill: C.ink }));
@@ -347,6 +348,34 @@ out.push(...labelsOut);
   const nx = W - 80, ny = 90;
   out.push(`<path d="M${nx},${ny - 40}L${nx + 16},${ny + 14}L${nx},${ny + 4}L${nx - 16},${ny + 14}Z" fill="${C.ink}"/>`);
   out.push(T(nx, ny + 52, 'N', { class: 'cn', 'font-size': 32, 'font-weight': 800, fill: C.ink, 'text-anchor': 'middle' })); }
+// locator inset, bottom right: where this map sits in Israel
+{ const topo = require('topojson-client'); const world = require('world-atlas/countries-10m.json');
+  const geoms = world.objects.countries.geometries; const feats = topo.feature(world, world.objects.countries).features;
+  const iw = 250, ih = 390, ix = W - iw - 28, iy = H - ih - 28;
+  const ibox = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[33.95, 33.40], [36.05, 30.25]] } };
+  const ip = d3.geoMercator().fitExtent([[ix, iy], [ix + iw, iy + ih]], ibox); const ipath = d3.geoPath(ip);
+  let isr = topo.merge(world, geoms.filter(g => ['Israel', 'Palestine'].includes(g.properties.name)));
+  if (d3.geoArea(isr) > 6) isr = { type: 'MultiPolygon', coordinates: isr.coordinates.map(pg => pg.map(r => r.slice().reverse())) };
+  const others = feats.filter(f => ['Egypt', 'Jordan', 'Lebanon', 'Syria', 'Saudi Arabia', 'Cyprus'].includes(f.properties.name));
+  const IP = (lo, la) => ip([lo, la]).map(v => +v.toFixed(1));
+  const gzRing = [...fence, ...rafahBorder.slice(1), ...coast.slice(3, 12)].map(p => IP(...p));
+  out.push(`<defs><clipPath id="inset"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}"/></clipPath></defs>`);
+  out.push(`<rect x="${ix - 6}" y="${iy - 6}" width="${iw + 12}" height="${ih + 12}" rx="8" fill="#FFFFFF"/>`);
+  out.push(`<g clip-path="url(#inset)"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="${C.sea}"/>` +
+    others.map(f => `<path d="${ipath(f)}" fill="#E2E3DC" stroke="#FFFFFF" stroke-width="1.2"/>`).join('') +
+    `<path d="${ipath(isr)}" fill="#FFFFFF" stroke="${C.ink}" stroke-width="1.4"/>` +
+    `<path d="M${gzRing.join('L')}Z" fill="#ECEDE7" stroke="${C.ink}" stroke-width="1" stroke-dasharray="3 2"/>`);
+  // the area of the main map
+  const a = IP(34.228, 31.6665), b = IP(34.681, 31.163);
+  out.push(`<rect x="${a[0]}" y="${a[1]}" width="${(b[0] - a[0]).toFixed(1)}" height="${(b[1] - a[1]).toFixed(1)}" fill="${C.red}" fill-opacity=".12" stroke="${C.red}" stroke-width="2.6"/>`);
+  // Jerusalem (capital: square), Tel Aviv
+  const [jx, jy] = IP(35.21, 31.78); out.push(`<rect x="${jx - 6}" y="${jy - 6}" width="12" height="12" fill="${C.ink}"/>` + T(jx + 11, jy + 6, 'Jerusalem', { class: 'cn', 'font-size': 19, 'font-weight': 800, fill: C.ink }));
+  const [tx, ty] = IP(34.78, 32.08); out.push(`<circle cx="${tx}" cy="${ty}" r="4.5" fill="${C.ink}"/>` + T(tx - 9, ty + 6, 'Tel Aviv', { class: 'cn', 'font-size': 17, 'font-weight': 700, fill: C.body, 'text-anchor': 'end' }));
+  const [ex, ey] = IP(35.0, 30.6); out.push(T(ex, ey, 'ISRAEL', { class: 'cn', 'font-size': 18, 'font-weight': 800, 'letter-spacing': 2, fill: C.ink, 'text-anchor': 'middle' }));
+  const [gx, gy] = IP(34.12, 30.72); out.push(T(gx, gy, 'EGYPT', { class: 'cn', 'font-size': 16, 'font-weight': 800, 'letter-spacing': 1.5, fill: '#A6A99F' }));
+  const [jox, joy] = IP(35.88, 31.0); out.push(T(jox, joy, 'JORDAN', { class: 'cn', 'font-size': 16, 'font-weight': 800, 'letter-spacing': 1.5, fill: '#A6A99F', 'text-anchor': 'end' }));
+  out.push(`</g><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="none" stroke="${C.ink}" stroke-width="1.6"/>`);
+}
 out.push(`<rect x="1" y="1" width="${W - 2}" height="${H - 2}" fill="none" stroke="${C.rule}" stroke-width="2"/>`);
 out.push('</g></svg>');
 fs.writeFileSync(process.argv[2] || 'map-oct7.svg', out.join('\n'));
