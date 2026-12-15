@@ -179,11 +179,11 @@ const swords = (x, y, s = 1, halo = true) => {                                  
   const g = (c, w) => `<g stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none">` +
     `<path d="M-9,-9L9,9M9,-9L-9,9"/><path d="M-9.5,2.5L-2.5,9.5M9.5,2.5L2.5,9.5"/></g>`;
   return `<g transform="translate(${x},${y}) scale(${s})">${halo ? g('#FFFFFF', 7) : ''}${g(C.ink, 3.2)}</g>`; };
-const blast = (x, y, s = 1.3) => { let d = '';                                        // site attacked: explosion
+const blast = (x, y, s = 1.3, halo = true) => { let d = '';                                        // site attacked: explosion
   const n = 9; for (let i = 0; i < n * 2; i++) { const r = i % 2 ? 7 : (i % 4 === 0 ? 17 : 14); const a = -Math.PI / 2 + i * Math.PI / n;
     d += (i ? 'L' : 'M') + (r * Math.cos(a)).toFixed(1) + ',' + (r * Math.sin(a)).toFixed(1); }
-  return `<g transform="translate(${x},${y}) scale(${s})"><path d="${d}Z" fill="${C.red}" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/></g>`; };
-const baseMark = (x, y, s = 1) => `<rect x="${x - 10 * s}" y="${y - 10 * s}" width="${20 * s}" height="${20 * s}" rx="2" fill="${C.ink}" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(45 ${x} ${y})"/>`;
+  return `<g transform="translate(${x},${y}) scale(${s})"><path d="${d}Z" fill="${C.red}"${halo ? ' stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"' : ''}/></g>`; };
+const baseMark = (x, y, s = 1, halo = true) => `<rect x="${x - 10 * s}" y="${y - 10 * s}" width="${20 * s}" height="${20 * s}" rx="2" fill="${C.ink}"${halo ? ' stroke="#FFFFFF" stroke-width="2.5"' : ''} transform="rotate(45 ${x} ${y})"/>`;
 
 // ---------------- base layers ----------------
 out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
@@ -234,7 +234,7 @@ const textW = (s, size, kind) => s.length * size * ({ cn: 0.47, cnCaps: 0.56, os
 const routeSamples = [];
 for (const [w, q] of routeXY) for (let i = 1; i < q.length; i++) { const a = q[i - 1], b = q[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
   for (let t = 0; t <= L; t += 9) routeSamples.push([a[0] + (b[0] - a[0]) * t / L, a[1] + (b[1] - a[1]) * t / L, SW[w] / 2 + 3]); }
-const placed = [[40, 40, 680, 808], ...shields.map(([n, lo, la]) => { const [x, y] = P(lo, la); const w = n.length * 13 + 16; return [x - w / 2, y - 13, x + w / 2, y + 13]; })];                                            // the key
+const placed = [[40, 40, 840, 808], ...shields.map(([n, lo, la]) => { const [x, y] = P(lo, la); const w = n.length * 13 + 16; return [x - w / 2, y - 13, x + w / 2, y + 13]; })];                                            // the key
 const boxHit = (r, s) => r[0] < s[2] && r[2] > s[0] && r[1] < s[3] && r[3] > s[1];
 const circHit = (r, c) => { const x = Math.max(r[0], Math.min(c[0], r[2])), y = Math.max(r[1], Math.min(c[1], r[3])); return Math.hypot(x - c[0], y - c[1]) < c[2]; };
 const labelsOut = [];
@@ -325,11 +325,10 @@ out.push(...labelsOut);
 { const x0 = 60, y0 = 60, w = 600, h = 728;
   let y = y0 + 58;
   out.push(T(x0 + 34, y, 'OCTOBER 7, 2023', { class: 'cn', 'font-size': 26, 'font-weight': 800, 'letter-spacing': 3, fill: C.olive }));
-  y += 52; out.push(T(x0 + 34, y, 'Hamas Invasion &amp; Massacres', { class: 'cn', 'font-size': 47, 'font-weight': 800, fill: C.ink }));
-  y += 34; out.push(`<line x1="${x0 + 34}" x2="${x0 + w - 34}" y1="${y}" y2="${y}" stroke="${C.ink}" stroke-width="2"/>`);
-  y += 38; out.push(T(x0 + 34, y, 'Border breached at <tspan font-weight="700">114</tspan> locations.', { class: 'os', 'font-size': 23, fill: C.body }));
+  y += 64; out.push(T(x0 + 34, y, 'Hamas Invasion &amp; Massacres', { class: 'cn', 'font-size': 60, 'font-weight': 800, fill: C.ink }));
+  y += 46; out.push(T(x0 + 34, y, 'Border breached at <tspan font-weight="700">114</tspan> locations.', { class: 'os', 'font-size': 23, fill: C.body }));
   y += 34; out.push(T(x0 + 34, y, '<tspan font-weight="700">73%</tspan> of victims listed on the map.', { class: 'os', 'font-size': 23, fill: C.body }));
-  y += 26; out.push(`<line x1="${x0 + 34}" x2="${x0 + w - 34}" y1="${y}" y2="${y}" stroke="#CFCFC6" stroke-width="1.2"/>`);
+  y += 28; out.push(`<line x1="${x0 + 34}" x2="${x0 + w - 34}" y1="${y}" y2="${y}" stroke="${C.ink}" stroke-width="2"/>`);
   y += 42;
   const row = (draw, label) => { out.push(draw(x0 + 64, y)); out.push(T(x0 + 112, y + 9, label, { class: 'os', 'font-size': 24, fill: C.body })); y += 46; };
   const arr = w_ => (x, yy) => drawArrow(w_, [[x - 30, yy], [x + 30, yy]]);
@@ -338,8 +337,8 @@ out.push(...labelsOut);
   row(arr(1), '<tspan font-weight="700">A few</tspan>');
   row((x, yy) => `<circle cx="${x}" cy="${yy}" r="8.5" fill="${C.ink}"/>`, 'Community attacked');
   row((x, yy) => `<circle cx="${x}" cy="${yy}" r="5" fill="#fff" stroke="${C.grey}" stroke-width="2.2"/>`, 'Other community');
-  row((x, yy) => blast(x, yy, 0.9), 'Site attacked');
-  row((x, yy) => baseMark(x, yy, 0.9), 'IDF base attacked');
+  row((x, yy) => blast(x, yy, 0.9, false), 'Site attacked');
+  row((x, yy) => baseMark(x, yy, 0.9, false), 'IDF base attacked');
   row((x, yy) => swords(x, yy, 1, false), 'Police battle with terrorists');
   row((x, yy) => `<rect x="${x - 22}" y="${yy - 9}" width="44" height="18" rx="3" fill="${C.urban}" stroke="${C.urbanEdge}"/>`, 'Built-up area');
   row((x, yy) => `<path d="M${x - 26},${yy}L${x + 26},${yy}" stroke="${C.ink}" stroke-width="5.2" stroke-dasharray="8 5"/>`, 'Gaza border fence');
@@ -349,9 +348,9 @@ out.push(...labelsOut);
   out.push(`<rect x="${x0}" y="${y0}" width="${L}" height="9" fill="${C.ink}"/><rect x="${x0 + L / 5}" y="${y0}" width="${L / 5}" height="9" fill="#fff"/><rect x="${x0 + 3 * L / 5}" y="${y0}" width="${L / 5}" height="9" fill="#fff"/><rect x="${x0}" y="${y0}" width="${L}" height="9" fill="none" stroke="${C.ink}" stroke-width="2"/>`);
   out.push(T(x0, y0 - 12, '0', { class: 'cn', 'font-size': 24, 'font-weight': 700, fill: C.ink }));
   out.push(T(x0 + L, y0 - 12, '5 km', { class: 'cn', 'font-size': 24, 'font-weight': 700, fill: C.ink, 'text-anchor': 'middle' }));
-  const nx = W - 80, ny = 90;
-  out.push(`<path d="M${nx},${ny - 40}L${nx + 16},${ny + 14}L${nx},${ny + 4}L${nx - 16},${ny + 14}Z" fill="${C.ink}"/>`);
-  out.push(T(nx, ny + 52, 'N', { class: 'cn', 'font-size': 32, 'font-weight': 800, fill: C.ink, 'text-anchor': 'middle' })); }
+  const nx = W - 120, ny = 130;
+  out.push(`<path d="M${nx},${ny - 40}L${nx + 16},${ny + 14}L${nx},${ny + 4}L${nx - 16},${ny + 14}Z" fill="${C.olive}"/>`);
+  out.push(T(nx, ny + 52, 'N', { class: 'cn', 'font-size': 32, 'font-weight': 800, fill: C.olive, 'text-anchor': 'middle' })); }
 // locator inset, bottom right: where this map sits in Israel
 { const topo = require('topojson-client'); const world = require('world-atlas/countries-10m.json');
   const geoms = world.objects.countries.geometries; const feats = topo.feature(world, world.objects.countries).features;
