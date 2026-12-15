@@ -245,7 +245,7 @@ const FIX = {
   'Sderot': [22, 6, 'start'], 'Nir Am': [-14, -16, 'end'], 'Black Arrow': [12, -28, 'start'], 'Mefalsim': [0, 40, 'middle'],
   'Sha’ar HaNegev Jct.': [14, 42, 'start'], 'Gevim': [18, -4, 'start'], 'Kfar Aza': [18, -2, 'start'], 'Sa’ad': [16, 24, 'start'],
   'Nahal Oz': process.env.NOTES !== '0' ? [132, 170, 'start'] : [-14, -14, 'end'], 'Alumim': [0, 42, 'middle'], 'Be’eri': [58, 58, 'start'], 'Netivot': [16, 9, 'start'],
-  'Nova Festival': [96, 8, 'start'], 'Re’im': [16, 36, 'start'], 'Ein HaShlosha': [16, -8, 'start'], 'Psyduck Festival': [24, 6, 'start'],
+  'Nova Festival': [96, 8, 'start'], 'Re’im': [-34, 46, 'middle'], 'Ein HaShlosha': [16, -8, 'start'], 'Psyduck Festival': [24, 6, 'start'],
   'Nirim': [16, 8, 'start'], 'Nir Oz': [16, -6, 'start'], 'Magen': [16, 10, 'start'], 'Mivtachim': [0, 36, 'middle'],
   'Nir Yitzhak': [14, -10, 'start'], 'Sufa': [0, 38, 'middle'], 'Holit': [-16, 8, 'end'], 'Kerem Shalom': [0, 40, 'middle'], 'Yated': [16, 8, 'start'],
 };
