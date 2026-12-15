@@ -116,7 +116,7 @@ def cheatsheet():
     <div class="btns"><a class="btnx orange" href="{rel}{PDF}" download>Download the PDF</a><a class="btnx" href="{rel}fact-sheet.html">Read it online</a></div>
     <div class="kick" style="margin-bottom:10px">What’s inside</div>
     <ul class="inside">{lis}</ul>
-    <p class="small">Free · A4 PDF · 22 pages · every figure footnoted to its source. Updated December 2026.</p>
+    <p class="small">Free · A4 PDF · 23 pages · every figure footnoted to its source. Updated December 2026.</p>
   </div>
 </div></main>
 ''' + S.foot(rel, None, lab=False)
