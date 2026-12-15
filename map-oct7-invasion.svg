@@ -18,6 +18,7 @@
 <path d="M1427.3,719.5C1413.0,727.1 1368.9,748.5 1341.7,765.2C1314.5,781.9 1284.0,797.9 1263.9,819.9C1243.8,841.9 1243.8,867.1 1221.1,897.5C1198.4,927.9 1154.3,968.3 1127.7,1002.5C1101.1,1036.7 1086.2,1069.4 1061.5,1102.8C1036.8,1136.2 1001.8,1176.5 979.8,1203.1C957.8,1229.7 947.4,1229.7 929.2,1262.4C911.0,1295.1 887.0,1353.5 870.8,1399.1C854.6,1444.7 842.3,1491.8 831.9,1535.8C821.5,1579.8 820.8,1619.4 808.5,1663.4C796.2,1707.4 781.4,1760.5 758,1800C734.6,1839.5 706.0,1875.9 668.4,1900.2C630.8,1924.5 580.8,1933.6 532.2,1945.7C483.6,1957.8 418.1,1962.4 376.6,1973C335.1,1983.6 298.8,2003.3 283.2,2009.4" fill="none" stroke="#D2D3CB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M1166.6,1663.4C1165.9,1687.7 1162.0,1754.5 1162.7,1809.1C1163.4,1863.7 1165.3,1930.5 1170.5,1991.2C1175.7,2051.9 1186.7,2120.1 1193.8,2173.2C1200.9,2226.3 1210.0,2286.9 1213.3,2309.6" fill="none" stroke="#D2D3CB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M808.5,1663.4C833.8,1663.4 900.6,1663.4 960.3,1663.4C1020.0,1663.4 1101.7,1667.2 1166.6,1663.4C1231.5,1659.6 1291.8,1646.7 1349.5,1640.6C1407.2,1634.5 1485.7,1629.2 1512.9,1626.9" fill="none" stroke="#D2D3CB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1493.5,1143.8C1498.7,1140.8 1514.2,1133.2 1524.6,1125.6C1535.0,1118.0 1546.6,1105.0 1555.7,1098.2C1564.8,1091.4 1572.6,1091.4 1579.1,1084.6C1585.6,1077.8 1588.9,1067.1 1594.7,1057.2C1600.5,1047.3 1607.6,1033.7 1614.1,1025.3C1620.6,1016.9 1625.2,1011.6 1633.6,1007C1642.0,1002.4 1656.9,997.1 1664.7,997.9C1672.5,998.7 1675.8,1006.3 1680.3,1011.6C1684.8,1016.9 1679.6,1022.2 1691.9,1029.8C1704.2,1037.4 1736.7,1054.9 1754.2,1057.2C1771.7,1059.5 1789.9,1045.8 1797,1043.5" fill="none" stroke="#D2D3CB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="645.1" y="958.5" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle">GAZA</text><text x="645.1" y="1042.5" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle">STRIP</text>
 <text x="695.7" y="568.9" class="lo" font-size="44" fill="#5E7F8A" text-anchor="middle" transform="rotate(-47 695.7 568.9)">Mediterranean Sea</text>
 <text x="-265.5" y="2195.9" class="cn" font-size="52" font-weight="800" letter-spacing="6" fill="#A6A99F" text-anchor="middle">EGYPT</text>
@@ -100,12 +101,14 @@
 <text x="1590.8" y="1625.3" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">34</text>
 <rect x="806.3" y="1577.5" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
 <text x="833.8" y="1598" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">232</text>
-<rect x="1795.5" y="1377" width="42" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
-<text x="1816.5" y="1397.5" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">25</text>
+<rect x="1600.9" y="1238" width="42" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
+<text x="1621.9" y="1258.5" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">25</text>
 <rect x="1135.2" y="1909.9" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
 <text x="1162.7" y="1930.4" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">234</text>
 <rect x="1002.9000000000001" y="1650.4" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
 <text x="1030.4" y="1670.9" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">241</text>
+<rect x="1547.7" y="1073.8" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
+<text x="1575.2" y="1094.3" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">293</text>
 <rect x="1129.3" y="287.1" width="20" height="20" rx="2" fill="#1C1E19" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(45 1139.3 297.1)"/>
 <rect x="1119.6" y="337.4" width="20" height="20" rx="2" fill="#1C1E19" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(45 1129.6 347.4)"/>
 <rect x="1269.4" y="508.6" width="20" height="20" rx="2" fill="#1C1E19" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(45 1279.4 518.6)"/>
@@ -202,6 +205,11 @@
 <circle cx="1379.1" cy="995.2" r="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="2.2"/>
 <circle cx="1417.6" cy="1111.9" r="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="2.2"/>
 <circle cx="1501.6" cy="1018.4" r="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="2.2"/>
+<circle cx="1679.5" cy="992" r="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="2.2"/>
+<circle cx="1643.3" cy="1044.9" r="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="2.2"/>
+<circle cx="1724.6" cy="1000.2" r="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="2.2"/>
+<circle cx="1557.7" cy="945.9" r="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="2.2"/>
+<circle cx="1605.6" cy="917.6" r="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="2.2"/>
 <circle cx="1482.2" cy="1195.8" r="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="2.2"/>
 <circle cx="1450.3" cy="1262.4" r="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="2.2"/>
 <circle cx="1162.7" cy="1653.4" r="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="2.2"/>
@@ -299,6 +307,8 @@
 <text x="520.6" y="2029.5" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Pri Gan</text>
 <text x="421.4" y="2108.4" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Yated</text>
 <text x="1433.6" y="1120.9" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="30" fill="#74776C">Netivot</text>
+<text x="1679.5" y="976.0" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Mabu’im</text>
+<text x="1720.6" y="1028.2" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Eshbol</text>
 <path d="M1420.9,745.5L1431.9,773.6" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M1420.9,745.5L1431.9,773.6" stroke="#33352F" stroke-width="1.3" stroke-linecap="round"/>
 <text x="1434.9" y="795.0" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="#1C1E19">SHA’AR HANEGEV JCT.</text>
 <text x="1552.6" y="1669.1" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="36" font-weight="800" fill="#1C1E19">Ofakim</text>
@@ -311,6 +321,9 @@
 <text x="1267.7" y="992.7" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Shuva</text>
 <text x="1379.1" y="976.2" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Tkuma</text>
 <text x="1515.6" y="1022.3" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Yoshivia</text>
+<text x="1653.8" y="1073.9" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Talmei Bilu</text>
+<text x="1571.7" y="949.8" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Zru’a</text>
+<text x="1619.6" y="921.5" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Shavei Darom</text>
 <text x="1496.2" y="1199.7" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Sharsheret</text>
 <text x="1464.3" y="1266.3" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Melilot</text>
 <text x="1173.2" y="1637.9" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="os" font-size="21" fill="#74776C">Urim</text>
