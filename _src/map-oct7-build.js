@@ -161,7 +161,7 @@ const routes = [
 const out = [];
 const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" ${Object.entries(o).map(([k, v]) => `${k}="${v}"`).join(' ')}>${s}</text>`;
 const HALO = 'paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"';
-const SW = { 3: 10.45, 2: 5.9, 1: 3.05 }, HL = 22, HW = 12;                        // line widths; one arrowhead size for all
+const SW = { 3: 10.45, 2: 5.9, 1: 5.9 }, HL = 22, HW = 12;                        // line widths; one arrowhead size for all
 function arrowPath(w, q) {
   const a = q[q.length - 2], b = q[q.length - 1]; const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
   const base = [b[0] - ux * HL, b[1] - uy * HL]; const q2 = q.slice(0, -1).concat([base]);
@@ -169,7 +169,7 @@ function arrowPath(w, q) {
   return { body: smoothXY(q2), head };
 }
 const drawArrow = (w, q) => { const { body, head } = arrowPath(w, q);
-  return `<path d="${body}" fill="none" stroke="${C.red}" stroke-width="${SW[w]}" stroke-linecap="butt" stroke-linejoin="round"/>` +
+  return `<path d="${body}" fill="none" stroke="${C.red}" stroke-width="${SW[w]}" stroke-linecap="butt" stroke-linejoin="round"${w === 1 ? ' stroke-dasharray="8 5"' : ''}/>` +
     `<path d="${head}" fill="${C.red}"/>`; };
 const swords = (x, y, s = 1, halo = true) => {                                  // police battle: crossed swords
   const g = (c, w) => `<g stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none">` +
@@ -202,7 +202,7 @@ for (const k in roads) out.push(`<path d="${smooth(roads[k])}" fill="none" strok
 for (const [n, lo, la] of shields) { const [x, y] = P(lo, la); const w = n.length * 13 + 16;
   out.push(`<rect x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="5" fill="#FFFFFF" stroke="${C.grey}" stroke-width="1.6"/>`);
   out.push(T(x, y + 7.5, n, { class: 'cn', 'font-size': 20, 'font-weight': 700, fill: C.muted, 'text-anchor': 'middle' })); }
-{ const [x, y] = P(34.322, 31.392);                                               // GAZA STRIP: Israel-label style, grey, horizontal
+{ const [x0, y0] = P(34.331, 31.386); const x = x0, y = y0 - 12;            // middle of the Strip, clear of the arrows                                               // GAZA STRIP: Israel-label style, grey, horizontal
   const st = 'class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle"';
   out.push(`<text x="${x}" y="${y}" ${st}>GAZA</text><text x="${x}" y="${y + 84}" ${st}>STRIP</text>`); }
 { const [x, y] = P(34.262, 31.468); out.push(`<text x="${x}" y="${y}" class="lo" font-size="44" fill="${C.seaInk}" text-anchor="middle" transform="rotate(-47 ${x} ${y})">Mediterranean Sea</text>`); }
@@ -303,7 +303,7 @@ const L_OTH = s => ({ s, size: 21, kind: 'os', attrs: `class="os" font-size="21"
 const L_OCITY = s => ({ s, size: 30, kind: 'os', attrs: `class="os" font-size="30" fill="${C.muted}"` });
 const L_NOTE = s => ({ s, size: 19, kind: 'osb', attrs: `class="os" font-size="19" font-weight="700" fill="${C.note}"` });
 const L_SITE = s => ({ s0: s, s: s.toUpperCase(), size: 22, kind: 'cnCaps', attrs: `class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="${C.ink}"` });
-const L_BASE = s => ({ s, size: 22, kind: 'cn', attrs: `class="cn" font-size="22" font-weight="800" fill="${C.oliveD}"` });
+const L_BASE = s => ({ s, size: 22, kind: 'cn', attrs: `class="cn" font-size="22" font-weight="800" fill="${C.ink}"` });
 const L_GAZA = s => ({ s, size: 21, kind: 'os', attrs: `class="os" font-size="21" font-weight="600" fill="#8A8D83"` });
 const SHOW_NOTES = process.env.NOTES === '1';                                   // casualty figures on the map: NOTES=1 to show
 const notes = n => (SHOW_NOTES && n ? n.split('|').map(L_NOTE) : []);
@@ -321,7 +321,7 @@ out.push(...labelsOut);
 { const x0 = 60, y0 = 60, w = 600, h = 600;
   out.push(`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="12" fill="#FFFFFF" opacity=".96"/>`);
   let y = y0 + 58;
-  out.push(T(x0 + 34, y, 'OCTOBER 7, 2023', { class: 'cn', 'font-size': 26, 'font-weight': 800, 'letter-spacing': 3, fill: C.olive }));
+  out.push(T(x0 + 34, y, 'OCTOBER 7, 2023', { class: 'cn', 'font-size': 26, 'font-weight': 800, 'letter-spacing': 3, fill: C.ink }));
   y += 52; out.push(T(x0 + 34, y, 'The Hamas Invasion', { class: 'cn', 'font-size': 52, 'font-weight': 800, fill: C.ink }));
   y += 34; out.push(`<line x1="${x0 + 34}" x2="${x0 + w - 34}" y1="${y}" y2="${y}" stroke="${C.ink}" stroke-width="2"/>`);
   y += 42;
