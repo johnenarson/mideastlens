@@ -77,7 +77,7 @@ const gazaPlaces = [['Gaza City', 34.4590, 31.5100], ['Beit Hanoun', 34.5358, 31
   ['Khan Yunis', 34.3063, 31.3402], ['Rafah', 34.2595, 31.2870]];
 // sites attacked: [name, lon, lat, note]
 const sites = [['Zikim Beach', 34.5043, 31.6125, '17 civilians + 1 soldier killed'], ['Erez Crossing', 34.5462, 31.5578, '9 soldiers killed · 3 abducted'],
-  ['Black Arrow', 34.5470, 31.5052], ['Nova Festival', 34.4697, 31.3981, '344 + 34 defenders killed|44 abducted'],
+  ['Black Arrow Jct.', 34.5470, 31.5052, '13 security forces killed'], ['Nova Festival', 34.4697, 31.3981, '344 + 34 defenders killed|44 abducted'],
   ['Psyduck Festival', 34.4120, 31.3440, '17 killed'], ['Sha’ar HaNegev Jct.', 34.5863, 31.5078]];
 // IDF bases attacked: [lon, lat, name, note]
 const bases = [[34.5150, 31.6040], [34.5125, 31.5975], [34.5520, 31.5530], [34.4920, 31.4670],
@@ -126,8 +126,8 @@ const routes = [
   // Nir Am and Sderot
   fr(1, B(16), 0, 1.6), fr(2, B(17), 0.4, 1.8), fr(2, off('Nir Am', -0.001, 0.002), 0.2, 1.8), fr(2, off('Sderot', -0.012, 0.004), 0.2, 2.0), [2, at('Nir Am'), [34.588, 31.523], [34.5950, 31.5255]],
   // Black Arrow, Mefalsim, Sha'ar HaNegev junction, Gevim, Yakhini, down Route 34
-  fr(3, off('Black Arrow', -0.001, 0.0005), 0.3, 2.0), fr(3, off('Black Arrow', 0.000, -0.001), -0.4, 2.0),
-  [2, at('Black Arrow'), [34.555, 31.5045], at('Mefalsim')], [2, at('Mefalsim'), [34.574, 31.505], at('Sha’ar HaNegev Jct.')],
+  fr(3, off('Black Arrow Jct.', -0.001, 0.0005), 0.3, 2.0), fr(3, off('Black Arrow Jct.', 0.000, -0.001), -0.4, 2.0),
+  [2, at('Black Arrow Jct.'), [34.555, 31.5045], at('Mefalsim')], [2, at('Mefalsim'), [34.574, 31.505], at('Sha’ar HaNegev Jct.')],
   [1, at('Sha’ar HaNegev Jct.'), [34.593, 31.5055], at('Gevim')], [1, at('Gevim'), [34.604, 31.495], at('Yakhini')],
   [1, at('Yakhini'), [34.596, 31.465], [34.5905, 31.440], [34.5880, 31.4335]],
   // Kfar Aza
@@ -245,8 +245,8 @@ const inGazaXY = (x, y) => { let c = false; for (let i = 0, j = GZXY.length - 1;
 // hand placements for the crowded border belt: [dx, dy of the first baseline, anchor]
 const FIX = {
   'Zikim Beach': [-14, -36, 'end'], 'Netiv HaAsara': [16, -6, 'start'], 'Erez Crossing': [104, 40, 'start'], 'Erez': [16, 6, 'start'],
-  'Sderot': [22, 6, 'start'], 'Nir Am': [-14, -16, 'end'], 'Black Arrow': [12, -28, 'start'], 'Mefalsim': [0, 40, 'middle'],
-  'Sha’ar HaNegev Jct.': [14, 42, 'start'], 'Gevim': [18, -4, 'start'], 'Kfar Aza': [18, -2, 'start'], 'Sa’ad': [16, 24, 'start'],
+  'Sderot': [22, 6, 'start'], 'Nir Am': [-14, -16, 'end'], 'Black Arrow Jct.': [-44, -78, 'end', 1], 'Mefalsim': [0, 40, 'middle'],
+  'Sha’ar HaNegev Jct.': [22, 70, 'start', 1], 'Gevim': [18, -4, 'start'], 'Kfar Aza': [18, -2, 'start'], 'Sa’ad': [16, 24, 'start'],
   'Nahal Oz': process.env.NOTES !== '0' ? [132, 170, 'start'] : [-14, -14, 'end'], 'Alumim': [0, 42, 'middle'], 'Be’eri': [58, 58, 'start'], 'Netivot': [16, 9, 'start'],
   'Nova Festival': [96, 8, 'start'], 'Kissufim': [14, 40, 'start'], 'Re’im': [-8, 46, 'middle'], 'Ein HaShlosha': [16, -8, 'start'], 'Psyduck Festival': [24, 6, 'start'],
   'Nirim': [16, 8, 'start'], 'Nir Oz': [16, -6, 'start'], 'Magen': [16, 10, 'start'], 'Mivtachim': [0, 46, 'middle'], 'Pri Gan': [16, 6, 'start'],
@@ -254,11 +254,11 @@ const FIX = {
 };
 function fixedLabel(x, y, ownR, lines, f) {
   const lh = lines.map(l => l.size * 1.12), w = Math.max(...lines.map(l => textW(l.s, l.size, l.kind))), h = lh.reduce((a, b) => a + b, 0);
-  const [dx, dy, anchor] = f, tx = x + dx, by = y + dy;
+  const [dx, dy, anchor, lead] = f, tx = x + dx, by = y + dy;
   const left = anchor === 'start' ? tx : anchor === 'end' ? tx - w : tx - w / 2, top = by - lines[0].size * 0.88;
   const r = [left - 3, top - 2, left + w + 3, top + h + 2]; placed.push(r);
   const nx = Math.max(r[0], Math.min(x, r[2])), ny = Math.max(r[1], Math.min(y, r[3])), D = Math.hypot(nx - x, ny - y);
-  if (D > ownR + 26) { const sx = x + (nx - x) / D * (ownR + 2), sy = y + (ny - y) / D * (ownR + 2);
+  if (D > ownR + 26 || (lead && D > ownR + 4)) { const sx = x + (nx - x) / D * (ownR + 2), sy = y + (ny - y) / D * (ownR + 2);
     labelsOut.push(`<path d="M${sx.toFixed(1)},${sy.toFixed(1)}L${nx.toFixed(1)},${ny.toFixed(1)}" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M${sx.toFixed(1)},${sy.toFixed(1)}L${nx.toFixed(1)},${ny.toFixed(1)}" stroke="${C.body}" stroke-width="1.3" stroke-linecap="round"/>`); }
   let yy = by; lines.forEach((l, i) => { if (i) yy += lh[i]; labelsOut.push(`<text x="${tx.toFixed(1)}" y="${yy.toFixed(1)}" text-anchor="${anchor}" ${l.bare ? '' : HALO} ${l.attrs}>${esc(l.s)}</text>`); });
 }
@@ -327,7 +327,7 @@ out.push(...labelsOut);
   out.push(T(x0 + 34, y, 'OCTOBER 7, 2023', { class: 'cn', 'font-size': 26, 'font-weight': 800, 'letter-spacing': 3, fill: C.olive }));
   y += 64; out.push(T(x0 + 34, y, 'Hamas Invasion &amp; Massacres', { class: 'cn', 'font-size': 60, 'font-weight': 800, fill: C.ink }));
   y += 46; out.push(T(x0 + 34, y, 'Border breached at <tspan font-weight="700">114</tspan> locations.', { class: 'os', 'font-size': 23, fill: C.body }));
-  y += 34; out.push(T(x0 + 34, y, '<tspan font-weight="700">81%</tspan> of victims listed on the map.', { class: 'os', 'font-size': 23, fill: C.body }));
+  y += 34; out.push(T(x0 + 34, y, '<tspan font-weight="700">82%</tspan> of victims listed on the map.', { class: 'os', 'font-size': 23, fill: C.body }));
   y += 28; out.push(`<line x1="${x0 + 34}" x2="${x0 + w - 34}" y1="${y}" y2="${y}" stroke="${C.ink}" stroke-width="2"/>`);
   y += 42;
   const row = (draw, label) => { out.push(draw(x0 + 64, y)); out.push(T(x0 + 112, y + 9, label, { class: 'os', 'font-size': 24, fill: C.body })); y += 46; };
