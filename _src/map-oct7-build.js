@@ -343,6 +343,12 @@ out.push(...labelsOut);
   row((x, yy) => `<rect x="${x - 22}" y="${yy - 9}" width="44" height="18" rx="3" fill="${C.urban}" stroke="${C.urbanEdge}"/>`, 'Built-up area');
   row((x, yy) => `<path d="M${x - 26},${yy}L${x + 26},${yy}" stroke="${C.ink}" stroke-width="5.2" stroke-dasharray="8 5"/>`, 'Gaza border fence');
 }
+// label along the Egypt border, on the Egyptian side, reading upward
+{ const [ax, ay] = P(34.2675, 31.2201), [bx, by] = P(34.2400, 31.2959);
+  const ang = Math.atan2(by - ay, bx - ax) * 180 / Math.PI, len = Math.hypot(bx - ax, by - ay);
+  const nx_ = (by - ay) / len, ny_ = -(bx - ax) / len;          // unit normal pointing west (Egypt side)
+  const mx = (ax + bx) / 2 + nx_ * 12, my = (ay + by) / 2 + ny_ * 12;
+  out.push(`<text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" class="os" font-size="21" font-weight="600" fill="#8A8D83" text-anchor="middle" transform="rotate(${ang.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)})">Egyptian Border</text>`); }
 // scale + north
 { const x0 = 70, y0 = H - 70, L = 5 * kmPx;
   out.push(`<rect x="${x0}" y="${y0}" width="${L}" height="9" fill="${C.ink}"/><rect x="${x0 + L / 5}" y="${y0}" width="${L / 5}" height="9" fill="#fff"/><rect x="${x0 + 3 * L / 5}" y="${y0}" width="${L / 5}" height="9" fill="#fff"/><rect x="${x0}" y="${y0}" width="${L}" height="9" fill="none" stroke="${C.ink}" stroke-width="2"/>`);
@@ -350,7 +356,7 @@ out.push(...labelsOut);
   out.push(T(x0 + L, y0 - 12, '5 km', { class: 'cn', 'font-size': 24, 'font-weight': 700, fill: C.ink, 'text-anchor': 'middle' }));
   const nx = W - 120, ny = 130;
   out.push(`<path d="M${nx},${ny - 40}L${nx + 16},${ny + 14}L${nx},${ny + 4}L${nx - 16},${ny + 14}Z" fill="${C.olive}"/>`);
-  out.push(T(nx, ny + 52, 'N', { class: 'cn', 'font-size': 32, 'font-weight': 800, fill: C.olive, 'text-anchor': 'middle' })); }
+  out.push(T(nx, ny + 52, 'N', { class: 'cn', 'font-size': 32, 'font-weight': 800, fill: C.ink, 'text-anchor': 'middle' })); }
 // locator inset, bottom right: where this map sits in Israel
 { const topo = require('topojson-client'); const world = require('world-atlas/countries-10m.json');
   const geoms = world.objects.countries.geometries; const feats = topo.feature(world, world.objects.countries).features;
