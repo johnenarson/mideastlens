@@ -94,7 +94,7 @@ def knesset():
     (ROOT / 'cheat-sheet' / 'knesset' / 'index.html').write_text(html)
 
 INSIDE = [('Who lives in Israel', None), ('Faith identities', None), ('A small land in a large region', None),
-          ('Israel and the region', None), ('Government &amp; the Knesset', 'knesset/'), ('From the Ottomans to today', None),
+          ('Israel and the region', None), ('Government &amp; the Knesset', 'knesset/'), ('From the Ottomans to today', None), ('October 7, 2023: the invasion', None),
           ('Security buffer zones', None), ('Gaza', None), ('“Settler violence” in numbers', None),
           ('Beginning resources', None), ('Digging deeper', None), ('Definitions', None)]
 
@@ -116,7 +116,7 @@ def cheatsheet():
     <div class="btns"><a class="btnx orange" href="{rel}{PDF}" download>Download the PDF</a><a class="btnx" href="{rel}fact-sheet.html">Read it online</a></div>
     <div class="kick" style="margin-bottom:10px">What’s inside</div>
     <ul class="inside">{lis}</ul>
-    <p class="small">Free · A4 PDF · 17 pages · every figure footnoted to its source. Updated December 2026.</p>
+    <p class="small">Free · A4 PDF · 19 pages · every figure footnoted to its source. Updated December 2026.</p>
   </div>
 </div></main>
 ''' + S.foot(rel, None, lab=False)
