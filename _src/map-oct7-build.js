@@ -323,7 +323,6 @@ out.push(...labelsOut);
 
 // ---------------- key ----------------
 { const x0 = 60, y0 = 60, w = 600, h = 728;
-  out.push(`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="12" fill="#FFFFFF" opacity=".96"/>`);
   let y = y0 + 58;
   out.push(T(x0 + 34, y, 'OCTOBER 7, 2023', { class: 'cn', 'font-size': 26, 'font-weight': 800, 'letter-spacing': 3, fill: C.olive }));
   y += 52; out.push(T(x0 + 34, y, 'Hamas Invasion &amp; Massacres', { class: 'cn', 'font-size': 47, 'font-weight': 800, fill: C.ink }));
