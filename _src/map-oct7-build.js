@@ -185,18 +185,17 @@ const baseMark = (x, y, s = 1) => `<rect x="${x - 10 * s}" y="${y - 10 * s}" wid
 out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
 out.push(`<defs><style>.cn{font-family:Roboto;font-stretch:75%;}.os{font-family:'Open Sans';}.lo{font-family:Lora;font-style:italic;}</style>
 <clipPath id="cl"><rect width="${W}" height="${H}"/></clipPath>
-<pattern id="gz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="12" height="12" fill="#FFFFFF"/><rect width="1.6" height="12" fill="#D3D4CB"/></pattern>
 </defs><g clip-path="url(#cl)">`);
 out.push(`<rect width="${W}" height="${H}" fill="${C.isr}"/>`);
 out.push(`<path d="${line([...rafahBorder, [34.150, 31.283], [34.047, 31.2292], [34.0, 31.15], [34.0, 31.10], [34.262, 31.10], [34.2675, 31.2201]])}Z" fill="${C.egypt}"/>`);
 out.push(`<path d="${smooth(coast)}L${P(33.9, 31.75)}L${P(33.9, 31.10)}Z" fill="${C.sea}"/>`);
-out.push(`<path d="${line(fence)}${line(rafahBorder.slice(1)).replace('M', 'L')}${smooth(coast.slice(3, 12)).replace('M', 'L')}Z" fill="url(#gz)"/>`);
+out.push(`<path d="${line(fence)}${line(rafahBorder.slice(1)).replace('M', 'L')}${smooth(coast.slice(3, 12)).replace('M', 'L')}Z" fill="#ECEDE7"/>`);
 // built-up areas: Israel (OSM landuse) and Gaza (OSM building density), same urban tone
 out.push(`<g fill="${C.urban}" stroke="${C.urbanEdge}" stroke-width="1" stroke-linejoin="round">` +
   builtupIL.map(([k, r]) => `<path d="${line(r)}Z"${k === 'ind' || k === 'com' || k === 'ret' ? ' fill="#DDDED6"' : ''}/>`).join('') + `</g>`);
 out.push(`<path d="${urbanGZ.map(rings => rings.map(r => line(r) + 'Z').join('')).join('')}" fill="${C.urban}" fill-rule="evenodd" stroke="${C.urbanEdge}" stroke-width="1"/>`);
 // borders: the Gaza fence dotted, the Egypt border solid
-out.push(`<path d="${line(fence)}" fill="none" stroke="${C.ink}" stroke-width="4" stroke-dasharray="16 9" stroke-linejoin="round"/>`);
+out.push(`<path d="${line(fence)}" fill="none" stroke="${C.ink}" stroke-width="5.2" stroke-dasharray="8 5" stroke-linejoin="round"/>`);
 out.push(`<path d="${line([...rafahBorder].reverse().concat([[34.262, 31.150]]))}" fill="none" stroke="${C.grey}" stroke-width="2.4"/>`);
 out.push(`<path d="${smooth(coast)}" fill="none" stroke="#9FB9C2" stroke-width="2"/>`);
 for (const k in roads) out.push(`<path d="${smooth(roads[k])}" fill="none" stroke="${C.road}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`);
@@ -243,7 +242,7 @@ const FIX = {
   'Zikim Beach': [-14, -36, 'end'], 'Netiv HaAsara': [16, -6, 'start'], 'Erez Crossing': [14, 42, 'start'], 'Erez': [16, 6, 'start'],
   'Sderot': [22, 6, 'start'], 'Nir Am': [-14, -16, 'end'], 'Black Arrow': [12, -28, 'start'], 'Mefalsim': [0, 40, 'middle'],
   'Sha’ar HaNegev Jct.': [14, 42, 'start'], 'Gevim': [18, -4, 'start'], 'Kfar Aza': [18, -2, 'start'], 'Sa’ad': [16, 24, 'start'],
-  'Nahal Oz': [200, 140, 'start'], 'Alumim': [0, 42, 'middle'], 'Be’eri': [18, 6, 'start'], 'Netivot': [16, 9, 'start'],
+  'Nahal Oz': process.env.NOTES === '1' ? [200, 140, 'start'] : [-14, -14, 'end'], 'Alumim': [0, 42, 'middle'], 'Be’eri': [18, 6, 'start'], 'Netivot': [16, 9, 'start'],
   'Nova Festival': [24, 6, 'start'], 'Re’im': [16, 36, 'start'], 'Ein HaShlosha': [16, -8, 'start'], 'Psyduck Festival': [24, 6, 'start'],
   'Nirim': [16, 8, 'start'], 'Nir Oz': [16, -6, 'start'], 'Magen': [16, 10, 'start'], 'Mivtachim': [0, 36, 'middle'],
   'Nir Yitzhak': [14, -10, 'start'], 'Sufa': [0, 38, 'middle'], 'Holit': [-16, 8, 'end'], 'Kerem Shalom': [0, 40, 'middle'], 'Yated': [16, 8, 'start'],
@@ -305,7 +304,8 @@ const L_NOTE = s => ({ s, size: 19, kind: 'osb', attrs: `class="os" font-size="1
 const L_SITE = s => ({ s0: s, s: s.toUpperCase(), size: 22, kind: 'cnCaps', attrs: `class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="${C.orange}"` });
 const L_BASE = s => ({ s, size: 22, kind: 'cn', attrs: `class="cn" font-size="22" font-weight="800" fill="${C.oliveD}"` });
 const L_GAZA = s => ({ s, size: 21, kind: 'os', attrs: `class="os" font-size="21" font-weight="600" fill="#8A8D83"` });
-const notes = n => (n ? n.split('|').map(L_NOTE) : []);
+const SHOW_NOTES = process.env.NOTES === '1';                                   // casualty figures on the map: NOTES=1 to show
+const notes = n => (SHOW_NOTES && n ? n.split('|').map(L_NOTE) : []);
 const jobs = [];                                                                // [priority, fn]
 for (const [n, lo, la, k, note] of places) { const [x, y] = P(lo, la);
   const head = k === 'A' ? L_CITY(n) : k === 'a' ? L_ATT(n) : k === 'O' ? L_OCITY(n) : L_OTH(n);
@@ -335,7 +335,7 @@ out.push(...labelsOut);
   row((x, yy) => baseMark(x, yy, 0.9), 'IDF base attacked');
   row((x, yy) => swords(x, yy, 1, false), 'Police battle with terrorists');
   row((x, yy) => `<rect x="${x - 22}" y="${yy - 9}" width="44" height="18" rx="3" fill="${C.urban}" stroke="${C.urbanEdge}"/>`, 'Built-up area');
-  row((x, yy) => `<path d="M${x - 26},${yy}L${x + 26},${yy}" stroke="${C.ink}" stroke-width="4" stroke-dasharray="16 9"/>`, 'Gaza border fence');
+  row((x, yy) => `<path d="M${x - 26},${yy}L${x + 26},${yy}" stroke="${C.ink}" stroke-width="5.2" stroke-dasharray="8 5"/>`, 'Gaza border fence');
 }
 // scale + north
 { const x0 = 70, y0 = H - 70, L = 5 * kmPx;
