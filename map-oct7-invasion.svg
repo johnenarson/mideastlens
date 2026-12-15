@@ -29,7 +29,7 @@
 <rect x="1135.2" y="1909.9" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
 <text x="1162.7" y="1930.4" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">234</text>
 <text x="645.1" y="958.5" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle">GAZA</text><text x="645.1" y="1042.5" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle">STRIP</text>
-<text x="656.8" y="541.5" class="lo" font-size="44" fill="#5E7F8A" text-anchor="middle" transform="rotate(-47 656.8 541.5)">Mediterranean Sea</text>
+<text x="695.7" y="568.9" class="lo" font-size="44" fill="#5E7F8A" text-anchor="middle" transform="rotate(-47 695.7 568.9)">Mediterranean Sea</text>
 <text x="-265.5" y="2195.9" class="cn" font-size="52" font-weight="800" letter-spacing="6" fill="#A6A99F" text-anchor="middle">EGYPT</text>
 <text x="1279.6" y="1790.9" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#1C1E19" text-anchor="middle">ISRAEL</text>
 <path d="M1093.8,246.8C1097.5,249.5 1110.5,257.4 1116,262.8C1121.5,268.2 1125.1,276.2 1126.9378882119206,278.9016980973766" fill="none" stroke="#C62F2F" stroke-width="5.9" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="8 5"/><path d="M1139.3,297.1L1136.9,272.2L1117.0,285.6Z" fill="#C62F2F"/>
