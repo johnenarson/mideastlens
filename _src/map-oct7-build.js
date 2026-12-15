@@ -214,7 +214,7 @@ for (const k in roads) out.push(`<path d="${smooth(roads[k])}" fill="none" strok
 { const [x0, y0] = P(34.389, 31.454); const x = x0, y = y0 - 12;            // middle of the Strip                                               // GAZA STRIP: Israel-label style, grey, horizontal
   const st = 'class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle"';
   out.push(`<text x="${x}" y="${y}" ${st}>GAZA</text><text x="${x}" y="${y + 84}" ${st}>STRIP</text>`); }
-{ const [x, y] = P(34.402, 31.542); out.push(`<text x="${x}" y="${y}" class="lo" font-size="44" fill="${C.seaInk}" text-anchor="middle" transform="rotate(-47 ${x} ${y})">Mediterranean Sea</text>`); }
+{ const [x, y] = P(34.402, 31.542); out.push(`<text x="${x}" y="${y}" class="os" font-style="italic" font-size="42" fill="${C.seaInk}" text-anchor="middle" transform="rotate(-47 ${x} ${y})">Mediterranean Sea</text>`); }
 { const [x, y] = P(34.155, 31.185); out.push(T(x, y, 'EGYPT', { class: 'cn', 'font-size': 52, 'font-weight': 800, 'letter-spacing': 6, fill: '#A6A99F', 'text-anchor': 'middle' })); }
 { const [x0_, y] = P(34.578, 31.274), x = x0_ - 101; out.push(T(x, y, 'ISRAEL', { class: 'cn', 'font-size': 84, 'font-weight': 800, 'letter-spacing': 10, fill: C.ink, 'text-anchor': 'middle' })); }
 
@@ -403,7 +403,7 @@ out.push(...labelsOut);
   const [jx, jy] = IP(35.21, 31.78); out.push(`<rect x="${jx - 6}" y="${jy - 6}" width="12" height="12" fill="${C.ink}"/>` + T(jx + 11, jy + 6, 'Jerusalem', { class: 'cn', 'font-size': 19, 'font-weight': 800, fill: C.ink }));
   const [tx, ty] = IP(34.78, 32.08); out.push(`<circle cx="${tx}" cy="${ty}" r="4.5" fill="${C.ink}"/>` + T(tx - 9, ty + 6, 'Tel Aviv', { class: 'cn', 'font-size': 17, 'font-weight': 700, fill: C.body, 'text-anchor': 'end' }));
   const [ex, ey] = IP(35.0, 30.6); out.push(T(ex, ey, 'ISRAEL', { class: 'cn', 'font-size': 18, 'font-weight': 800, 'letter-spacing': 2, fill: C.ink, 'text-anchor': 'middle' }));
-  const [gx, gy] = IP(34.12, 30.80); out.push(T(gx, gy, 'EGYPT', { class: 'cn', 'font-size': 16, 'font-weight': 800, 'letter-spacing': 1.5, fill: C.ink }));
+  const [gx, gy] = IP(33.99, 30.56); out.push(T(gx, gy, 'EGYPT', { class: 'cn', 'font-size': 16, 'font-weight': 800, 'letter-spacing': 1.5, fill: C.ink }));
   const [jox, joy] = IP(35.88, 31.0); out.push(T(jox, joy, 'JORDAN', { class: 'cn', 'font-size': 16, 'font-weight': 800, 'letter-spacing': 1.5, fill: C.ink, 'text-anchor': 'end' }));
   out.push(`</g><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="none" stroke="${C.ink}" stroke-width="1.6"/>`);
 }
