@@ -95,9 +95,9 @@
 <path d="M1042.4,1106.4C1047.2,1114.9 1073.9,1137.6 1071.2,1157.5C1068.5,1177.4 1044.4,1208.7 1026.5,1225.9C1008.6,1243.1 974.4,1255.0 964.0103494443281,1260.777944496189" fill="none" stroke="#C62F2F" stroke-width="10.45" stroke-linecap="butt" stroke-linejoin="round"/><path d="M944.8,1271.5L969.9,1271.3L958.2,1250.3Z" fill="#C62F2F"/>
 <path d="M548.9,1613.2C554.0,1612.5 567.1,1609.1 579.4,1609.1C591.7,1609.1 608.2,1611.9 622.5,1613.3C636.8,1614.7 658.1,1616.8 665.2071778166564,1617.5310516722384" fill="none" stroke="#C62F2F" stroke-width="10.45" stroke-linecap="butt" stroke-linejoin="round"/><path d="M687.1,1619.7L666.4,1605.6L664.0,1629.5Z" fill="#C62F2F"/>
 <path d="M551.6,1644.8C556.6,1646.0 569.5,1652.1 581.5,1652.1C593.5,1652.1 609.8,1647.1 623.8,1644.6C637.8,1642.1 658.5,1638.4 665.4423819110725,1637.166209864216" fill="none" stroke="#C62F2F" stroke-width="10.45" stroke-linecap="butt" stroke-linejoin="round"/><path d="M687.1,1633.3L663.3,1625.4L667.6,1649.0Z" fill="#C62F2F"/>
-<path d="M855.8,1590.5L925.1,1548.1" stroke="#74776C" stroke-width="1.4"/>
-<text x="933.1" y="1544.1" class="os" font-size="19" font-weight="600" fill="#74776C">Route 232:</text>
-<text x="933.1" y="1566.1" class="os" font-size="19" font-weight="600" fill="#74776C">“Highway of Death”</text>
+<path d="M855.8,1590.5L884.2,1564.0" stroke="#74776C" stroke-width="1.4"/>
+<text x="892.2" y="1560" class="os" font-size="19" font-weight="600" fill="#74776C">Route 232:</text>
+<text x="892.2" y="1582" class="os" font-size="19" font-weight="600" fill="#74776C">“Highway of Death”</text>
 <rect x="1319.4" y="153.9" width="29" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
 <text x="1333.9" y="174.4" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">4</text>
 <rect x="1569.8" y="1604.8" width="42" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
@@ -385,9 +385,14 @@
 <path d="M98,842L150,842" stroke="#1C1E19" stroke-width="5.2" stroke-dasharray="8 5"/>
 <text x="172" y="851" class="os" font-size="24" fill="#33352F">Gaza border fence</text>
 <text x="92.0" y="1872.0" class="os" font-size="21" font-weight="600" fill="#8A8D83" text-anchor="middle" transform="rotate(72.8 92.0 1872.0)">Egyptian Border</text>
-<rect x="94" y="2231" width="204.4999999999999" height="9" fill="#1C1E19"/><rect x="134.89999999999998" y="2231" width="40.89999999999998" height="9" fill="#fff"/><rect x="216.69999999999993" y="2231" width="40.89999999999998" height="9" fill="#fff"/><rect x="94" y="2231" width="204.4999999999999" height="9" fill="none" stroke="#1C1E19" stroke-width="2"/>
-<text x="94" y="2219" class="cn" font-size="24" font-weight="700" fill="#1C1E19">0</text>
-<text x="298.4999999999999" y="2219" class="cn" font-size="24" font-weight="700" fill="#1C1E19" text-anchor="middle">5 km</text>
+<rect x="94" y="2197" width="204.4999999999999" height="9" fill="#1C1E19"/><rect x="134.89999999999998" y="2197" width="40.89999999999998" height="9" fill="#fff"/><rect x="216.69999999999993" y="2197" width="40.89999999999998" height="9" fill="#fff"/><rect x="94" y="2197" width="204.4999999999999" height="9" fill="none" stroke="#1C1E19" stroke-width="2"/>
+<text x="94" y="2185" class="cn" font-size="24" font-weight="700" fill="#1C1E19">0</text>
+<text x="298.4999999999999" y="2185" class="cn" font-size="24" font-weight="700" fill="#1C1E19" text-anchor="middle">5 km</text>
+<path d="M94.0,2206V2215" stroke="#1C1E19" stroke-width="2"/>
+<path d="M159.8,2206V2215" stroke="#1C1E19" stroke-width="2"/>
+<path d="M225.6,2206V2215" stroke="#1C1E19" stroke-width="2"/>
+<path d="M291.5,2206V2215" stroke="#1C1E19" stroke-width="2"/>
+<text x="291.46650879999993" y="2237" class="cn" font-size="24" font-weight="700" fill="#1C1E19" text-anchor="middle">3 mi</text>
 <path d="M1690,94L1706,148L1690,138L1674,148Z" fill="#1C1E19"/>
 <text x="1690" y="186" class="cn" font-size="32" font-weight="800" fill="#1C1E19" text-anchor="middle">N</text>
 <defs><clipPath id="inset"><rect x="1456" y="1850" width="250" height="390"/></clipPath></defs>
