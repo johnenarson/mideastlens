@@ -204,7 +204,7 @@ const labelledArea = r => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const
   const m = 0.0025; return labelPts.some(([x, y]) => x > a - m && x < b + m && y > c - m && y < d + m); };
 // built-up areas: Israel (OSM landuse) and Gaza (OSM building density), same urban tone
 out.push(`<g fill="${C.urban}" stroke="${C.urbanEdge}" stroke-width="1" stroke-linejoin="round">` +
-  builtupIL.map(([k, r]) => `<path d="${line(r)}Z"${k === 'ind' || k === 'com' || k === 'ret' ? ' fill="#DDDED6"' : ''}${labelledArea(r) ? '' : ' opacity=".67"'}/>`).join('') + `</g>`);
+  builtupIL.map(([k, r]) => `<path d="${line(r)}Z"${k === 'ind' || k === 'com' || k === 'ret' ? ' fill="#DDDED6"' : ''}${labelledArea(r) ? '' : ' opacity=".67" stroke="none"'}/>`).join('') + `</g>`);
 out.push(`<path d="${urbanGZ.map(rings => rings.map(r => line(r) + 'Z').join('')).join('')}" fill="#DBDCD4" fill-rule="evenodd" stroke="#D2D3CB" stroke-width="1"/>`);   // Gaza: faded
 // borders: the Gaza fence dotted, the Egypt border solid
 out.push(`<path d="${line(fence)}" fill="none" stroke="${C.ink}" stroke-width="5.2" stroke-dasharray="8 5" stroke-linejoin="round"/>`);
@@ -352,7 +352,7 @@ out.push(...labelsOut);
   y += 42;
   const row = (draw, label) => { out.push(draw(x0 + 64, y)); out.push(T(x0 + 112, y + 9, label, { class: 'os', 'font-size': 24, fill: C.body })); y += 46; };
   const arr = w_ => (x, yy) => drawArrow(w_, [[x - 30, yy], [x + 30, yy]]);
-  row(arr(3), 'Attack routes — <tspan font-weight="700">hundreds</tspan>');
+  row(arr(3), 'Attack routes — <tspan font-weight="700">Hundreds</tspan>');
   row(arr(2), '<tspan font-weight="700">Dozens</tspan>');
   row(arr(1), '<tspan font-weight="700">A few</tspan>');
   row((x, yy) => `<circle cx="${x}" cy="${yy}" r="8.5" fill="${C.ink}"/>`, 'Community attacked');
