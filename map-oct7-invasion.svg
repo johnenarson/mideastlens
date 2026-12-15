@@ -377,7 +377,7 @@
 <text x="94" y="244" class="cn" font-size="60" font-weight="800" fill="#1C1E19">&amp; Massacres</text>
 <text x="94" y="290" class="os" font-size="23" fill="#33352F"><tspan font-weight="700">~5,600</tspan> invaders, in <tspan font-weight="700">3</tspan> waves, breach the border at</text>
 <text x="94" y="324" class="os" font-size="23" fill="#33352F"><tspan font-weight="700">114</tspan> locations. <tspan font-weight="700">1,200</tspan> killed, <tspan font-weight="700">251</tspan> abducted into Gaza.</text>
-<text x="94" y="358" class="os" font-size="23" fill="#33352F"><tspan font-weight="700">82%</tspan> of victims listed on the map.</text>
+<text x="94" y="358" class="os" font-size="23" fill="#33352F">82% of victims listed on the map.</text>
 <line x1="94" x2="626" y1="386" y2="386" stroke="#1C1E19" stroke-width="2"/>
 <path d="M94,428C100.3,428.0 125.7,428.0 132,428" fill="none" stroke="#C62F2F" stroke-width="10.45" stroke-linecap="butt" stroke-linejoin="round"/><path d="M154,428L132.0,416.0L132.0,440.0Z" fill="#C62F2F"/>
 <text x="172" y="437" class="os" font-size="24" fill="#33352F">Attack routes — <tspan font-weight="700">Hundreds</tspan></text>
