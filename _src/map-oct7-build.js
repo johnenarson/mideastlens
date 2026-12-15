@@ -169,7 +169,7 @@ function arrowPath(w, q) {
   return { body: smoothXY(q2), head };
 }
 const drawArrow = (w, q) => { const { body, head } = arrowPath(w, q);
-  return `<path d="${body}" fill="none" stroke="${C.red}" stroke-width="${SW[w]}" stroke-linecap="round" stroke-linejoin="round"/>` +
+  return `<path d="${body}" fill="none" stroke="${C.red}" stroke-width="${SW[w]}" stroke-linecap="butt" stroke-linejoin="round"/>` +
     `<path d="${head}" fill="${C.red}"/>`; };
 const swords = (x, y, s = 1, halo = true) => {                                  // police battle: crossed swords
   const g = (c, w) => `<g stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none">` +
@@ -178,7 +178,7 @@ const swords = (x, y, s = 1, halo = true) => {                                  
 const blast = (x, y, s = 1.3) => { let d = '';                                        // site attacked: explosion
   const n = 9; for (let i = 0; i < n * 2; i++) { const r = i % 2 ? 7 : (i % 4 === 0 ? 17 : 14); const a = -Math.PI / 2 + i * Math.PI / n;
     d += (i ? 'L' : 'M') + (r * Math.cos(a)).toFixed(1) + ',' + (r * Math.sin(a)).toFixed(1); }
-  return `<g transform="translate(${x},${y}) scale(${s})"><path d="${d}Z" fill="${C.orange}" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/></g>`; };
+  return `<g transform="translate(${x},${y}) scale(${s})"><path d="${d}Z" fill="${C.red}" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/></g>`; };
 const baseMark = (x, y, s = 1) => `<rect x="${x - 10 * s}" y="${y - 10 * s}" width="${20 * s}" height="${20 * s}" rx="2" fill="${C.oliveD}" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(45 ${x} ${y})"/>`;
 
 // ---------------- base layers ----------------
@@ -193,7 +193,7 @@ out.push(`<path d="${line(fence)}${line(rafahBorder.slice(1)).replace('M', 'L')}
 // built-up areas: Israel (OSM landuse) and Gaza (OSM building density), same urban tone
 out.push(`<g fill="${C.urban}" stroke="${C.urbanEdge}" stroke-width="1" stroke-linejoin="round">` +
   builtupIL.map(([k, r]) => `<path d="${line(r)}Z"${k === 'ind' || k === 'com' || k === 'ret' ? ' fill="#DDDED6"' : ''}/>`).join('') + `</g>`);
-out.push(`<path d="${urbanGZ.map(rings => rings.map(r => line(r) + 'Z').join('')).join('')}" fill="${C.urban}" fill-rule="evenodd" stroke="${C.urbanEdge}" stroke-width="1"/>`);
+out.push(`<path d="${urbanGZ.map(rings => rings.map(r => line(r) + 'Z').join('')).join('')}" fill="#E1E2DB" fill-rule="evenodd" stroke="#D8D9D1" stroke-width="1"/>`);   // Gaza: faded
 // borders: the Gaza fence dotted, the Egypt border solid
 out.push(`<path d="${line(fence)}" fill="none" stroke="${C.ink}" stroke-width="5.2" stroke-dasharray="8 5" stroke-linejoin="round"/>`);
 out.push(`<path d="${line([...rafahBorder].reverse().concat([[34.262, 31.150]]))}" fill="none" stroke="${C.grey}" stroke-width="2.4"/>`);
@@ -202,8 +202,9 @@ for (const k in roads) out.push(`<path d="${smooth(roads[k])}" fill="none" strok
 for (const [n, lo, la] of shields) { const [x, y] = P(lo, la); const w = n.length * 13 + 16;
   out.push(`<rect x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="5" fill="#FFFFFF" stroke="${C.grey}" stroke-width="1.6"/>`);
   out.push(T(x, y + 7.5, n, { class: 'cn', 'font-size': 20, 'font-weight': 700, fill: C.muted, 'text-anchor': 'middle' })); }
-{ const [x, y] = P(34.330, 31.392);
-  out.push(`<text x="${x}" y="${y}" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle" transform="rotate(-46 ${x} ${y})" ${HALO}>GAZA STRIP</text>`); }
+{ const [x, y] = P(34.322, 31.392);                                               // GAZA STRIP: Israel-label style, grey, horizontal
+  const st = 'class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle"';
+  out.push(`<text x="${x}" y="${y}" ${st}>GAZA</text><text x="${x}" y="${y + 84}" ${st}>STRIP</text>`); }
 { const [x, y] = P(34.262, 31.468); out.push(`<text x="${x}" y="${y}" class="lo" font-size="44" fill="${C.seaInk}" text-anchor="middle" transform="rotate(-47 ${x} ${y})">Mediterranean Sea</text>`); }
 { const [x, y] = P(34.155, 31.185); out.push(T(x, y, 'EGYPT', { class: 'cn', 'font-size': 52, 'font-weight': 800, 'letter-spacing': 6, fill: '#A6A99F', 'text-anchor': 'middle' })); }
 { const [x, y] = P(34.645, 31.215); out.push(T(x, y, 'ISRAEL', { class: 'cn', 'font-size': 84, 'font-weight': 800, 'letter-spacing': 10, fill: C.ink, 'text-anchor': 'middle' })); }
@@ -301,7 +302,7 @@ const L_CITY = s => ({ s, size: 36, kind: 'cn', attrs: `class="cn" font-size="36
 const L_OTH = s => ({ s, size: 21, kind: 'os', attrs: `class="os" font-size="21" fill="${C.muted}"` });
 const L_OCITY = s => ({ s, size: 30, kind: 'os', attrs: `class="os" font-size="30" fill="${C.muted}"` });
 const L_NOTE = s => ({ s, size: 19, kind: 'osb', attrs: `class="os" font-size="19" font-weight="700" fill="${C.note}"` });
-const L_SITE = s => ({ s0: s, s: s.toUpperCase(), size: 22, kind: 'cnCaps', attrs: `class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="${C.orange}"` });
+const L_SITE = s => ({ s0: s, s: s.toUpperCase(), size: 22, kind: 'cnCaps', attrs: `class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="${C.ink}"` });
 const L_BASE = s => ({ s, size: 22, kind: 'cn', attrs: `class="cn" font-size="22" font-weight="800" fill="${C.oliveD}"` });
 const L_GAZA = s => ({ s, size: 21, kind: 'os', attrs: `class="os" font-size="21" font-weight="600" fill="#8A8D83"` });
 const SHOW_NOTES = process.env.NOTES === '1';                                   // casualty figures on the map: NOTES=1 to show
