@@ -13,7 +13,8 @@ const C = { sea: '#C9DDE4', seaInk: '#5E7F8A', egypt: '#EFEFEB', isr: '#FFFFFF',
   ink: '#1C1E19', body: '#33352F', muted: '#74776C', grey: '#9A9D94', rule: '#D9DAD3', road: '#D2D3CB',
   olive: '#8A9A1F', oliveD: '#5E6B10', red: '#C62F2F', note: '#A32626', orange: '#DC5D00', urban: '#D3D4CB', urbanEdge: '#C2C3B9' };
 
-const box = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[34.228, 31.693], [34.705, 31.163]] } };
+// map extent: zoomed in 5%, cropping the top and the right
+const box = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[34.228, 31.6665], [34.681, 31.163]] } };
 const proj = d3.geoMercator().fitExtent([[0, 0], [W, H]], box);
 const P = (lon, lat) => proj([lon, lat]).map(v => +v.toFixed(1));
 const line = pts => 'M' + pts.map(p => P(...p).join(',')).join('L');
@@ -207,7 +208,7 @@ for (const [n, lo, la] of shields) { const [x, y] = P(lo, la); const w = n.lengt
   out.push(`<text x="${x}" y="${y}" ${st}>GAZA</text><text x="${x}" y="${y + 84}" ${st}>STRIP</text>`); }
 { const [x, y] = P(34.262, 31.468); out.push(`<text x="${x}" y="${y}" class="lo" font-size="44" fill="${C.seaInk}" text-anchor="middle" transform="rotate(-47 ${x} ${y})">Mediterranean Sea</text>`); }
 { const [x, y] = P(34.155, 31.185); out.push(T(x, y, 'EGYPT', { class: 'cn', 'font-size': 52, 'font-weight': 800, 'letter-spacing': 6, fill: '#A6A99F', 'text-anchor': 'middle' })); }
-{ const [x, y] = P(34.645, 31.215); out.push(T(x, y, 'ISRAEL', { class: 'cn', 'font-size': 84, 'font-weight': 800, 'letter-spacing': 10, fill: C.ink, 'text-anchor': 'middle' })); }
+{ const [x, y] = P(34.622, 31.215); out.push(T(x, y, 'ISRAEL', { class: 'cn', 'font-size': 84, 'font-weight': 800, 'letter-spacing': 10, fill: C.ink, 'text-anchor': 'middle' })); }
 
 // routes (thin first, so the heavy columns sit on top)
 const routeXY = routes.map(([w, ...pts]) => [w, pts.map(p => P(...p))]);
@@ -243,7 +244,7 @@ const FIX = {
   'Zikim Beach': [-14, -36, 'end'], 'Netiv HaAsara': [16, -6, 'start'], 'Erez Crossing': [14, 42, 'start'], 'Erez': [16, 6, 'start'],
   'Sderot': [22, 6, 'start'], 'Nir Am': [-14, -16, 'end'], 'Black Arrow': [12, -28, 'start'], 'Mefalsim': [0, 40, 'middle'],
   'Sha’ar HaNegev Jct.': [14, 42, 'start'], 'Gevim': [18, -4, 'start'], 'Kfar Aza': [18, -2, 'start'], 'Sa’ad': [16, 24, 'start'],
-  'Nahal Oz': process.env.NOTES === '1' ? [200, 140, 'start'] : [-14, -14, 'end'], 'Alumim': [0, 42, 'middle'], 'Be’eri': [18, 6, 'start'], 'Netivot': [16, 9, 'start'],
+  'Nahal Oz': process.env.NOTES !== '0' ? [200, 140, 'start'] : [-14, -14, 'end'], 'Alumim': [0, 42, 'middle'], 'Be’eri': [18, 6, 'start'], 'Netivot': [16, 9, 'start'],
   'Nova Festival': [24, 6, 'start'], 'Re’im': [16, 36, 'start'], 'Ein HaShlosha': [16, -8, 'start'], 'Psyduck Festival': [24, 6, 'start'],
   'Nirim': [16, 8, 'start'], 'Nir Oz': [16, -6, 'start'], 'Magen': [16, 10, 'start'], 'Mivtachim': [0, 36, 'middle'],
   'Nir Yitzhak': [14, -10, 'start'], 'Sufa': [0, 38, 'middle'], 'Holit': [-16, 8, 'end'], 'Kerem Shalom': [0, 40, 'middle'], 'Yated': [16, 8, 'start'],
@@ -256,7 +257,7 @@ function fixedLabel(x, y, ownR, lines, f) {
   const nx = Math.max(r[0], Math.min(x, r[2])), ny = Math.max(r[1], Math.min(y, r[3])), D = Math.hypot(nx - x, ny - y);
   if (D > ownR + 26) { const sx = x + (nx - x) / D * (ownR + 2), sy = y + (ny - y) / D * (ownR + 2);
     labelsOut.push(`<path d="M${sx.toFixed(1)},${sy.toFixed(1)}L${nx.toFixed(1)},${ny.toFixed(1)}" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M${sx.toFixed(1)},${sy.toFixed(1)}L${nx.toFixed(1)},${ny.toFixed(1)}" stroke="${C.body}" stroke-width="1.3" stroke-linecap="round"/>`); }
-  let yy = by; lines.forEach((l, i) => { if (i) yy += lh[i]; labelsOut.push(`<text x="${tx.toFixed(1)}" y="${yy.toFixed(1)}" text-anchor="${anchor}" ${HALO} ${l.attrs}>${esc(l.s)}</text>`); });
+  let yy = by; lines.forEach((l, i) => { if (i) yy += lh[i]; labelsOut.push(`<text x="${tx.toFixed(1)}" y="${yy.toFixed(1)}" text-anchor="${anchor}" ${l.bare ? '' : HALO} ${l.attrs}>${esc(l.s)}</text>`); });
 }
 function label(x, y, ownR, lines, prefer = 'r', gazaLabel = false, maxGap = 999) {
   const key = lines[0].s0 || lines[0].s; if (FIX[key]) return fixedLabel(x, y, ownR, lines, FIX[key]);
@@ -295,17 +296,17 @@ function label(x, y, ownR, lines, prefer = 'r', gazaLabel = false, maxGap = 999)
     labelsOut.push(`<path d="M${sx.toFixed(1)},${sy.toFixed(1)}L${nx.toFixed(1)},${ny.toFixed(1)}" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M${sx.toFixed(1)},${sy.toFixed(1)}L${nx.toFixed(1)},${ny.toFixed(1)}" stroke="${C.body}" stroke-width="1.3" stroke-linecap="round"/>`);
   }
   let yy = top;
-  lines.forEach((l, i) => { yy += lh[i]; labelsOut.push(`<text x="${tx.toFixed(1)}" y="${(yy - l.size * 0.24).toFixed(1)}" text-anchor="${anchor}" ${HALO} ${l.attrs}>${esc(l.s)}</text>`); });
+  lines.forEach((l, i) => { yy += lh[i]; labelsOut.push(`<text x="${tx.toFixed(1)}" y="${(yy - l.size * 0.24).toFixed(1)}" text-anchor="${anchor}" ${l.bare ? '' : HALO} ${l.attrs}>${esc(l.s)}</text>`); });
 }
 const L_ATT = s => ({ s, size: 27, kind: 'cn', attrs: `class="cn" font-size="27" font-weight="800" fill="${C.ink}"` });
 const L_CITY = s => ({ s, size: 36, kind: 'cn', attrs: `class="cn" font-size="36" font-weight="800" fill="${C.ink}"` });
 const L_OTH = s => ({ s, size: 21, kind: 'os', attrs: `class="os" font-size="21" fill="${C.muted}"` });
 const L_OCITY = s => ({ s, size: 30, kind: 'os', attrs: `class="os" font-size="30" fill="${C.muted}"` });
-const L_NOTE = s => ({ s, size: 19, kind: 'osb', attrs: `class="os" font-size="19" font-weight="700" fill="${C.note}"` });
+const L_NOTE = s => ({ s, size: 16.5, kind: 'osb', bare: true, attrs: `class="os" font-size="16.5" font-weight="600" fill="${C.red}"` });   // fine print, no outline
 const L_SITE = s => ({ s0: s, s: s.toUpperCase(), size: 22, kind: 'cnCaps', attrs: `class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="${C.ink}"` });
 const L_BASE = s => ({ s, size: 22, kind: 'cn', attrs: `class="cn" font-size="22" font-weight="800" fill="${C.ink}"` });
 const L_GAZA = s => ({ s, size: 21, kind: 'os', attrs: `class="os" font-size="21" font-weight="600" fill="#8A8D83"` });
-const SHOW_NOTES = process.env.NOTES === '1';                                   // casualty figures on the map: NOTES=1 to show
+const SHOW_NOTES = process.env.NOTES !== '0';                                   // casualty figures on the map: NOTES=0 to hide
 const notes = n => (SHOW_NOTES && n ? n.split('|').map(L_NOTE) : []);
 const jobs = [];                                                                // [priority, fn]
 for (const [n, lo, la, k, note] of places) { const [x, y] = P(lo, la);
