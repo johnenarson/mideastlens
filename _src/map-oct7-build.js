@@ -363,13 +363,13 @@ out.push(...labelsOut);
   const gzRing = [...fence, ...rafahBorder.slice(1), ...coast.slice(3, 12)].map(p => IP(...p));
   out.push(`<defs><clipPath id="inset"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}"/></clipPath></defs>`);
   out.push(`<rect x="${ix - 6}" y="${iy - 6}" width="${iw + 12}" height="${ih + 12}" rx="8" fill="#FFFFFF"/>`);
-  out.push(`<g clip-path="url(#inset)"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="${C.sea}"/>` +
+  out.push(`<g clip-path="url(#inset)"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="#FFFFFF"/>` +
     others.map(f => `<path d="${ipath(f)}" fill="#E2E3DC" stroke="#FFFFFF" stroke-width="1.2"/>`).join('') +
     `<path d="${ipath(isr)}" fill="#FFFFFF" stroke="${C.ink}" stroke-width="1.4"/>` +
     `<path d="M${gzRing.join('L')}Z" fill="#ECEDE7" stroke="${C.ink}" stroke-width="1" stroke-dasharray="3 2"/>`);
   // the area of the main map
   const a = IP(34.228, 31.6665), b = IP(34.681, 31.163);
-  out.push(`<rect x="${a[0]}" y="${a[1]}" width="${(b[0] - a[0]).toFixed(1)}" height="${(b[1] - a[1]).toFixed(1)}" fill="${C.olive}" fill-opacity=".15" stroke="${C.olive}" stroke-width="2.6"/>`);
+  out.push(`<rect x="${a[0]}" y="${a[1]}" width="${(b[0] - a[0]).toFixed(1)}" height="${(b[1] - a[1]).toFixed(1)}" fill="${C.red}" fill-opacity=".12" stroke="${C.red}" stroke-width="2.6"/>`);
   // Jerusalem (capital: square), Tel Aviv
   const [jx, jy] = IP(35.21, 31.78); out.push(`<rect x="${jx - 6}" y="${jy - 6}" width="12" height="12" fill="${C.ink}"/>` + T(jx + 11, jy + 6, 'Jerusalem', { class: 'cn', 'font-size': 19, 'font-weight': 800, fill: C.ink }));
   const [tx, ty] = IP(34.78, 32.08); out.push(`<circle cx="${tx}" cy="${ty}" r="4.5" fill="${C.ink}"/>` + T(tx - 9, ty + 6, 'Tel Aviv', { class: 'cn', 'font-size': 17, 'font-weight': 700, fill: C.body, 'text-anchor': 'end' }));
