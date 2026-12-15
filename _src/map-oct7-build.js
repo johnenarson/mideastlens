@@ -189,11 +189,12 @@ const baseMark = (x, y, s = 1, halo = true) => `<rect x="${x - 10 * s}" y="${y -
 out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
 out.push(`<defs><style>.cn{font-family:Roboto;font-stretch:75%;}.os{font-family:'Open Sans';}.lo{font-family:Lora;font-style:italic;}</style>
 <clipPath id="cl"><rect width="${W}" height="${H}"/></clipPath>
+<pattern id="gzhatch" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="22" height="22" fill="#FFFFFF"/><rect width="22" height="9" fill="#E2E3DC"/></pattern>
 </defs><g clip-path="url(#cl)">`);
 out.push(`<rect width="${W}" height="${H}" fill="${C.isr}"/>`);
 out.push(`<path d="${line([...rafahBorder, [34.150, 31.283], [34.047, 31.2292], [34.0, 31.15], [34.0, 31.10], [34.262, 31.10], [34.2675, 31.2201]])}Z" fill="${C.egypt}"/>`);
 out.push(`<path d="${smooth(coast)}L${P(33.9, 31.75)}L${P(33.9, 31.10)}Z" fill="${C.sea}"/>`);
-out.push(`<path d="${line(fence)}${line(rafahBorder.slice(1)).replace('M', 'L')}${smooth(coast.slice(3, 12)).replace('M', 'L')}Z" fill="#ECEDE7"/>`);
+out.push(`<path d="${line(fence)}${line(rafahBorder.slice(1)).replace('M', 'L')}${smooth(coast.slice(3, 12)).replace('M', 'L')}Z" fill="${process.env.GAZA_HATCH === '0' ? '#ECEDE7' : 'url(#gzhatch)'}"/>`);   // Gaza: grey and white diagonal stripes (GAZA_HATCH=0 for flat grey)
 // built-up areas: Israel (OSM landuse) and Gaza (OSM building density), same urban tone
 out.push(`<g fill="${C.urban}" stroke="${C.urbanEdge}" stroke-width="1" stroke-linejoin="round">` +
   builtupIL.map(([k, r]) => `<path d="${line(r)}Z"${k === 'ind' || k === 'com' || k === 'ret' ? ' fill="#DDDED6"' : ''}/>`).join('') + `</g>`);
