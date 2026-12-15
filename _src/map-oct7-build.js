@@ -1,7 +1,7 @@
 // "The Hamas Invasion, October 7, 2023" — full-page map for the Mideast Lens Israel Cheat Sheet.
 // After the Israel Police History & Heritage Branch map ("Israel Police on October 7th, 2023").
 // Geography from OpenStreetMap (Dec 2026): Gaza border (Nominatim), places (Nominatim), built-up areas in Israel
-// (landuse, osm-builtup.json) and in Gaza (building density, osm-gaza-urban.json). Coast: Natural Earth 1:10m.
+// (landuse, osm-builtup.json) and in Gaza (built-up share of the OpenStreetMap street map, osm-gaza-raster.json -> osm-gaza-urban.json). Coast: Natural Earth 1:10m.
 // Labels are placed automatically so that none overlap; a label moved away from its point gets a thin leader line.
 // Output: SVG (render to PNG with map-oct7-render.py).
 const fs = require('fs');
@@ -101,7 +101,7 @@ const fenceS = (lo, la) => { const t = toXY(lo, la); let best = null;
     const u = Math.max(0, Math.min(1, ((t[0] - a[0]) * dx + (t[1] - a[1]) * dy) / L2)); const d = Math.hypot(a[0] + u * dx - t[0], a[1] + u * dy - t[1]);
     if (!best || d < best.d) best = { d, s: CUM[i - 1] + u * Math.sqrt(L2) }; } return best.s; };
 // from inside Gaza across the fence to a target. along: km to slide the crossing point (+ = north); depth: km inside Gaza.
-const fr = (w, tgt, along = 0, depth = 2.0) => {
+const fr = (w, tgt, along = 0, depth = 2.0) => { depth = Math.min(0.75, depth * 0.35);                 // start just inside Gaza
   const s = fenceS(...tgt) - along, F = fenceAt(s), a = fenceAt(s - 0.3), b = fenceAt(s + 0.3), T = toXY(...tgt);
   let nx = -(a[1] - b[1]), ny = a[0] - b[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
   if (nx * (F[0] - T[0]) + ny * (F[1] - T[1]) < 0) { nx = -nx; ny = -ny; }                 // point into Gaza
@@ -161,7 +161,7 @@ const routes = [
 const out = [];
 const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" ${Object.entries(o).map(([k, v]) => `${k}="${v}"`).join(' ')}>${s}</text>`;
 const HALO = 'paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"';
-const SW = { 3: 11, 2: 6.2, 1: 3.2 }, HL = 22, HW = 12;                        // line widths; one arrowhead size for all
+const SW = { 3: 10.45, 2: 5.9, 1: 3.05 }, HL = 22, HW = 12;                        // line widths; one arrowhead size for all
 function arrowPath(w, q) {
   const a = q[q.length - 2], b = q[q.length - 1]; const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
   const base = [b[0] - ux * HL, b[1] - uy * HL]; const q2 = q.slice(0, -1).concat([base]);
@@ -169,9 +169,8 @@ function arrowPath(w, q) {
   return { body: smoothXY(q2), head };
 }
 const drawArrow = (w, q) => { const { body, head } = arrowPath(w, q);
-  return `<path d="${body}" fill="none" stroke="#FFFFFF" stroke-width="${SW[w] + 4}" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>` +
-    `<path d="${body}" fill="none" stroke="${C.red}" stroke-width="${SW[w]}" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="${head}" fill="${C.red}" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>`; };
+  return `<path d="${body}" fill="none" stroke="${C.red}" stroke-width="${SW[w]}" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="${head}" fill="${C.red}"/>`; };
 const swords = (x, y, s = 1, halo = true) => {                                  // police battle: crossed swords
   const g = (c, w) => `<g stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none">` +
     `<path d="M-9,-9L9,9M9,-9L-9,9"/><path d="M-9.5,2.5L-2.5,9.5M9.5,2.5L2.5,9.5"/></g>`;
@@ -186,7 +185,7 @@ const baseMark = (x, y, s = 1) => `<rect x="${x - 10 * s}" y="${y - 10 * s}" wid
 out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
 out.push(`<defs><style>.cn{font-family:Roboto;font-stretch:75%;}.os{font-family:'Open Sans';}.lo{font-family:Lora;font-style:italic;}</style>
 <clipPath id="cl"><rect width="${W}" height="${H}"/></clipPath>
-<pattern id="gz" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="${C.gaza}"/><rect width="1.4" height="10" fill="#D8D9D0"/></pattern>
+<pattern id="gz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="12" height="12" fill="#FFFFFF"/><rect width="1.6" height="12" fill="#D3D4CB"/></pattern>
 </defs><g clip-path="url(#cl)">`);
 out.push(`<rect width="${W}" height="${H}" fill="${C.isr}"/>`);
 out.push(`<path d="${line([...rafahBorder, [34.150, 31.283], [34.047, 31.2292], [34.0, 31.15], [34.0, 31.10], [34.262, 31.10], [34.2675, 31.2201]])}Z" fill="${C.egypt}"/>`);
@@ -197,7 +196,7 @@ out.push(`<g fill="${C.urban}" stroke="${C.urbanEdge}" stroke-width="1" stroke-l
   builtupIL.map(([k, r]) => `<path d="${line(r)}Z"${k === 'ind' || k === 'com' || k === 'ret' ? ' fill="#DDDED6"' : ''}/>`).join('') + `</g>`);
 out.push(`<path d="${urbanGZ.map(rings => rings.map(r => line(r) + 'Z').join('')).join('')}" fill="${C.urban}" fill-rule="evenodd" stroke="${C.urbanEdge}" stroke-width="1"/>`);
 // borders: the Gaza fence dotted, the Egypt border solid
-out.push(`<path d="${line(fence)}" fill="none" stroke="${C.ink}" stroke-width="5.5" stroke-dasharray="0 11" stroke-linecap="round" stroke-linejoin="round"/>`);
+out.push(`<path d="${line(fence)}" fill="none" stroke="${C.ink}" stroke-width="4" stroke-dasharray="16 9" stroke-linejoin="round"/>`);
 out.push(`<path d="${line([...rafahBorder].reverse().concat([[34.262, 31.150]]))}" fill="none" stroke="${C.grey}" stroke-width="2.4"/>`);
 out.push(`<path d="${smooth(coast)}" fill="none" stroke="#9FB9C2" stroke-width="2"/>`);
 for (const k in roads) out.push(`<path d="${smooth(roads[k])}" fill="none" stroke="${C.road}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`);
@@ -205,7 +204,7 @@ for (const [n, lo, la] of shields) { const [x, y] = P(lo, la); const w = n.lengt
   out.push(`<rect x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="5" fill="#FFFFFF" stroke="${C.grey}" stroke-width="1.6"/>`);
   out.push(T(x, y + 7.5, n, { class: 'cn', 'font-size': 20, 'font-weight': 700, fill: C.muted, 'text-anchor': 'middle' })); }
 { const [x, y] = P(34.330, 31.392);
-  out.push(`<text x="${x}" y="${y}" class="cn" font-size="120" font-weight="800" letter-spacing="34" fill="#B5B8AD" fill-opacity=".55" text-anchor="middle" transform="rotate(-46 ${x} ${y})">GAZA STRIP</text>`); }
+  out.push(`<text x="${x}" y="${y}" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle" transform="rotate(-46 ${x} ${y})" ${HALO}>GAZA STRIP</text>`); }
 { const [x, y] = P(34.262, 31.468); out.push(`<text x="${x}" y="${y}" class="lo" font-size="44" fill="${C.seaInk}" text-anchor="middle" transform="rotate(-47 ${x} ${y})">Mediterranean Sea</text>`); }
 { const [x, y] = P(34.155, 31.185); out.push(T(x, y, 'EGYPT', { class: 'cn', 'font-size': 52, 'font-weight': 800, 'letter-spacing': 6, fill: '#A6A99F', 'text-anchor': 'middle' })); }
 { const [x, y] = P(34.645, 31.215); out.push(T(x, y, 'ISRAEL', { class: 'cn', 'font-size': 84, 'font-weight': 800, 'letter-spacing': 10, fill: C.ink, 'text-anchor': 'middle' })); }
@@ -336,7 +335,7 @@ out.push(...labelsOut);
   row((x, yy) => baseMark(x, yy, 0.9), 'IDF base attacked');
   row((x, yy) => swords(x, yy, 1, false), 'Police battle with terrorists');
   row((x, yy) => `<rect x="${x - 22}" y="${yy - 9}" width="44" height="18" rx="3" fill="${C.urban}" stroke="${C.urbanEdge}"/>`, 'Built-up area');
-  row((x, yy) => `<path d="M${x - 26},${yy}L${x + 26},${yy}" stroke="${C.ink}" stroke-width="5.5" stroke-dasharray="0 11" stroke-linecap="round"/>`, 'Gaza border fence');
+  row((x, yy) => `<path d="M${x - 26},${yy}L${x + 26},${yy}" stroke="${C.ink}" stroke-width="4" stroke-dasharray="16 9"/>`, 'Gaza border fence');
 }
 // scale + north
 { const x0 = 70, y0 = H - 70, L = 5 * kmPx;
