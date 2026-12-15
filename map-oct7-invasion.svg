@@ -29,7 +29,7 @@
 <rect x="1135.2" y="1909.9" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
 <text x="1162.7" y="1930.4" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">234</text>
 <text x="645.1" y="958.5" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle">GAZA</text><text x="645.1" y="1042.5" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle">STRIP</text>
-<text x="193.7" y="1043.5" class="lo" font-size="44" fill="#5E7F8A" text-anchor="middle" transform="rotate(-47 193.7 1043.5)">Mediterranean Sea</text>
+<text x="656.8" y="541.5" class="lo" font-size="44" fill="#5E7F8A" text-anchor="middle" transform="rotate(-47 656.8 541.5)">Mediterranean Sea</text>
 <text x="-265.5" y="2195.9" class="cn" font-size="52" font-weight="800" letter-spacing="6" fill="#A6A99F" text-anchor="middle">EGYPT</text>
 <text x="1279.6" y="1790.9" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#1C1E19" text-anchor="middle">ISRAEL</text>
 <path d="M1093.8,246.8C1097.5,249.5 1110.5,257.4 1116,262.8C1121.5,268.2 1125.1,276.2 1126.9378882119206,278.9016980973766" fill="none" stroke="#C62F2F" stroke-width="5.9" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="8 5"/><path d="M1139.3,297.1L1136.9,272.2L1117.0,285.6Z" fill="#C62F2F"/>
@@ -334,28 +334,29 @@
 <text x="94" y="182" class="cn" font-size="60" font-weight="800" fill="#1C1E19">Hamas Invasion</text>
 <text x="94" y="244" class="cn" font-size="60" font-weight="800" fill="#1C1E19">&amp; Massacres</text>
 <text x="94" y="290" class="os" font-size="23" fill="#33352F"><tspan font-weight="700">~5,600</tspan> invaders, in <tspan font-weight="700">3</tspan> waves, breach the border at</text>
-<text x="94" y="324" class="os" font-size="23" fill="#33352F"><tspan font-weight="700">114</tspan> locations. <tspan font-weight="700">82%</tspan> of victims listed on the map.</text>
-<line x1="94" x2="626" y1="352" y2="352" stroke="#1C1E19" stroke-width="2"/>
-<path d="M94,394C100.3,394.0 125.7,394.0 132,394" fill="none" stroke="#C62F2F" stroke-width="10.45" stroke-linecap="butt" stroke-linejoin="round"/><path d="M154,394L132.0,382.0L132.0,406.0Z" fill="#C62F2F"/>
-<text x="172" y="403" class="os" font-size="24" fill="#33352F">Attack routes — <tspan font-weight="700">hundreds</tspan></text>
-<path d="M94,440C100.3,440.0 125.7,440.0 132,440" fill="none" stroke="#C62F2F" stroke-width="5.9" stroke-linecap="butt" stroke-linejoin="round"/><path d="M154,440L132.0,428.0L132.0,452.0Z" fill="#C62F2F"/>
-<text x="172" y="449" class="os" font-size="24" fill="#33352F"><tspan font-weight="700">Dozens</tspan></text>
-<path d="M94,486C100.3,486.0 125.7,486.0 132,486" fill="none" stroke="#C62F2F" stroke-width="5.9" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="8 5"/><path d="M154,486L132.0,474.0L132.0,498.0Z" fill="#C62F2F"/>
-<text x="172" y="495" class="os" font-size="24" fill="#33352F"><tspan font-weight="700">A few</tspan></text>
-<circle cx="124" cy="532" r="8.5" fill="#1C1E19"/>
-<text x="172" y="541" class="os" font-size="24" fill="#33352F">Community attacked</text>
-<circle cx="124" cy="578" r="5" fill="#fff" stroke="#9A9D94" stroke-width="2.2"/>
-<text x="172" y="587" class="os" font-size="24" fill="#33352F">Other community</text>
-<g transform="translate(124,624) scale(0.9)"><path d="M0.0,-17.0L2.4,-6.6L9.0,-10.7L6.1,-3.5L16.7,-3.0L6.9,1.2L12.1,7.0L4.5,5.4L5.8,16.0L0.0,7.0L-4.8,13.2L-4.5,5.4L-14.7,8.5L-6.9,1.2L-13.8,-2.4L-6.1,-3.5L-10.9,-13.0L-2.4,-6.6Z" fill="#C62F2F"/></g>
-<text x="172" y="633" class="os" font-size="24" fill="#33352F">Site attacked</text>
-<rect x="115" y="661" width="18" height="18" rx="2" fill="#1C1E19" transform="rotate(45 124 670)"/>
-<text x="172" y="679" class="os" font-size="24" fill="#33352F">IDF base attacked</text>
-<g transform="translate(124,716) scale(1)"><g stroke="#1C1E19" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M-9,-9L9,9M9,-9L-9,9"/><path d="M-9.5,2.5L-2.5,9.5M9.5,2.5L2.5,9.5"/></g></g>
-<text x="172" y="725" class="os" font-size="24" fill="#33352F">Police battle with terrorists</text>
-<rect x="102" y="753" width="44" height="18" rx="3" fill="#D3D4CB" stroke="#FFFFFF" stroke-width="2.5"/>
-<text x="172" y="771" class="os" font-size="24" fill="#33352F">Built-up area</text>
-<path d="M98,808L150,808" stroke="#1C1E19" stroke-width="5.2" stroke-dasharray="8 5"/>
-<text x="172" y="817" class="os" font-size="24" fill="#33352F">Gaza border fence</text>
+<text x="94" y="324" class="os" font-size="23" fill="#33352F"><tspan font-weight="700">114</tspan> locations. <tspan font-weight="700">1,200</tspan> killed, <tspan font-weight="700">251</tspan> abducted into Gaza.</text>
+<text x="94" y="358" class="os" font-size="23" fill="#33352F"><tspan font-weight="700">82%</tspan> of victims listed on the map.</text>
+<line x1="94" x2="626" y1="386" y2="386" stroke="#1C1E19" stroke-width="2"/>
+<path d="M94,428C100.3,428.0 125.7,428.0 132,428" fill="none" stroke="#C62F2F" stroke-width="10.45" stroke-linecap="butt" stroke-linejoin="round"/><path d="M154,428L132.0,416.0L132.0,440.0Z" fill="#C62F2F"/>
+<text x="172" y="437" class="os" font-size="24" fill="#33352F">Attack routes — <tspan font-weight="700">hundreds</tspan></text>
+<path d="M94,474C100.3,474.0 125.7,474.0 132,474" fill="none" stroke="#C62F2F" stroke-width="5.9" stroke-linecap="butt" stroke-linejoin="round"/><path d="M154,474L132.0,462.0L132.0,486.0Z" fill="#C62F2F"/>
+<text x="172" y="483" class="os" font-size="24" fill="#33352F"><tspan font-weight="700">Dozens</tspan></text>
+<path d="M94,520C100.3,520.0 125.7,520.0 132,520" fill="none" stroke="#C62F2F" stroke-width="5.9" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="8 5"/><path d="M154,520L132.0,508.0L132.0,532.0Z" fill="#C62F2F"/>
+<text x="172" y="529" class="os" font-size="24" fill="#33352F"><tspan font-weight="700">A few</tspan></text>
+<circle cx="124" cy="566" r="8.5" fill="#1C1E19"/>
+<text x="172" y="575" class="os" font-size="24" fill="#33352F">Community attacked</text>
+<circle cx="124" cy="612" r="5" fill="#fff" stroke="#9A9D94" stroke-width="2.2"/>
+<text x="172" y="621" class="os" font-size="24" fill="#33352F">Other community</text>
+<g transform="translate(124,658) scale(0.9)"><path d="M0.0,-17.0L2.4,-6.6L9.0,-10.7L6.1,-3.5L16.7,-3.0L6.9,1.2L12.1,7.0L4.5,5.4L5.8,16.0L0.0,7.0L-4.8,13.2L-4.5,5.4L-14.7,8.5L-6.9,1.2L-13.8,-2.4L-6.1,-3.5L-10.9,-13.0L-2.4,-6.6Z" fill="#C62F2F"/></g>
+<text x="172" y="667" class="os" font-size="24" fill="#33352F">Site attacked</text>
+<rect x="115" y="695" width="18" height="18" rx="2" fill="#1C1E19" transform="rotate(45 124 704)"/>
+<text x="172" y="713" class="os" font-size="24" fill="#33352F">IDF base attacked</text>
+<g transform="translate(124,750) scale(1)"><g stroke="#1C1E19" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M-9,-9L9,9M9,-9L-9,9"/><path d="M-9.5,2.5L-2.5,9.5M9.5,2.5L2.5,9.5"/></g></g>
+<text x="172" y="759" class="os" font-size="24" fill="#33352F">Police battle with terrorists</text>
+<rect x="102" y="787" width="44" height="18" rx="3" fill="#D3D4CB" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="172" y="805" class="os" font-size="24" fill="#33352F">Built-up area</text>
+<path d="M98,842L150,842" stroke="#1C1E19" stroke-width="5.2" stroke-dasharray="8 5"/>
+<text x="172" y="851" class="os" font-size="24" fill="#33352F">Gaza border fence</text>
 <text x="92.0" y="1872.0" class="os" font-size="21" font-weight="600" fill="#8A8D83" text-anchor="middle" transform="rotate(72.8 92.0 1872.0)">Egyptian Border</text>
 <rect x="94" y="2231" width="204.4999999999999" height="9" fill="#1C1E19"/><rect x="134.89999999999998" y="2231" width="40.89999999999998" height="9" fill="#fff"/><rect x="216.69999999999993" y="2231" width="40.89999999999998" height="9" fill="#fff"/><rect x="94" y="2231" width="204.4999999999999" height="9" fill="none" stroke="#1C1E19" stroke-width="2"/>
 <text x="94" y="2219" class="cn" font-size="24" font-weight="700" fill="#1C1E19">0</text>
