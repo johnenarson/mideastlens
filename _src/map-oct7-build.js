@@ -355,7 +355,7 @@ out.push(...labelsOut);
   const mx = (ax + bx) / 2 + nx_ * 28, my = (ay + by) / 2 + ny_ * 28;
   out.push(`<text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" class="os" font-size="21" font-weight="600" fill="#8A8D83" text-anchor="middle" transform="rotate(${ang.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)})">Egyptian Border</text>`); }
 // scale + north
-{ const x0 = 94, y0 = H - 94 - 9, L = 5 * kmPx;   // margins match the title's 94
+{ const x0 = 94, y0 = H - 56 - 9, L = 5 * kmPx;   // margins match the title's 94
   out.push(`<rect x="${x0}" y="${y0}" width="${L}" height="9" fill="${C.ink}"/><rect x="${x0 + L / 5}" y="${y0}" width="${L / 5}" height="9" fill="#fff"/><rect x="${x0 + 3 * L / 5}" y="${y0}" width="${L / 5}" height="9" fill="#fff"/><rect x="${x0}" y="${y0}" width="${L}" height="9" fill="none" stroke="${C.ink}" stroke-width="2"/>`);
   out.push(T(x0, y0 - 12, '0', { class: 'cn', 'font-size': 24, 'font-weight': 700, fill: C.ink }));
   out.push(T(x0 + L, y0 - 12, '5 km', { class: 'cn', 'font-size': 24, 'font-weight': 700, fill: C.ink, 'text-anchor': 'middle' }));
@@ -365,7 +365,7 @@ out.push(...labelsOut);
 // locator inset, bottom right: where this map sits in Israel
 { const topo = require('topojson-client'); const world = require('world-atlas/countries-10m.json');
   const geoms = world.objects.countries.geometries; const feats = topo.feature(world, world.objects.countries).features;
-  const iw = 250, ih = 390, ix = W - iw - 94, iy = H - ih - 94;
+  const iw = 250, ih = 390, ix = W - iw - 94, iy = H - ih - 56;
   const ibox = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[33.95, 33.40], [36.05, 30.25]] } };
   const ip = d3.geoMercator().fitExtent([[ix, iy], [ix + iw, iy + ih]], ibox); const ipath = d3.geoPath(ip);
   let isr = topo.merge(world, geoms.filter(g => ['Israel', 'Palestine'].includes(g.properties.name)));
