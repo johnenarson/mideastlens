@@ -68,7 +68,7 @@ const places = [
   ['Mivtachim', 34.4073, 31.2418, 'a'], ['Nir Yitzhak', 34.3578, 31.2379, 'a', '6 civil defense members|killed · 5 abducted'], ['Sufa', 34.3426, 31.2365, 'a'], ['Holit', 34.3265, 31.2319, 'a', '13 residents + 3 soldiers killed · 6 abducted'],
   ['Kerem Shalom', 34.2840, 31.2277, 'a', '6 defenders killed'], ['Pri Gan', 34.3529, 31.2229, 'a'], ['Yated', 34.3274, 31.2060, 'a'],
   ['Ofakim', 34.6195, 31.3100, 'A', '33 killed'],
-  ['Shuva', 34.5454, 31.4500, 'o'], ['Tkuma', 34.5776, 31.4486, 'o'], ['Netivot', 34.5875, 31.4230, 'O'], ['Yoshivia', 34.6091, 31.4435, 'o'], ['Mabu’im', 34.6548, 31.4493, 'o'], ['Shokeda', 34.5247, 31.4222, 'o'], ['Dorot', 34.6453, 31.5064, 'o'], ['Ariel Sharon’s|farm', 34.6336, 31.5118, 'o'], ['Talmei Bilu', 34.6455, 31.4377, 'o'], ['Eshbol', 34.6664, 31.4475, 'o'], ['Zru’a', 34.6235, 31.4594, 'o'], ['Shavei Darom', 34.6358, 31.4656, 'o'],
+  ['Shuva', 34.5454, 31.4500, 'o'], ['Tkuma', 34.5776, 31.4486, 'o'], ['Netivot', 34.5875, 31.4230, 'O'], ['Yoshivia', 34.6091, 31.4435, 'o'], ['Mabu’im', 34.6548, 31.4493, 'o'], ['Shokeda', 34.5247, 31.4222, 'o'], ['Dorot', 34.6453, 31.5064, 'o'], ['Ariel Sharon’s|farm & grave', 34.6336, 31.5118, 'o'], ['Talmei Bilu', 34.6455, 31.4377, 'o'], ['Eshbol', 34.6664, 31.4475, 'o'], ['Zru’a', 34.6235, 31.4594, 'o'], ['Shavei Darom', 34.6358, 31.4656, 'o'],
   ['Sharsheret', 34.6041, 31.4046, 'o'], ['Melilot', 34.5959, 31.3900, 'o'], ['Urim', 34.5220, 31.3042, 'o'], ['Patish', 34.5603, 31.3274, 'o'],
   ['Gilat', 34.6517, 31.3292, 'o'], ['Yesha', 34.4033, 31.2464, 'o'], ['Amioz', 34.4140, 31.2483, 'o'], ['Ohad', 34.4305, 31.2377, 'o'],
   ['Sde Nitzan', 34.4174, 31.2285, 'o'], ['Gvulot', 34.4652, 31.2111, 'o'], ['Tze’elim', 34.5335, 31.2056, 'o'], ['Sde Avraham', 34.3358, 31.2121, 'o'],
@@ -257,7 +257,7 @@ const FIX = {
   'Sderot': [22, 6, 'start'], 'Nir Am': [-14, -16, 'end'], 'Black Arrow Jct.': [-44, -78, 'end', 2], 'Mefalsim': [0, 40, 'middle'],
   'Sha’ar HaNegev Jct.': [22, 70, 'start', 1], 'Gevim': [18, -4, 'start'], 'Kfar Aza': [18, -2, 'start'], 'Sa’ad': [16, 24, 'start'],
   'Nahal Oz': process.env.NOTES !== '0' ? [132, 170, 'start'] : [-14, -14, 'end'], 'Alumim': [0, 42, 'middle'], 'Be’eri': [44, 58, 'start'], 'Netivot': [16, 9, 'start'],
-  'Nova Festival': [84, 18, 'start'], 'Kissufim': [16, -50, 'start'], 'Mabu’im': [0, -16, 'middle'], 'Eshbol': [-4, 28, 'middle'], 'Shokeda': [-24, -12, 'middle'], 'Ariel Sharon’s|farm': [26, -70, 'start', 1], 'Re’im': [-44, 46, 'start'], 'Ein HaShlosha': [24, -20, 'start'], 'Psyduck Festival': [20, 21, 'start'],
+  'Nova Festival': [84, 18, 'start'], 'Kissufim': [16, -50, 'start'], 'Mabu’im': [0, -16, 'middle'], 'Eshbol': [-4, 28, 'middle'], 'Shokeda': [-24, -12, 'middle'], 'Ariel Sharon’s|farm & grave': [26, -70, 'start', 1], 'Re’im': [-44, 46, 'start'], 'Ein HaShlosha': [24, -20, 'start'], 'Psyduck Festival': [20, 21, 'start'],
   'Nirim': [16, 8, 'start'], 'Nir Oz': [16, -6, 'start'], 'Magen': [16, 10, 'start'], 'Mivtachim': [60, 100, 'start'], 'Pri Gan': [16, 6, 'start'],
   'Nir Yitzhak': [14, -10, 'start'], 'Sufa': [0, 38, 'middle'], 'Holit': [46, 72, 'start'], 'Kerem Shalom': [16, 86, 'middle'], 'Yated': [16, 8, 'start'],
 };
