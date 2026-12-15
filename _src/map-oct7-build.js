@@ -174,12 +174,12 @@ const drawArrow = (w, q) => { const { body, head } = arrowPath(w, q);
 const swords = (x, y, s = 1, halo = true) => {                                  // police battle: crossed swords
   const g = (c, w) => `<g stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none">` +
     `<path d="M-9,-9L9,9M9,-9L-9,9"/><path d="M-9.5,2.5L-2.5,9.5M9.5,2.5L2.5,9.5"/></g>`;
-  return `<g transform="translate(${x},${y}) scale(${s})">${halo ? g('#FFFFFF', 7) : ''}${g(C.oliveD, 3.2)}</g>`; };
+  return `<g transform="translate(${x},${y}) scale(${s})">${halo ? g('#FFFFFF', 7) : ''}${g(C.ink, 3.2)}</g>`; };
 const blast = (x, y, s = 1.3) => { let d = '';                                        // site attacked: explosion
   const n = 9; for (let i = 0; i < n * 2; i++) { const r = i % 2 ? 7 : (i % 4 === 0 ? 17 : 14); const a = -Math.PI / 2 + i * Math.PI / n;
     d += (i ? 'L' : 'M') + (r * Math.cos(a)).toFixed(1) + ',' + (r * Math.sin(a)).toFixed(1); }
   return `<g transform="translate(${x},${y}) scale(${s})"><path d="${d}Z" fill="${C.red}" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/></g>`; };
-const baseMark = (x, y, s = 1) => `<rect x="${x - 10 * s}" y="${y - 10 * s}" width="${20 * s}" height="${20 * s}" rx="2" fill="${C.oliveD}" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(45 ${x} ${y})"/>`;
+const baseMark = (x, y, s = 1) => `<rect x="${x - 10 * s}" y="${y - 10 * s}" width="${20 * s}" height="${20 * s}" rx="2" fill="${C.ink}" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(45 ${x} ${y})"/>`;
 
 // ---------------- base layers ----------------
 out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
