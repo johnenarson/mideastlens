@@ -18,18 +18,6 @@
 <path d="M1427.3,719.5C1413.0,727.1 1368.9,748.5 1341.7,765.2C1314.5,781.9 1284.0,797.9 1263.9,819.9C1243.8,841.9 1243.8,867.1 1221.1,897.5C1198.4,927.9 1154.3,968.3 1127.7,1002.5C1101.1,1036.7 1086.2,1069.4 1061.5,1102.8C1036.8,1136.2 1001.8,1176.5 979.8,1203.1C957.8,1229.7 947.4,1229.7 929.2,1262.4C911.0,1295.1 887.0,1353.5 870.8,1399.1C854.6,1444.7 842.3,1491.8 831.9,1535.8C821.5,1579.8 820.8,1619.4 808.5,1663.4C796.2,1707.4 781.4,1760.5 758,1800C734.6,1839.5 706.0,1875.9 668.4,1900.2C630.8,1924.5 580.8,1933.6 532.2,1945.7C483.6,1957.8 418.1,1962.4 376.6,1973C335.1,1983.6 298.8,2003.3 283.2,2009.4" fill="none" stroke="#D2D3CB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M1166.6,1663.4C1165.9,1687.7 1162.0,1754.5 1162.7,1809.1C1163.4,1863.7 1165.3,1930.5 1170.5,1991.2C1175.7,2051.9 1186.7,2120.1 1193.8,2173.2C1200.9,2226.3 1210.0,2286.9 1213.3,2309.6" fill="none" stroke="#D2D3CB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M808.5,1663.4C833.8,1663.4 900.6,1663.4 960.3,1663.4C1020.0,1663.4 1101.7,1667.2 1166.6,1663.4C1231.5,1659.6 1291.8,1646.7 1349.5,1640.6C1407.2,1634.5 1485.7,1629.2 1512.9,1626.9" fill="none" stroke="#D2D3CB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1319.4" y="153.9" width="29" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
-<text x="1333.9" y="174.4" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">4</text>
-<rect x="1569.8" y="1604.8" width="42" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
-<text x="1590.8" y="1625.3" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">34</text>
-<rect x="806.3" y="1577.5" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
-<text x="833.8" y="1598" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">232</text>
-<rect x="1795.5" y="1377" width="42" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
-<text x="1816.5" y="1397.5" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">25</text>
-<rect x="1135.2" y="1909.9" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
-<text x="1162.7" y="1930.4" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">234</text>
-<rect x="1002.9000000000001" y="1624" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
-<text x="1030.4" y="1644.5" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">241</text>
 <text x="645.1" y="958.5" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle">GAZA</text><text x="645.1" y="1042.5" class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle">STRIP</text>
 <text x="695.7" y="568.9" class="lo" font-size="44" fill="#5E7F8A" text-anchor="middle" transform="rotate(-47 695.7 568.9)">Mediterranean Sea</text>
 <text x="-265.5" y="2195.9" class="cn" font-size="52" font-weight="800" letter-spacing="6" fill="#A6A99F" text-anchor="middle">EGYPT</text>
@@ -106,6 +94,18 @@
 <path d="M1042.4,1106.4C1047.2,1114.9 1073.9,1137.6 1071.2,1157.5C1068.5,1177.4 1044.4,1208.7 1026.5,1225.9C1008.6,1243.1 974.4,1255.0 964.0103494443281,1260.777944496189" fill="none" stroke="#C62F2F" stroke-width="10.45" stroke-linecap="butt" stroke-linejoin="round"/><path d="M944.8,1271.5L969.9,1271.3L958.2,1250.3Z" fill="#C62F2F"/>
 <path d="M548.9,1613.2C554.0,1612.5 567.1,1609.1 579.4,1609.1C591.7,1609.1 608.2,1611.9 622.5,1613.3C636.8,1614.7 658.1,1616.8 665.2071778166564,1617.5310516722384" fill="none" stroke="#C62F2F" stroke-width="10.45" stroke-linecap="butt" stroke-linejoin="round"/><path d="M687.1,1619.7L666.4,1605.6L664.0,1629.5Z" fill="#C62F2F"/>
 <path d="M551.6,1644.8C556.6,1646.0 569.5,1652.1 581.5,1652.1C593.5,1652.1 609.8,1647.1 623.8,1644.6C637.8,1642.1 658.5,1638.4 665.4423819110725,1637.166209864216" fill="none" stroke="#C62F2F" stroke-width="10.45" stroke-linecap="butt" stroke-linejoin="round"/><path d="M687.1,1633.3L663.3,1625.4L667.6,1649.0Z" fill="#C62F2F"/>
+<rect x="1319.4" y="153.9" width="29" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
+<text x="1333.9" y="174.4" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">4</text>
+<rect x="1569.8" y="1604.8" width="42" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
+<text x="1590.8" y="1625.3" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">34</text>
+<rect x="806.3" y="1577.5" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
+<text x="833.8" y="1598" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">232</text>
+<rect x="1795.5" y="1377" width="42" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
+<text x="1816.5" y="1397.5" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">25</text>
+<rect x="1135.2" y="1909.9" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
+<text x="1162.7" y="1930.4" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">234</text>
+<rect x="1002.9000000000001" y="1650.4" width="55" height="26" rx="5" fill="#FFFFFF" stroke="#9A9D94" stroke-width="1.6"/>
+<text x="1030.4" y="1670.9" class="cn" font-size="20" font-weight="700" fill="#74776C" text-anchor="middle">241</text>
 <rect x="1129.3" y="287.1" width="20" height="20" rx="2" fill="#1C1E19" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(45 1139.3 297.1)"/>
 <rect x="1119.6" y="337.4" width="20" height="20" rx="2" fill="#1C1E19" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(45 1129.6 347.4)"/>
 <rect x="1269.4" y="508.6" width="20" height="20" rx="2" fill="#1C1E19" stroke="#FFFFFF" stroke-width="2.5" transform="rotate(45 1279.4 518.6)"/>
@@ -259,8 +259,10 @@
 <text x="1055.2" y="1233.5" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="#1C1E19">NOVA FESTIVAL</text>
 <text x="1055.2" y="1252.0" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">344 + 34 defenders killed</text>
 <text x="1055.2" y="1270.5" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">44 abducted</text>
-<text x="699.6" y="1366.4" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Kissufim</text>
-<text x="699.6" y="1384.9" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">17 civilians + 27 soldiers killed</text>
+<text x="701.6" y="1284.4" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">17 civilians</text>
+<text x="701.6" y="1302.9" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">27 soldiers</text>
+<text x="701.6" y="1321.4" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">killed</text>
+<text x="701.6" y="1351.6" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Kissufim</text>
 <text x="1224.7" y="834.8" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Kfar Aza</text>
 <text x="1224.7" y="853.3" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">64 residents killed</text>
 <text x="1224.7" y="871.8" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">19 abducted</text>
@@ -283,8 +285,8 @@
 <text x="1246.8" y="445.7" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">17 killed</text>
 <text x="1472.7" y="643.4" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="36" font-weight="800" fill="#1C1E19">Sderot</text>
 <text x="1472.7" y="661.9" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">53 killed</text>
-<text x="758.6" y="1478.0" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="#1C1E19">PSYDUCK FESTIVAL</text>
-<text x="758.6" y="1496.5" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">17 killed</text>
+<text x="758.6" y="1483.0" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="#1C1E19">PSYDUCK FESTIVAL</text>
+<text x="758.6" y="1501.5" text-anchor="start"  class="os" font-size="16.5" font-weight="600" fill="#C62F2F">17 killed</text>
 <text x="1352.3" y="490.4" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Erez</text>
 <text x="1377.5" y="656.5" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Nir Am</text>
 <text x="1481.1" y="726.0" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" class="cn" font-size="27" font-weight="800" fill="#1C1E19">Gevim</text>

@@ -51,7 +51,7 @@ const roads = {
   '241': [[34.431, 31.302], [34.470, 31.302], [34.523, 31.302], [34.570, 31.307], [34.612, 31.310]],
   '234': [[34.523, 31.302], [34.522, 31.270], [34.524, 31.230], [34.530, 31.190], [34.535, 31.160]],
 };
-const shields = [['4', 34.566, 31.630], ['34', 34.632, 31.312], ['232', 34.4375, 31.318], ['25', 34.690, 31.362], ['234', 34.522, 31.245], ['241', 34.488, 31.3078]];
+const shields = [['4', 34.566, 31.630], ['34', 34.632, 31.312], ['232', 34.4375, 31.318], ['25', 34.690, 31.362], ['234', 34.522, 31.245], ['241', 34.488, 31.302]];
 
 // ---------------- places ----------------
 // communities: [name, lon, lat, kind (a = attacked, o = other, A = attacked city, O = other city), casualty note ('|' = new line)]
@@ -61,7 +61,7 @@ const places = [
   ['Gevim', 34.5992, 31.5067, 'a'], ['Mefalsim', 34.5621, 31.5027, 'a'], ['Kfar Aza', 34.5333, 31.4833, 'a', '64 residents killed|19 abducted'],
   ['Yakhini', 34.6001, 31.4832, 'a'], ['Nahal Oz', 34.4982, 31.4724, 'a', 'Kibbutz: 15 killed,|8 abducted|Base: 53 soldiers killed,|10 abducted'], ['Sa’ad', 34.5338, 31.4700, 'a'],
   ['Alumim', 34.5137, 31.4521, 'a', '22 killed · 5 abducted'], ['Be’eri', 34.4911, 31.4242, 'a', '101 residents + 31 defenders|killed · 32 abducted'],
-  ['Re’im', 34.4596, 31.3851, 'a', '7 residents + 15 defenders|killed · 5 abducted'], ['Kissufim', 34.3994, 31.3742, 'a', '17 civilians + 27 soldiers killed'],
+  ['Re’im', 34.4596, 31.3851, 'a', '7 residents + 15 defenders|killed · 5 abducted'], ['Kissufim', 34.3994, 31.3742, 'a', '^17 civilians|27 soldiers|killed'],
   ['Ein HaShlosha', 34.4010, 31.3514, 'a', '3 residents + 1 civil defense|member killed'], ['Nirim', 34.3950, 31.3352, 'a', '5 residents + 10 soldiers|killed · 5 abducted'],
   ['Nir Oz', 34.4008, 31.3096, 'a', '47 killed · 76 abducted'], ['Magen', 34.4289, 31.2991, 'a'], ['Ein HaBesor', 34.4438, 31.2806, 'a'],
   ['Mivtachim', 34.4073, 31.2418, 'a'], ['Nir Yitzhak', 34.3578, 31.2379, 'a', '6 civil defense members|killed · 5 abducted'], ['Sufa', 34.3426, 31.2365, 'a'], ['Holit', 34.3265, 31.2319, 'a', '13 residents + 3 soldiers killed · 6 abducted'],
@@ -205,9 +205,6 @@ out.push(`<path d="${line(fence)}" fill="none" stroke="${C.ink}" stroke-width="5
 out.push(`<path d="${line([...rafahBorder].reverse().concat([[34.262, 31.150]]))}" fill="none" stroke="${C.ink}" stroke-width="5.5" stroke-linejoin="round"/>`);   // Egypt border
 out.push(`<path d="${smooth(coast)}" fill="none" stroke="#9FB9C2" stroke-width="2"/>`);
 for (const k in roads) out.push(`<path d="${smooth(roads[k])}" fill="none" stroke="${C.road}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`);
-for (const [n, lo, la] of shields) { const [x, y] = P(lo, la); const w = n.length * 13 + 16;
-  out.push(`<rect x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="5" fill="#FFFFFF" stroke="${C.grey}" stroke-width="1.6"/>`);
-  out.push(T(x, y + 7.5, n, { class: 'cn', 'font-size': 20, 'font-weight': 700, fill: C.muted, 'text-anchor': 'middle' })); }
 { const [x0, y0] = P(34.389, 31.454); const x = x0, y = y0 - 12;            // middle of the Strip                                               // GAZA STRIP: Israel-label style, grey, horizontal
   const st = 'class="cn" font-size="84" font-weight="800" letter-spacing="10" fill="#A6A99F" text-anchor="middle"';
   out.push(`<text x="${x}" y="${y}" ${st}>GAZA</text><text x="${x}" y="${y + 84}" ${st}>STRIP</text>`); }
@@ -218,6 +215,10 @@ for (const [n, lo, la] of shields) { const [x, y] = P(lo, la); const w = n.lengt
 // routes (thin first, so the heavy columns sit on top)
 const routeXY = routes.map(([w, ...pts]) => [w, pts.map(p => P(...p))]);
 for (const [w, q] of routeXY.slice().sort((a, b) => a[0] - b[0])) out.push(drawArrow(w, q));
+// road numbers on top of the routes
+for (const [n, lo, la] of shields) { const [x, y] = P(lo, la); const w = n.length * 13 + 16;
+  out.push(`<rect x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="5" fill="#FFFFFF" stroke="${C.grey}" stroke-width="1.6"/>`);
+  out.push(T(x, y + 7.5, n, { class: 'cn', 'font-size': 20, 'font-weight': 700, fill: C.muted, 'text-anchor': 'middle' })); }
 
 // ---------------- point symbols ----------------
 const marks = [];                                                                // obstacles for labels: [x, y, r]
@@ -250,7 +251,7 @@ const FIX = {
   'Sderot': [22, 6, 'start'], 'Nir Am': [-14, -16, 'end'], 'Black Arrow Jct.': [-44, -78, 'end', 2], 'Mefalsim': [0, 40, 'middle'],
   'Sha’ar HaNegev Jct.': [22, 70, 'start', 1], 'Gevim': [18, -4, 'start'], 'Kfar Aza': [18, -2, 'start'], 'Sa’ad': [16, 24, 'start'],
   'Nahal Oz': process.env.NOTES !== '0' ? [132, 170, 'start'] : [-14, -14, 'end'], 'Alumim': [0, 42, 'middle'], 'Be’eri': [58, 58, 'start'], 'Netivot': [16, 9, 'start'],
-  'Nova Festival': [96, 8, 'start'], 'Kissufim': [14, 32, 'start'], 'Re’im': [-8, 46, 'middle'], 'Ein HaShlosha': [24, -20, 'start'], 'Psyduck Festival': [24, 6, 'start'],
+  'Nova Festival': [96, 8, 'start'], 'Kissufim': [16, -50, 'start'], 'Re’im': [-8, 46, 'middle'], 'Ein HaShlosha': [24, -20, 'start'], 'Psyduck Festival': [24, 11, 'start'],
   'Nirim': [16, 8, 'start'], 'Nir Oz': [16, -6, 'start'], 'Magen': [16, 10, 'start'], 'Mivtachim': [60, 100, 'start'], 'Pri Gan': [16, 6, 'start'],
   'Nir Yitzhak': [14, -10, 'start'], 'Sufa': [0, 38, 'middle'], 'Holit': [46, 72, 'start'], 'Kerem Shalom': [16, 86, 'middle'], 'Yated': [16, 8, 'start'],
 };
@@ -267,7 +268,7 @@ function fixedLabel(x, y, ownR, lines, f) {
   let yy = by; lines.forEach((l, i) => { if (i) yy += lh[i]; labelsOut.push(`<text x="${tx.toFixed(1)}" y="${yy.toFixed(1)}" text-anchor="${anchor}" ${l.bare ? '' : HALO} ${l.attrs}>${esc(l.s)}</text>`); });
 }
 function label(x, y, ownR, lines, prefer = 'r', gazaLabel = false, maxGap = 999) {
-  const key = lines[0].s0 || lines[0].s; if (FIX[key]) return fixedLabel(x, y, ownR, lines, FIX[key]);
+  const hd = lines.find(l => !l.bare) || lines[0], key = hd.s0 || hd.s; if (FIX[key]) return fixedLabel(x, y, ownR, lines, FIX[key]);
   // lines: [{s, size, kind, attrs}] ; block width = max line width
   const lh = lines.map(l => l.size * 1.12), w = Math.max(...lines.map(l => textW(l.s, l.size, l.kind))), h = lh.reduce((a, b) => a + b, 0);
   const dirs = { r: [1, 0], l: [-1, 0], t: [0, -1], b: [0, 1], tr: [0.75, -0.75], br: [0.75, 0.75], tl: [-0.75, -0.75], bl: [-0.75, 0.75] };
@@ -314,11 +315,12 @@ const L_SITE = s => ({ s0: s, s: s.toUpperCase(), size: 22, kind: 'cnCaps', attr
 const L_BASE = s => ({ s, size: 22, kind: 'cn', attrs: `class="cn" font-size="22" font-weight="800" fill="${C.ink}"` });
 const L_GAZA = s => ({ s, size: 21, kind: 'os', attrs: `class="os" font-size="21" font-weight="600" fill="#8A8D83"` });
 const SHOW_NOTES = process.env.NOTES !== '0';                                   // casualty figures on the map: NOTES=0 to hide
-const notes = n => (SHOW_NOTES && n ? n.split('|').map(L_NOTE) : []);
+const notes = n => (SHOW_NOTES && n ? n.replace(/^\^/, '').split('|').map(L_NOTE) : []);
+const stack = (head, n) => (n && n[0] === '^' && SHOW_NOTES ? [...notes(n), head] : [head, ...notes(n)]);   // '^' = figures above the name
 const jobs = [];                                                                // [priority, fn]
 for (const [n, lo, la, k, note] of places) { const [x, y] = P(lo, la);
   const head = k === 'A' ? L_CITY(n) : k === 'a' ? L_ATT(n) : k === 'O' ? L_OCITY(n) : L_OTH(n);
-  jobs.push([FIX[n] ? -1 : note ? 0 : k === 'A' || k === 'a' ? 2 : 4, -(note || '').length, () => label(x, y, 10, [head, ...notes(note)], 'r', false, k === 'o' ? 70 : 999)]); }
+  jobs.push([FIX[n] ? -1 : note ? 0 : k === 'A' || k === 'a' ? 2 : 4, -(note || '').length, () => label(x, y, 10, stack(head, note), 'r', false, k === 'o' ? 70 : 999)]); }
 for (const [n, lo, la, note] of sites) { const [x, y] = P(lo, la); jobs.push([FIX[n] ? -1 : note ? 0 : 1, -(note || '').length, () => label(x, y, 20, [L_SITE(n), ...notes(note)], 'r')]); }
 for (const [lo, la, n, note] of bases) if (n) { const [x, y] = P(lo, la); jobs.push([0, -(note || '').length, () => label(x, y, 14, [L_BASE(n), ...notes(note)], 'r')]); }
 for (const [n, lo, la] of gazaPlaces) { const [x, y] = P(lo, la); jobs.push([5, 0, () => label(x, y, 6, [L_GAZA(n)], 'l', true)]); }
