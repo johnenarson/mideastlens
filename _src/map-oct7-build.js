@@ -347,9 +347,9 @@ out.push(...labelsOut);
 }
 // label along the Egypt border, on the Egyptian side, reading upward
 { const [ax, ay] = P(34.2675, 31.2201), [bx, by] = P(34.2400, 31.2959);
-  const ang = Math.atan2(by - ay, bx - ax) * 180 / Math.PI, len = Math.hypot(bx - ax, by - ay);
+  const ang = Math.atan2(by - ay, bx - ax) * 180 / Math.PI + 180, len = Math.hypot(bx - ax, by - ay);
   const nx_ = (by - ay) / len, ny_ = -(bx - ax) / len;          // unit normal pointing west (Egypt side)
-  const mx = (ax + bx) / 2 + nx_ * 12, my = (ay + by) / 2 + ny_ * 12;
+  const mx = (ax + bx) / 2 + nx_ * 28, my = (ay + by) / 2 + ny_ * 28;
   out.push(`<text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" class="os" font-size="21" font-weight="600" fill="#8A8D83" text-anchor="middle" transform="rotate(${ang.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)})">Egyptian Border</text>`); }
 // scale + north
 { const x0 = 70, y0 = H - 70, L = 5 * kmPx;

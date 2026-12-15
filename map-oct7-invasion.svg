@@ -355,7 +355,7 @@
 <text x="172" y="709" class="os" font-size="24" fill="#33352F">Built-up area</text>
 <path d="M98,746L150,746" stroke="#1C1E19" stroke-width="5.2" stroke-dasharray="8 5"/>
 <text x="172" y="755" class="os" font-size="24" fill="#33352F">Gaza border fence</text>
-<text x="107.3" y="1867.3" class="os" font-size="21" font-weight="600" fill="#8A8D83" text-anchor="middle" transform="rotate(-107.2 107.3 1867.3)">Egyptian Border</text>
+<text x="92.0" y="1872.0" class="os" font-size="21" font-weight="600" fill="#8A8D83" text-anchor="middle" transform="rotate(72.8 92.0 1872.0)">Egyptian Border</text>
 <rect x="70" y="2226" width="204.4999999999999" height="9" fill="#1C1E19"/><rect x="110.89999999999998" y="2226" width="40.89999999999998" height="9" fill="#fff"/><rect x="192.69999999999993" y="2226" width="40.89999999999998" height="9" fill="#fff"/><rect x="70" y="2226" width="204.4999999999999" height="9" fill="none" stroke="#1C1E19" stroke-width="2"/>
 <text x="70" y="2214" class="cn" font-size="24" font-weight="700" fill="#1C1E19">0</text>
 <text x="274.4999999999999" y="2214" class="cn" font-size="24" font-weight="700" fill="#1C1E19" text-anchor="middle">5 km</text>
