@@ -117,7 +117,7 @@ const off = (n, dlo, dla) => { const [a, b] = at(n); return [a + dlo, b + dla]; 
 const B = i => [bases[i][0], bases[i][1]];
 const routes = [
   // north: by sea, Zikim, Yad Mordechai, Netiv HaAsara
-  [2, [34.448, 31.566], [34.468, 31.590], [34.486, 31.606], at('Zikim Beach')], [1, at('Zikim Beach'), [34.510, 31.609], B(0)], [1, at('Zikim Beach'), [34.512, 31.614], at('Zikim')],
+  [2, [34.470, 31.580], [34.478, 31.596], [34.489, 31.607], at('Zikim Beach')], [1, at('Zikim Beach'), [34.510, 31.609], B(0)], [1, at('Zikim Beach'), [34.512, 31.614], at('Zikim')],
   fr(2, B(1), 0.3, 1.8), fr(2, B(14), 0.9, 1.8), fr(2, B(15), -0.2, 1.8), fr(2, at('Yad Mordechai'), 0.9, 1.8), fr(1, at('Netiv HaAsara'), 0.2, 1.6),
   // Erez Crossing and on to Erez, the base and Sderot
   fr(3, off('Erez Crossing', -0.001, -0.0005), 0.2, 1.8), fr(3, off('Erez Crossing', 0.001, -0.002), -0.5, 1.8),
