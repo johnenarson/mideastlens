@@ -85,7 +85,7 @@ const bases = [[34.5150, 31.6040], [34.5125, 31.5975], [34.5520, 31.5530], [34.4
   [34.3380, 31.2430], [34.2880, 31.2230], [34.2740, 31.2190], [34.5150, 31.3000],
   [34.5035, 31.6000], [34.5085, 31.5915], [34.5620, 31.5440], [34.5705, 31.5300], [34.2705, 31.2150]];   // 14-18: after the police map
 // police battlegrounds
-const police = [[34.5975, 31.5250], [34.5920, 31.5320], [34.5850, 31.5220], [34.5790, 31.5160], [34.5863, 31.5060], [34.5985, 31.5045], [34.6000, 31.4800],
+const police = [[34.5975, 31.5250], [34.5920, 31.5320], [34.5850, 31.5220], [34.5790, 31.5160], [34.5863, 31.5047], [34.5985, 31.5045], [34.6000, 31.4800],
   [34.5880, 31.4330], [34.5300, 31.4870], [34.4960, 31.4760], [34.5390, 31.4660], [34.5120, 31.4490], [34.5450, 31.4470], [34.4880, 31.4285],
   [34.4660, 31.4020], [34.4740, 31.4000], [34.4680, 31.3940], [34.4570, 31.3820], [34.5000, 31.3560], [34.4030, 31.3545], [34.3970, 31.3380],
   [34.4320, 31.3030], [34.4400, 31.2860], [34.5180, 31.3070], [34.5500, 31.3050], [34.6230, 31.3130], [34.4090, 31.2450], [34.4160, 31.2510],
@@ -245,7 +245,7 @@ const inGazaXY = (x, y) => { let c = false; for (let i = 0, j = GZXY.length - 1;
 // hand placements for the crowded border belt: [dx, dy of the first baseline, anchor]
 const FIX = {
   'Zikim Beach': [-14, -36, 'end'], 'Netiv HaAsara': [16, -6, 'start'], 'Erez Crossing': [104, 40, 'start'], 'Erez': [16, 6, 'start'],
-  'Sderot': [22, 6, 'start'], 'Nir Am': [-14, -16, 'end'], 'Black Arrow Jct.': [-44, -78, 'end', 1], 'Mefalsim': [0, 40, 'middle'],
+  'Sderot': [22, 6, 'start'], 'Nir Am': [-14, -16, 'end'], 'Black Arrow Jct.': [-44, -78, 'end', 2], 'Mefalsim': [0, 40, 'middle'],
   'Sha’ar HaNegev Jct.': [22, 70, 'start', 1], 'Gevim': [18, -4, 'start'], 'Kfar Aza': [18, -2, 'start'], 'Sa’ad': [16, 24, 'start'],
   'Nahal Oz': process.env.NOTES !== '0' ? [132, 170, 'start'] : [-14, -14, 'end'], 'Alumim': [0, 42, 'middle'], 'Be’eri': [58, 58, 'start'], 'Netivot': [16, 9, 'start'],
   'Nova Festival': [96, 8, 'start'], 'Kissufim': [14, 40, 'start'], 'Re’im': [-8, 46, 'middle'], 'Ein HaShlosha': [16, -8, 'start'], 'Psyduck Festival': [24, 6, 'start'],
@@ -257,7 +257,9 @@ function fixedLabel(x, y, ownR, lines, f) {
   const [dx, dy, anchor, lead] = f, tx = x + dx, by = y + dy;
   const left = anchor === 'start' ? tx : anchor === 'end' ? tx - w : tx - w / 2, top = by - lines[0].size * 0.88;
   const r = [left - 3, top - 2, left + w + 3, top + h + 2]; placed.push(r);
-  const nx = Math.max(r[0], Math.min(x, r[2])), ny = Math.max(r[1], Math.min(y, r[3])), D = Math.hypot(nx - x, ny - y);
+  let nx = Math.max(r[0], Math.min(x, r[2])), ny = Math.max(r[1], Math.min(y, r[3]));
+  if (lead === 2) { const w1 = textW(lines[0].s, lines[0].size, lines[0].kind); nx = (anchor === 'end' ? tx : anchor === 'start' ? tx + w1 : tx + w1 / 2) - 3; ny = by + 2; }   // leader to the end of the first line (its period)
+  const D = Math.hypot(nx - x, ny - y);
   if (D > ownR + 26 || (lead && D > ownR + 4)) { const sx = x + (nx - x) / D * (ownR + 2), sy = y + (ny - y) / D * (ownR + 2);
     labelsOut.push(`<path d="M${sx.toFixed(1)},${sy.toFixed(1)}L${nx.toFixed(1)},${ny.toFixed(1)}" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M${sx.toFixed(1)},${sy.toFixed(1)}L${nx.toFixed(1)},${ny.toFixed(1)}" stroke="${C.body}" stroke-width="1.3" stroke-linecap="round"/>`); }
   let yy = by; lines.forEach((l, i) => { if (i) yy += lh[i]; labelsOut.push(`<text x="${tx.toFixed(1)}" y="${yy.toFixed(1)}" text-anchor="${anchor}" ${l.bare ? '' : HALO} ${l.attrs}>${esc(l.s)}</text>`); });
@@ -340,7 +342,7 @@ out.push(...labelsOut);
   row((x, yy) => blast(x, yy, 0.9, false), 'Site attacked');
   row((x, yy) => baseMark(x, yy, 0.9, false), 'IDF base attacked');
   row((x, yy) => swords(x, yy, 1, false), 'Police battle with terrorists');
-  row((x, yy) => `<rect x="${x - 22}" y="${yy - 9}" width="44" height="18" rx="3" fill="${C.urban}" stroke="${C.urbanEdge}"/>`, 'Built-up area');
+  row((x, yy) => `<rect x="${x - 22}" y="${yy - 9}" width="44" height="18" rx="3" fill="${C.urban}" stroke="#FFFFFF" stroke-width="2.5"/>`, 'Built-up area');
   row((x, yy) => `<path d="M${x - 26},${yy}L${x + 26},${yy}" stroke="${C.ink}" stroke-width="5.2" stroke-dasharray="8 5"/>`, 'Gaza border fence');
 }
 // label along the Egypt border, on the Egyptian side, reading upward
