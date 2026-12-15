@@ -11,9 +11,10 @@ const d3 = require('d3-geo');
 const W = 1800, H = 2296;
 const C = { sea: '#C9DDE4', seaInk: '#5E7F8A', egypt: '#EFEFEB', isr: '#FFFFFF', gaza: '#E3E4DC', gazaInk: '#9C9F95',
   ink: '#1C1E19', body: '#33352F', muted: '#74776C', grey: '#9A9D94', rule: '#D9DAD3', road: '#D2D3CB',
-  olive: '#8A9A1F', oliveD: '#5E6B10', red: '#C62F2F', note: '#A32626', orange: '#DC5D00', urban: '#D3D4CB', urbanEdge: '#C2C3B9' };
+  olive: '#8A9A1F', oliveD: '#5E6B10', red: '#C62F2F', note: '#C62F2F', orange: '#DC5D00', urban: '#D3D4CB', urbanEdge: '#C2C3B9' };
 
 // map extent: zoomed in 5%, cropping the top and the right
+if (process.env.ACCENT === 'orange') { C.red = '#DC5D00'; C.note = '#C25200'; }   // test: signature orange instead of red
 const box = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[34.228, 31.6665], [34.681, 31.163]] } };
 const proj = d3.geoMercator().fitExtent([[0, 0], [W, H]], box);
 const P = (lon, lat) => proj([lon, lat]).map(v => +v.toFixed(1));
@@ -302,7 +303,7 @@ const L_ATT = s => ({ s, size: 27, kind: 'cn', attrs: `class="cn" font-size="27"
 const L_CITY = s => ({ s, size: 36, kind: 'cn', attrs: `class="cn" font-size="36" font-weight="800" fill="${C.ink}"` });
 const L_OTH = s => ({ s, size: 21, kind: 'os', attrs: `class="os" font-size="21" fill="${C.muted}"` });
 const L_OCITY = s => ({ s, size: 30, kind: 'os', attrs: `class="os" font-size="30" fill="${C.muted}"` });
-const L_NOTE = s => ({ s, size: 16.5, kind: 'osb', bare: true, attrs: `class="os" font-size="16.5" font-weight="600" fill="${C.red}"` });   // fine print, no outline
+const L_NOTE = s => ({ s, size: 16.5, kind: 'osb', bare: true, attrs: `class="os" font-size="16.5" font-weight="600" fill="${C.note}"` });   // fine print, no outline
 const L_SITE = s => ({ s0: s, s: s.toUpperCase(), size: 22, kind: 'cnCaps', attrs: `class="cn" font-size="22" font-weight="800" letter-spacing="1" fill="${C.ink}"` });
 const L_BASE = s => ({ s, size: 22, kind: 'cn', attrs: `class="cn" font-size="22" font-weight="800" fill="${C.ink}"` });
 const L_GAZA = s => ({ s, size: 21, kind: 'os', attrs: `class="os" font-size="21" font-weight="600" fill="#8A8D83"` });
