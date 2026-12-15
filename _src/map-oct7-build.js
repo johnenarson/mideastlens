@@ -194,11 +194,11 @@ out.push(`<defs><style>.cn{font-family:Roboto;font-stretch:75%;}.os{font-family:
 out.push(`<rect width="${W}" height="${H}" fill="${C.isr}"/>`);
 out.push(`<path d="${line([...rafahBorder, [34.150, 31.283], [34.047, 31.2292], [34.0, 31.15], [34.0, 31.10], [34.262, 31.10], [34.2675, 31.2201]])}Z" fill="${C.egypt}"/>`);
 out.push(`<path d="${smooth(coast)}L${P(33.9, 31.75)}L${P(33.9, 31.10)}Z" fill="${C.sea}"/>`);
-out.push(`<path d="${line(fence)}${line(rafahBorder.slice(1)).replace('M', 'L')}${smooth(coast.slice(3, 12)).replace('M', 'L')}Z" fill="${process.env.GAZA_HATCH === '0' ? '#ECEDE7' : 'url(#gzhatch)'}"/>`);   // Gaza: grey and white diagonal stripes (GAZA_HATCH=0 for flat grey)
+out.push(`<path d="${line(fence)}${line(rafahBorder.slice(1)).replace('M', 'L')}${smooth(coast.slice(3, 12)).replace('M', 'L')}Z" fill="${process.env.GAZA_HATCH === '1' ? 'url(#gzhatch)' : '#E6E7E1'}"/>`);   // Gaza: solid grey, a shade deeper than Egypt (GAZA_HATCH=1 for stripes)
 // built-up areas: Israel (OSM landuse) and Gaza (OSM building density), same urban tone
 out.push(`<g fill="${C.urban}" stroke="${C.urbanEdge}" stroke-width="1" stroke-linejoin="round">` +
   builtupIL.map(([k, r]) => `<path d="${line(r)}Z"${k === 'ind' || k === 'com' || k === 'ret' ? ' fill="#DDDED6"' : ''}/>`).join('') + `</g>`);
-out.push(`<path d="${urbanGZ.map(rings => rings.map(r => line(r) + 'Z').join('')).join('')}" fill="#E1E2DB" fill-rule="evenodd" stroke="#D8D9D1" stroke-width="1"/>`);   // Gaza: faded
+out.push(`<path d="${urbanGZ.map(rings => rings.map(r => line(r) + 'Z').join('')).join('')}" fill="#DBDCD4" fill-rule="evenodd" stroke="#D2D3CB" stroke-width="1"/>`);   // Gaza: faded
 // borders: the Gaza fence dotted, the Egypt border solid
 out.push(`<path d="${line(fence)}" fill="none" stroke="${C.ink}" stroke-width="5.2" stroke-dasharray="8 5" stroke-linejoin="round"/>`);
 out.push(`<path d="${line([...rafahBorder].reverse().concat([[34.262, 31.150]]))}" fill="none" stroke="${C.ink}" stroke-width="5.5" stroke-linejoin="round"/>`);   // Egypt border
